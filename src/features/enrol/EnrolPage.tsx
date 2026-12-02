@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import {
   ArrowRight,
   Award,
@@ -333,7 +333,9 @@ function PayStep({ course }: { course: Course }) {
   const [card, setCard] = useState({ number: '', expiry: '', cvc: '' });
   const [submitted, setSubmitted] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  // ?state=failed opens straight into the failed state (dev panel jump, screenshots).
+  const [params] = useSearchParams();
+  const [failed, setFailed] = useState(params.get('state') === 'failed');
   const now = useNow();
 
   const [first, second] = splitInstalments(course.priceNaira, 3);

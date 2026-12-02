@@ -1,10 +1,12 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
-import { Eye, EyeOff, Lock, Mail, UserRound } from '../../components/ui/icons';
+import { Eye, EyeOff, Feather, Info, Lock, Mail, UserRound } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
-import { Banner } from '../../components/ui/Banner';
+import { Logo } from '../../components/layout/Logo';
+import { LiteModePill } from '../../components/layout/LiteModeToggle';
+import { LanguageSwitcher } from '../../components/layout/LanguageSwitcher';
 import { useToast } from '../../components/ui/Toast';
 import { useLearner } from '../../state/learner';
 import { safeNext } from '../../components/layout/guards';
@@ -13,15 +15,53 @@ import { validateEmail, validateName, validatePassword, type AuthErrorKey } from
 const MOCK_LATENCY = 700;
 const DEMO = { email: 'amina.yusuf@example.com', password: 'lumen-demo' };
 
-function AuthCard({ title, subtitle, children, footer }: { title: string; subtitle: string; children: ReactNode; footer: ReactNode }) {
+/**
+ * Split auth layout (references: Login, Signup): an indigo panel with the promise on the left
+ * (a slim logo band on phones), the form on paper on the right with language and Lite mode to hand.
+ */
+function AuthShell({
+  pitch,
+  pitchBody,
+  title,
+  subtitle,
+  children,
+  footer,
+}: {
+  pitch: string;
+  pitchBody: string;
+  title: string;
+  subtitle: string;
+  children: ReactNode;
+  footer: ReactNode;
+}) {
+  const { t } = useTranslation();
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 py-8 md:py-12">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-2xl">{title}</h1>
-        <p className="text-ink-muted">{subtitle}</p>
-      </div>
-      <div className="rounded-lg border border-line bg-surface p-4 shadow-card md:p-6">{children}</div>
-      <p className="text-center text-sm text-ink-secondary">{footer}</p>
+    <div className="grid flex-1 grid-cols-1 gap-4 p-3 md:p-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <aside className="adire flex flex-col justify-between gap-8 rounded-xl bg-accent p-5 text-ink-inverse md:p-10">
+        <Logo inverse onAccent to="/" />
+        <div className="hidden flex-col gap-4 lg:flex">
+          <h2 className="text-3xl text-ink-inverse xl:text-4xl">{pitch}</h2>
+          <p className="max-w-prose text-lg text-accent-soft">{pitchBody}</p>
+        </div>
+        <p className="hidden items-center gap-2 text-sm font-semibold text-accent-muted lg:flex">
+          <Feather aria-hidden className="h-5 w-5" />
+          {t('auth.lightOnData')}
+        </p>
+      </aside>
+      <section className="flex flex-col">
+        <div className="flex justify-end gap-2">
+          <LanguageSwitcher variant="pill" />
+          <LiteModePill />
+        </div>
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 py-8">
+          <div className="flex flex-col gap-2">
+            <h1 className="text-3xl">{title}</h1>
+            <p className="text-ink-muted">{subtitle}</p>
+          </div>
+          <div className="rounded-xl bg-surface p-5 md:p-6">{children}</div>
+          <p className="flex flex-wrap justify-center gap-x-1 text-center text-sm text-ink-secondary">{footer}</p>
+        </div>
+      </section>
     </div>
   );
 }
@@ -116,30 +156,36 @@ export function LoginPage() {
   };
 
   return (
-    <AuthCard
+    <AuthShell
+      pitch={t('auth.login.pitch')}
+      pitchBody={t('auth.login.pitchBody')}
       title={t('auth.login.title')}
       subtitle={t('auth.login.subtitle')}
       footer={
         <>
-          {t('auth.login.noAccount')}{' '}
-          <Link to="/signup" className="font-semibold text-accent-strong underline-offset-2 hover:underline">
+          <span>{t('auth.login.noAccount')}</span>
+          <Link to="/signup" className="font-bold text-accent underline-offset-4 hover:underline">
             {t('auth.signup.link')}
           </Link>
         </>
       }
     >
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
-        <Banner tone="info" live="none" title={t('auth.demo.title')}>
-          <p>{t('auth.demo.body')}</p>
-          <Button
-            variant="tertiary"
-            size="sm"
-            className="-ml-4 mt-1"
-            onClick={() => form.setValues({ name: '', email: DEMO.email, password: DEMO.password })}
-          >
-            {t('auth.demo.fill')}
-          </Button>
-        </Banner>
+        <div className="flex items-start gap-3 rounded-lg bg-accent-soft/60 p-4">
+          <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+          <div className="min-w-0 flex-1 text-sm">
+            <p className="font-bold">{t('auth.demo.title')}</p>
+            <p className="text-ink-secondary">{t('auth.demo.body')}</p>
+            <Button
+              variant="tertiary"
+              size="sm"
+              className="-ml-4 mt-1"
+              onClick={() => form.setValues({ name: '', email: DEMO.email, password: DEMO.password })}
+            >
+              {t('auth.demo.fill')}
+            </Button>
+          </div>
+        </div>
         <Input
           id={fieldId('email')}
           label={t('auth.fields.email')}
@@ -158,11 +204,11 @@ export function LoginPage() {
           error={err('password')}
           autoComplete="current-password"
         />
-        <Button type="submit" variant="primary" fullWidth loading={busy}>
+        <Button type="submit" variant="primary" size="lg" fullWidth loading={busy}>
           {busy ? t('auth.login.submitting') : t('auth.login.submit')}
         </Button>
       </form>
-    </AuthCard>
+    </AuthShell>
   );
 }
 
@@ -189,13 +235,15 @@ export function SignupPage() {
   };
 
   return (
-    <AuthCard
+    <AuthShell
+      pitch={t('auth.signup.pitch')}
+      pitchBody={t('auth.signup.pitchBody')}
       title={t('auth.signup.title')}
       subtitle={t('auth.signup.subtitle')}
       footer={
         <>
-          {t('auth.signup.haveAccount')}{' '}
-          <Link to="/login" className="font-semibold text-accent-strong underline-offset-2 hover:underline">
+          <span>{t('auth.signup.haveAccount')}</span>
+          <Link to="/login" className="font-bold text-accent underline-offset-4 hover:underline">
             {t('auth.login.link')}
           </Link>
         </>
@@ -231,11 +279,11 @@ export function SignupPage() {
           hint={t('auth.fields.passwordHint', { min: 8 })}
           autoComplete="new-password"
         />
-        <Button type="submit" variant="primary" fullWidth loading={busy}>
+        <p className="text-xs text-ink-muted">{t('auth.signup.terms')}</p>
+        <Button type="submit" variant="primary" size="lg" fullWidth loading={busy}>
           {busy ? t('auth.signup.submitting') : t('auth.signup.submit')}
         </Button>
-        <p className="text-xs text-ink-muted">{t('auth.signup.terms')}</p>
       </form>
-    </AuthCard>
+    </AuthShell>
   );
 }

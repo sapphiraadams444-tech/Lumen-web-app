@@ -1,12 +1,14 @@
-import { ArrowRight, Award, Feather, ListChecks, PlayCircle, Search } from '../../components/ui/icons';
+import { useId } from 'react';
+import { Link } from 'react-router';
+import { ArrowRight, Award, Feather, Flame, ListChecks, Search } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { ButtonLink } from '../../components/ui/Button';
-import { ProgressBar } from '../../components/ui/ProgressBar';
-import { Doodles, HeroIllustration } from '../../components/ui/Decor';
-import { categoryColors, colors } from '../../design/tokens';
-import { getCourse } from '../../data/courses';
-import { useSettings } from '../../state/settings';
+import { SegmentedProgress } from '../../components/ui/ProgressBar';
+import { CourseRow } from '../../components/course/CourseRow';
+import { categoryColors } from '../../design/tokens';
 import { useFormat } from '../../i18n/format';
+import { useLearner } from '../../state/learner';
+import { freeCourses } from '../../lib/recommend';
 
 const POINTS = [
   { id: 'find', icon: Search, tint: categoryColors['tech-data'] },
@@ -15,80 +17,73 @@ const POINTS = [
   { id: 'data', icon: Feather, tint: categoryColors.career },
 ] as const;
 
-/** A quiet product preview on Adire indigo: what learning on Lumen feels like. Decorative. */
+/** A quiet product preview: the next step, a streak and Lite mode savings. Decorative only. */
 function Preview() {
   const { t } = useTranslation();
   const f = useFormat();
-  const { settings } = useSettings();
-  const python = getCourse('python-basics')!;
-  const budget = getCourse('budgeting-basics')!;
   return (
-    <div aria-hidden className="relative min-h-80 overflow-hidden rounded-xl bg-accent p-6 md:min-h-96 md:p-10">
-      {!settings.liteMode && (
-        <>
-          <Doodles color={colors.accent.muted} className="opacity-60" />
-          <HeroIllustration className="absolute -bottom-4 -right-4 w-48 opacity-90 md:w-56" />
-        </>
-      )}
-      <div className="relative flex h-full flex-col gap-4">
-        <div className="max-w-sm rounded-lg bg-surface p-5 shadow-raised">
-          <p className="text-xs font-semibold text-accent-strong">{t('continue.eyebrow')}</p>
-          <p className="mt-1 font-display text-lg font-bold text-ink">{python.title}</p>
-          <p className="mt-1 flex items-center gap-2 text-sm text-ink-secondary">
-            <PlayCircle className="h-4 w-4" />
-            {t('continue.lesson', { number: 7, title: python.modules[3].lessons[0].title, minutes: 12 })}
-          </p>
-          <ProgressBar size="sm" value={60} label={t('continue.progressLabel', { course: python.title })} className="mt-3" />
-          <p className="mt-2 text-xs text-ink-muted">{t('progress.modulesDone', { done: 3, total: 5 })}</p>
-        </div>
-        <div className="ml-auto flex max-w-xs items-center gap-3 rounded-lg bg-surface p-4 shadow-raised">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-success-soft text-success-strong">
-            <Award className="h-5 w-5" />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-bold text-ink">{t('complete.title')}</span>
-            <span className="block text-xs text-ink-muted">{budget.title}</span>
+    <div aria-hidden className="flex w-full max-w-md flex-col gap-3 lg:ml-auto">
+      <div className="flex flex-col gap-3 rounded-xl bg-surface p-5 text-ink shadow-raised">
+        <span className="text-sm font-semibold text-ink-muted">{t('landing.preview.next')}</span>
+        <span className="font-display text-2xl font-extrabold tracking-tight">{t('progress.toCertificate', { count: 2 })}</span>
+        <SegmentedProgress total={5} done={3} label={t('landing.preview.next')} valueText={t('progress.modulesDone', { done: 3, total: 5 })} />
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="flex flex-col gap-1 rounded-xl bg-celebrate p-4 text-celebrate-ink">
+          <span className="text-sm font-bold">{t('dashboard.streak.title')}</span>
+          <span className="flex items-center gap-2 font-display text-2xl font-extrabold text-ink">
+            <Flame className="h-6 w-6" filled />
+            {t('dashboard.streak.big', { count: 4 })}
           </span>
         </div>
-        <div className="flex w-fit items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-ink-inverse">
-          <Feather className="h-4 w-4" />
-          {t('landing.previewSaved', { mb: f.decimal(12) })}
+        <div className="flex flex-col gap-1 rounded-xl p-4" style={{ background: categoryColors['tech-data'].bg, color: categoryColors['tech-data'].ink }}>
+          <span className="text-sm font-bold">{t('lite.label')}</span>
+          <span className="font-display text-2xl font-extrabold">{t('landing.preview.saved', { mb: f.decimal(12) })}</span>
         </div>
       </div>
     </div>
   );
 }
 
-/** Landing: the pitch, a product preview, four reasons and ONE call to action. */
+/**
+ * Landing (references: Landing, MobileLanding): an indigo hero with the pitch and ONE call to
+ * action, four reasons, then free courses to start today.
+ */
 export default function LandingPage() {
   const { t } = useTranslation();
+  const { state } = useLearner();
+  const whyId = useId();
+
   return (
-    <div className="mx-auto flex max-w-content flex-col gap-16 px-4 py-10 md:px-8 md:py-16">
-      <section aria-labelledby="landing-title" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="flex max-w-2xl flex-col items-start gap-6">
-          <p className="rounded-full bg-accent-soft px-4 py-1 text-sm font-semibold text-accent-strong">{t('landing.eyebrow')}</p>
-          <h1 id="landing-title" className="text-2xl md:text-3xl">
+    <div className="mx-auto flex w-full max-w-content flex-col gap-12 px-4 pb-16 pt-4 md:gap-16 md:px-6">
+      <section aria-labelledby="landing-title" className="adire grid grid-cols-1 items-center gap-10 rounded-xl bg-accent p-6 text-ink-inverse md:p-12 lg:grid-cols-2">
+        <div className="flex flex-col items-start gap-5">
+          <p className="rounded-full bg-celebrate px-4 py-1 text-sm font-bold text-celebrate-ink">{t('landing.eyebrow')}</p>
+          <h1 id="landing-title" className="text-3xl text-ink-inverse md:text-5xl">
             {t('landing.title')}
           </h1>
-          <p className="text-lg text-ink-secondary">{t('landing.subtitle')}</p>
-          <div className="flex w-full flex-col gap-3 sm:w-auto">
-            <ButtonLink to="/signup" variant="primary" size="lg" iconEnd={ArrowRight}>
+          <p className="max-w-prose text-lg text-accent-soft">{t('landing.subtitle')}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2">
+            <ButtonLink to="/signup" variant="inverse" size="lg" iconEnd={ArrowRight}>
               {t('landing.cta')}
             </ButtonLink>
-            <p className="text-sm text-ink-muted">{t('landing.ctaNote')}</p>
+            <Link to="/explore" className="inline-flex min-h-11 items-center font-bold text-ink-inverse underline underline-offset-4 focus-visible:outline-white">
+              {t('landing.browseFirst')}
+            </Link>
           </div>
+          <p className="text-sm text-accent-muted">{t('landing.ctaNote')}</p>
         </div>
         <Preview />
       </section>
 
-      <section aria-labelledby="landing-why">
-        <h2 id="landing-why" className="sr-only">
+      <section aria-labelledby={whyId} className="flex flex-col gap-5">
+        <h2 id={whyId} className="text-2xl">
           {t('landing.whyTitle')}
         </h2>
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {POINTS.map(({ id, icon: Icon, tint }) => (
-            <li key={id} className="flex flex-col gap-3 rounded-lg border border-line/60 bg-surface p-6 shadow-card">
-              <span className="flex h-12 w-12 items-center justify-center rounded-md" style={{ background: tint.bg, color: tint.ink }}>
+            <li key={id} className="flex flex-col gap-3 rounded-xl bg-surface p-6">
+              <span className="flex h-12 w-12 items-center justify-center rounded-lg" style={{ background: tint.bg, color: tint.ink }}>
                 <Icon aria-hidden className="h-6 w-6" />
               </span>
               <h3 className="text-lg">{t(`landing.points.${id}.title`)}</h3>
@@ -97,6 +92,12 @@ export default function LandingPage() {
           ))}
         </ul>
       </section>
+
+      <CourseRow
+        title={t('landing.startFree')}
+        courses={freeCourses(state)}
+        seeAll={{ to: '/explore?cost=free', label: t('landing.browseAll') }}
+      />
     </div>
   );
 }

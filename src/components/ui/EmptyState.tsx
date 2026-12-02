@@ -13,6 +13,8 @@ interface EmptyStateProps {
   headingLevel?: 'h1' | 'h2' | 'h3' | 'h4';
   /** Extra content below the actions (e.g. popular courses). */
   children?: ReactNode;
+  /** Sit on its own white tile (page-level states on paper). Leave off inside cards. */
+  framed?: boolean;
   className?: string;
 }
 
@@ -25,13 +27,14 @@ export function EmptyState({
   tone = 'neutral',
   headingLevel: Heading = 'h2',
   children,
+  framed,
   className,
 }: EmptyStateProps) {
   return (
-    <div className={cn('flex flex-col items-center px-4 py-12 text-center', className)}>
+    <div className={cn('flex flex-col items-center px-4 py-12 text-center', framed && 'rounded-xl bg-surface px-6 md:py-16', className)}>
       <div
         className={cn(
-          'mb-5 flex h-16 w-16 items-center justify-center rounded-lg',
+          'mb-5 flex h-16 w-16 items-center justify-center rounded-full',
           tone === 'error' ? 'bg-danger-soft text-danger-strong' : 'bg-accent-soft text-accent-strong',
         )}
       >

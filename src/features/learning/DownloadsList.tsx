@@ -41,18 +41,20 @@ export function DownloadsList({ headingLevel: Heading = 'h2', showSummary = true
   if (items.length === 0) {
     return online ? (
       <EmptyState
+        framed
         icon={Download}
         headingLevel={Heading}
         title={t('downloads.empty.title')}
         body={t('downloads.empty.body')}
         action={
-          <ButtonLink to="/learning?tab=progress" variant="primary">
+          <ButtonLink to="/learning" variant="primary">
             {t('downloads.empty.action')}
           </ButtonLink>
         }
       />
     ) : (
       <EmptyState
+        framed
         icon={CloudOff}
         headingLevel={Heading}
         title={t('offline.nothingDownloaded.title')}

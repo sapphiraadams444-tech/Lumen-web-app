@@ -89,7 +89,7 @@ function BadgeTile({ badge }: { badge: BadgeStatus }) {
           badge.unlocked ? 'border-2 border-ink bg-celebrate text-ink' : 'bg-surface-sunken text-ink-muted',
         )}
       >
-        <Icon className="h-7 w-7" filled={badge.unlocked} />
+        <Icon className="h-8 w-8" filled={badge.unlocked} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="font-bold">{name}</span>

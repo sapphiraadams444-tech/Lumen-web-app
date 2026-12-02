@@ -330,7 +330,8 @@
     "retry": "Try again",
     "network": {
       "title": "We couldn't reach Lumen",
-      "body": "Your connection dropped. Your progress is saved, so try again when you're ready."
+      "body": "Your connection dropped. Your progress is saved, so try again when you're ready.",
+      "downloads": "Open my downloads"
     },
     "generic": {
       "title": "Something went wrong",
@@ -774,7 +775,7 @@
   "landing": {
     "eyebrow": "Free to start · Works on 3G",
     "title": "Find it fast, start it today, finish it with momentum.",
-    "subtitle": "Short, practical courses for students, school leavers and busy professionals. Built to be light on data.",
+    "subtitle": "Short, practical courses for students, school leavers and busy professionals. Built to be light on your data.",
     "cta": "Get started, it's free",
     "ctaNote": "No card needed. Takes under a minute.",
     "whyTitle": "Why Lumen",
@@ -796,7 +797,15 @@
         "body": "Lite mode and offline lessons keep learning cheap on mobile data."
       }
     },
-    "previewSaved": "Lite mode · {{mb}} MB saved this week"
+    "browse": "Browse courses",
+    "getStarted": "Get started",
+    "browseFirst": "Browse courses first",
+    "startFree": "Start free today",
+    "browseAll": "Browse all courses",
+    "preview": {
+      "next": "Your next step",
+      "saved": "{{mb}} MB saved"
+    }
   },
   "auth": {
     "login": {
@@ -806,7 +815,9 @@
       "submit": "Log in",
       "submitting": "Logging in…",
       "noAccount": "New to Lumen?",
-      "welcome": "Welcome back, {{name}}!"
+      "welcome": "Welcome back, {{name}}!",
+      "pitch": "Your next lesson is waiting.",
+      "pitchBody": "Pick up exactly where you left off, on any device. Your progress, streak and downloads come with you."
     },
     "signup": {
       "link": "Create an account",
@@ -815,7 +826,9 @@
       "submit": "Create account",
       "submitting": "Creating your account…",
       "haveAccount": "Already have an account?",
-      "terms": "This is a demo: nothing is sent anywhere and no real account is created."
+      "terms": "This is a demo: nothing is sent anywhere and no real account is created.",
+      "pitch": "Start learning in under a minute.",
+      "pitchBody": "Free courses with certificates you can share on WhatsApp and LinkedIn. No card needed."
     },
     "demo": {
       "title": "Demo account",
@@ -836,7 +849,8 @@
       "emailInvalid": "Enter an email like amina@gmail.com.",
       "passwordRequired": "Enter your password.",
       "passwordShort": "Use at least {{min}} characters."
-    }
+    },
+    "lightOnData": "Built to be light on your data"
   },
   "onboarding": {
     "steps": {
@@ -1320,7 +1334,7 @@
     "preferPerson": "Prefer a person?"
   },
   "help": {
-    "title": "Help & advisor",
+    "title": "Help centre",
     "subtitle": "Get answers fast, or talk to a real person.",
     "assistant": {
       "title": "Ask the Lumen assistant",
@@ -1444,7 +1458,8 @@
       "help": "Help and advisor",
       "profile": "Profile and settings",
       "styleguide": "Design system",
-      "notFound": "404 page"
+      "notFound": "404 page",
+      "paymentFailed": "Payment failed"
     }
   },
   "header": {

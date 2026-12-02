@@ -239,6 +239,7 @@ export default function ExplorePage() {
               </>
             ) : (
               <EmptyState
+                framed
                 icon={SearchX}
                 title={urlQuery ? t('explore.empty.titleQuery', { query: urlQuery }) : t('explore.empty.title')}
                 body={t('explore.empty.body')}
@@ -250,7 +251,7 @@ export default function ExplorePage() {
               >
                 <div className="flex flex-col gap-4 text-left">
                   <h3 className="text-base font-bold">{t('explore.empty.popular')}</h3>
-                  <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                  <ul className="grid grid-cols-1 gap-3 rounded-lg bg-surface-sunken p-3 lg:grid-cols-2">
                     {byPopularity(COURSES)
                       .slice(0, 4)
                       .map((course) => (

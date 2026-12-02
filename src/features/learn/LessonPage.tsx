@@ -177,6 +177,7 @@ export default function LessonPage() {
         <OfflineBanner />
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-prose px-4 py-8 focus:outline-none">
           <EmptyState
+            framed
             icon={CloudOff}
             headingLevel="h1"
             title={t('lesson.offline.title')}

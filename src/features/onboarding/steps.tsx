@@ -1,7 +1,6 @@
 import { Check } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { CATEGORIES } from '../../data/categories';
-import { Chip } from '../../components/ui/Chip';
 import { cn } from '../../lib/cn';
 import type { StepProps } from './steps.config';
 import { useLanguage } from '../../components/layout/LanguageSwitcher';
@@ -13,29 +12,44 @@ export function InterestsStep({ draft, setDraft, headingId }: StepProps) {
     <fieldset className="flex flex-col gap-6">
       <legend className="sr-only">{t('onboarding.interests.title')}</legend>
       <div className="flex flex-col gap-2">
-        <h1 id={headingId} className="text-2xl">
+        <h1 id={headingId} className="text-3xl">
           {t('onboarding.interests.title')}
         </h1>
         <p className="text-ink-muted">{t('onboarding.interests.body')}</p>
       </div>
-      <div className="flex flex-wrap gap-3">
+      {/* Each topic in its own category tint; picked = ink check + ink edge (never colour alone). */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
         {CATEGORIES.map((c) => {
           const selected = draft.interests.includes(c.id);
+          const Icon = c.icon;
           return (
-            <Chip
+            <button
               key={c.id}
-              icon={c.icon}
-              selected={selected}
+              type="button"
+              aria-pressed={selected}
               onClick={() =>
                 setDraft((d) => ({
                   ...d,
                   interests: selected ? d.interests.filter((x) => x !== c.id) : [...d.interests, c.id],
                 }))
               }
-              className="min-h-12 px-4 text-base"
+              className={cn(
+                'relative flex min-h-28 flex-col justify-between gap-4 rounded-lg border-2 p-4 text-left transition-transform duration-fast ease-lumen active:scale-[0.98]',
+                selected ? 'border-ink' : 'border-transparent hover:-translate-y-0.5',
+              )}
+              style={{ background: c.color.bg, color: c.color.ink }}
             >
-              {t(`categories.${c.id}`)}
-            </Chip>
+              <span className="flex items-start justify-between gap-2">
+                <Icon aria-hidden className="h-8 w-8" />
+                <span
+                  aria-hidden
+                  className={cn('flex h-8 w-8 items-center justify-center rounded-full', selected ? 'bg-ink text-ink-inverse' : 'border-2 border-current opacity-40')}
+                >
+                  {selected && <Check className="h-4 w-4" strokeWidth={3} />}
+                </span>
+              </span>
+              <span className="font-bold leading-5 [overflow-wrap:normal]">{t(`categories.${c.id}`)}</span>
+            </button>
           );
         })}
       </div>
@@ -60,7 +74,7 @@ export function GoalStep({ draft, setDraft, headingId }: StepProps) {
     <fieldset className="flex flex-col gap-6">
       <legend className="sr-only">{t('onboarding.goal.title')}</legend>
       <div className="flex flex-col gap-2">
-        <h1 id={headingId} className="text-2xl">
+        <h1 id={headingId} className="text-3xl">
           {t('onboarding.goal.title')}
         </h1>
         <p className="text-ink-muted">{t('onboarding.goal.body')}</p>
@@ -72,9 +86,9 @@ export function GoalStep({ draft, setDraft, headingId }: StepProps) {
             <label
               key={id}
               className={cn(
-                'relative flex cursor-pointer flex-col gap-1 rounded-lg border-2 bg-surface p-4 transition-colors duration-fast',
+                'relative flex cursor-pointer flex-col gap-1 rounded-xl border-2 bg-surface p-5 transition-colors duration-fast',
                 'has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent',
-                checked ? 'border-accent bg-accent-soft' : 'border-line-strong hover:bg-surface-sunken',
+                checked ? 'border-accent bg-accent-soft' : 'border-transparent hover:border-line-strong',
               )}
             >
               <input
@@ -86,7 +100,7 @@ export function GoalStep({ draft, setDraft, headingId }: StepProps) {
                 className="sr-only"
               />
               <span className="flex items-start justify-between gap-2">
-                <span className="text-lg font-bold">{t('onboarding.goal.hours', { count: hours })}</span>
+                <span className="font-display text-2xl font-extrabold">{t('onboarding.goal.hours', { count: hours })}</span>
                 <span
                   aria-hidden
                   className={cn(
@@ -122,7 +136,7 @@ export function LanguageStep({ headingId }: StepProps) {
     <fieldset className="flex flex-col gap-6">
       <legend className="sr-only">{t('onboarding.language.title')}</legend>
       <div className="flex flex-col gap-2">
-        <h1 id={headingId} className="text-2xl">
+        <h1 id={headingId} className="text-3xl">
           {t('onboarding.language.title')}
         </h1>
         <ul aria-label={t('onboarding.language.othersLabel')} className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">

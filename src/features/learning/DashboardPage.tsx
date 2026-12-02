@@ -74,6 +74,7 @@ export default function DashboardPage() {
         {!hasCourses ? (
           <>
             <EmptyState
+              framed
               icon={BookOpen}
               title={t('dashboard.empty.title')}
               body={t('dashboard.empty.body')}
@@ -124,6 +125,7 @@ export default function DashboardPage() {
                   </ul>
                 ) : (
                   <EmptyState
+                    framed
                     icon={BookOpen}
                     headingLevel="h3"
                     title={t('dashboard.noneInProgress.title')}
@@ -146,7 +148,7 @@ export default function DashboardPage() {
                     ))}
                   </ul>
                 ) : (
-                  <EmptyState icon={Award} headingLevel="h3" title={t('dashboard.noneCompleted.title')} body={t('dashboard.noneCompleted.body')} />
+                  <EmptyState framed icon={Award} headingLevel="h3" title={t('dashboard.noneCompleted.title')} body={t('dashboard.noneCompleted.body')} />
                 )}
               </TabPanel>
               <TabPanel idBase={tabsId} id="downloads" active={tab === 'downloads'}>

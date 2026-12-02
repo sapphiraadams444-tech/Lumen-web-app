@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowRight } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/ui/Button';
 import { StepIndicator } from '../../components/ui/StepIndicator';
+import { Logo } from '../../components/layout/Logo';
+import { LiteModePill } from '../../components/layout/LiteModeToggle';
 import { useToast } from '../../components/ui/Toast';
 import { useLearner } from '../../state/learner';
 import { readJSON, removeKey, writeJSON } from '../../state/storage';
@@ -42,8 +44,26 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-8 md:py-12">
-      <StepIndicator steps={ONBOARDING_STEPS.map((s) => t(`onboarding.steps.${s.id}`))} current={index} />
+    <div className="flex flex-1 flex-col">
+      {/* Slim header (references: OnboardingInterests, OnboardingGoal): where you are, and a way to skip. */}
+      <div className="px-3 pt-3 md:px-5 md:pt-5">
+        <header className="mx-auto flex min-h-16 max-w-content flex-wrap items-center gap-x-6 gap-y-2 rounded-lg bg-surface px-4 py-2">
+          <Logo to={null} />
+          <StepIndicator
+            variant="compact"
+            steps={ONBOARDING_STEPS.map((s) => t(`onboarding.steps.${s.id}`))}
+            current={index}
+            className="order-last w-full sm:order-none sm:w-56"
+          />
+          <div className="ml-auto flex items-center gap-2">
+            <Button variant="tertiary" size="sm" onClick={() => finish(true)}>
+              {t('onboarding.skip')}
+            </Button>
+            <LiteModePill className="hidden md:inline-flex" />
+          </div>
+        </header>
+      </div>
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-8 md:py-12">
 
       <form
         aria-labelledby={headingId}
@@ -57,27 +77,17 @@ export default function OnboardingPage() {
         <step.Component draft={draft} setDraft={setDraft} headingId={headingId} />
 
         <div className="flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
-          {index > 0 ? (
+          {index > 0 && (
             <Button variant="tertiary" icon={ArrowLeft} onClick={() => navigate(`/onboarding/${ONBOARDING_STEPS[index - 1].id}`)}>
               {t('onboarding.back')}
             </Button>
-          ) : (
-            <Button variant="tertiary" onClick={() => finish(true)}>
-              {t('onboarding.skip')}
-            </Button>
           )}
-          <div className="flex flex-col-reverse gap-3 sm:ml-auto sm:flex-row">
-            {index > 0 && (
-              <Button variant="tertiary" onClick={() => finish(true)}>
-                {t('onboarding.skip')}
-              </Button>
-            )}
-            <Button type="submit" variant="primary" iconEnd={isLast ? undefined : ArrowRight}>
-              {isLast ? t('onboarding.finish') : t('onboarding.next')}
-            </Button>
-          </div>
+          <Button type="submit" variant="primary" size="lg" iconEnd={ArrowRight} className="sm:ml-auto">
+            {isLast ? t('onboarding.finish') : t('onboarding.next')}
+          </Button>
         </div>
       </form>
+    </div>
     </div>
   );
 }
