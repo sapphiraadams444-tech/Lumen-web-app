@@ -850,7 +850,20 @@
       "passwordRequired": "Enter your password.",
       "passwordShort": "Use at least {{min}} characters."
     },
-    "lightOnData": "Built to be light on your data"
+    "showcase": {
+      "nextStep": "Your next step",
+      "startFree": "Start free today",
+      "certificate": "Certificate",
+      "certIncluded": "Certificate included",
+      "offline": "Works offline",
+      "chip": "{{course}} · Free"
+    },
+    "proof": {
+      "courses_one": "{{count}} course",
+      "courses_other": "{{count}} courses",
+      "free": "Free to start",
+      "offline": "Works offline"
+    }
   },
   "onboarding": {
     "steps": {

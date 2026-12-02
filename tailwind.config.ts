@@ -35,6 +35,12 @@ export default {
       borderWidth: { 1.5: '1.5px' }, // decorative outlines on inputs and pills (line-outline)
       zIndex: { nav: '30', fab: '40', overlay: '50', toast: '60' },
       keyframes: {
+        // Cards land flat, then tilt into place (the individual rotate property, so it never fights transform).
+        settle: { from: { rotate: '0deg' } },
+        rise: {
+          from: { opacity: '0', transform: 'translateY(12px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
         'toast-in': {
           from: { opacity: '0', transform: 'translateY(8px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
@@ -52,6 +58,9 @@ export default {
       },
       animation: {
         'toast-in': `toast-in ${motion.base} ${motion.easing}`,
+        // One-time entrance for the auth/landing collage (no looping).
+        rise: `rise 480ms ${motion.easing} both`,
+        settle: `settle 520ms ${motion.easing} both`,
         pulse: 'pulse 1.6s ease-in-out infinite',
         pop: `pop 320ms ${motion.easing}`,
         burst: `burst 900ms ${motion.easing} both`,

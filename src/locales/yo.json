@@ -109,9 +109,18 @@
       "body": "Àfojúsùn kékeré tó dúró ṣinṣin dára ju ńlá lọ. A ó máa rán ọ létí jẹ́jẹ́.",
       "hours_other": "Wákàtí {{count}}",
       "options": {
-        "light": { "name": "Fẹ́ẹ́rẹ́", "detail": "Nǹkan bí ìṣẹ́jú 10 lójúmọ́" },
-        "steady": { "name": "Déédé", "detail": "Nǹkan bí ìṣẹ́jú 25 lójúmọ́" },
-        "focused": { "name": "Àfọkànsí", "detail": "Nǹkan bí ìṣẹ́jú 45 lójúmọ́" }
+        "light": {
+          "name": "Fẹ́ẹ́rẹ́",
+          "detail": "Nǹkan bí ìṣẹ́jú 10 lójúmọ́"
+        },
+        "steady": {
+          "name": "Déédé",
+          "detail": "Nǹkan bí ìṣẹ́jú 25 lójúmọ́"
+        },
+        "focused": {
+          "name": "Àfọkànsí",
+          "detail": "Nǹkan bí ìṣẹ́jú 45 lójúmọ́"
+        }
       },
       "note": "Kò dá ọ lójú? O lè yí èyí padà nígbàkúùgbà nínú profaili rẹ."
     },
@@ -121,5 +130,20 @@
     "skip": "Fò ó fún báyìí",
     "toastDone": "Gbogbo nǹkan ti ṣetán, {{name}}! Àwọn kọ́ọ̀sì tí a yàn fún ọ nìyí.",
     "toastSkipped": "Kò burú. O lè ṣètò ohun tí o fẹ́ràn nígbàkúùgbà nínú profaili rẹ."
+  },
+  "auth": {
+    "showcase": {
+      "nextStep": "Ìgbésẹ̀ rẹ tó kàn",
+      "startFree": "Bẹ̀rẹ̀ lọ́fẹ̀ẹ́ lónìí",
+      "certificate": "Ìwé-ẹ̀rí",
+      "certIncluded": "Ìwé-ẹ̀rí wà nínú rẹ̀",
+      "offline": "Ó ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì",
+      "chip": "{{course}} · Ọ̀fẹ́"
+    },
+    "proof": {
+      "courses_other": "Kọ́ọ̀sì {{count}}",
+      "free": "Bẹ̀rẹ̀ lọ́fẹ̀ẹ́",
+      "offline": "Ó ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì"
+    }
   }
 }

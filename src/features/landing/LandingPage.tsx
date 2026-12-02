@@ -1,12 +1,11 @@
 import { useId } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, Award, Feather, Flame, ListChecks, Search } from '../../components/ui/icons';
+import { ArrowRight, Award, Feather, ListChecks, Search } from '../../components/ui/icons';
+import { AuthShowcase, ProofRow } from '../../components/brand/AuthShowcase';
 import { useTranslation } from 'react-i18next';
 import { ButtonLink } from '../../components/ui/Button';
-import { SegmentedProgress } from '../../components/ui/ProgressBar';
 import { CourseRow } from '../../components/course/CourseRow';
 import { categoryColors } from '../../design/tokens';
-import { useFormat } from '../../i18n/format';
 import { useLearner } from '../../state/learner';
 import { freeCourses } from '../../lib/recommend';
 
@@ -16,34 +15,6 @@ const POINTS = [
   { id: 'finish', icon: Award, tint: categoryColors.business },
   { id: 'data', icon: Feather, tint: categoryColors.career },
 ] as const;
-
-/** A quiet product preview: the next step, a streak and Lite mode savings. Decorative only. */
-function Preview() {
-  const { t } = useTranslation();
-  const f = useFormat();
-  return (
-    <div aria-hidden className="flex w-full max-w-md flex-col gap-3 lg:ml-auto">
-      <div className="flex flex-col gap-3 rounded-xl bg-surface p-5 text-ink shadow-raised">
-        <span className="text-sm font-semibold text-ink-muted">{t('landing.preview.next')}</span>
-        <span className="font-display text-2xl font-extrabold tracking-tight">{t('progress.toCertificate', { count: 2 })}</span>
-        <SegmentedProgress total={5} done={3} label={t('landing.preview.next')} valueText={t('progress.modulesDone', { done: 3, total: 5 })} />
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <div className="flex flex-col gap-1 rounded-xl bg-celebrate p-4 text-celebrate-ink">
-          <span className="text-sm font-bold">{t('dashboard.streak.title')}</span>
-          <span className="flex items-center gap-2 font-display text-2xl font-extrabold text-ink">
-            <Flame className="h-6 w-6" filled />
-            {t('dashboard.streak.big', { count: 4 })}
-          </span>
-        </div>
-        <div className="flex flex-col gap-1 rounded-xl p-4" style={{ background: categoryColors['tech-data'].bg, color: categoryColors['tech-data'].ink }}>
-          <span className="text-sm font-bold">{t('lite.label')}</span>
-          <span className="font-display text-2xl font-extrabold">{t('landing.preview.saved', { mb: f.decimal(12) })}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /**
  * Landing (references: Landing, MobileLanding): an indigo hero with the pitch and ONE call to
@@ -56,24 +27,33 @@ export default function LandingPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-content flex-col gap-12 px-4 pb-16 pt-4 md:gap-16 md:px-6">
-      <section aria-labelledby="landing-title" className="adire grid grid-cols-1 items-center gap-10 rounded-xl bg-accent p-6 text-ink-inverse md:p-12 lg:grid-cols-2">
+      {/*
+        Hero. Phones: the single welcome screen (collage → headline → proof → Get started → Log in).
+        Wider: pitch on the left, the same collage on the right.
+      */}
+      <section aria-labelledby="landing-title" className="adire grid grid-cols-1 items-center gap-8 rounded-xl bg-accent p-6 text-ink-inverse md:gap-10 md:p-12 lg:grid-cols-2">
+        <AuthShowcase variant="landing" compact className="md:hidden" />
         <div className="flex flex-col items-start gap-5">
-          <p className="rounded-full bg-celebrate px-4 py-1 text-sm font-bold text-celebrate-ink">{t('landing.eyebrow')}</p>
+          <p className="hidden rounded-full bg-celebrate px-4 py-1 text-sm font-bold text-celebrate-ink md:block">{t('landing.eyebrow')}</p>
           <h1 id="landing-title" className="text-3xl text-ink-inverse md:text-5xl">
             {t('landing.title')}
           </h1>
-          <p className="max-w-prose text-lg text-accent-soft">{t('landing.subtitle')}</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2">
+          <p className="hidden max-w-prose text-lg text-accent-soft md:block">{t('landing.subtitle')}</p>
+          <ProofRow className="w-full md:max-w-lg" />
+          <div className="flex w-full flex-col items-stretch gap-x-5 gap-y-2 pt-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <ButtonLink to="/signup" variant="inverse" size="lg" iconEnd={ArrowRight}>
               {t('landing.cta')}
             </ButtonLink>
-            <Link to="/explore" className="inline-flex min-h-11 items-center font-bold text-ink-inverse underline underline-offset-4 focus-visible:outline-white">
+            <Link to="/login" className="inline-flex min-h-11 items-center justify-center font-bold text-ink-inverse underline underline-offset-4 focus-visible:outline-white md:hidden">
+              {t('auth.login.link')}
+            </Link>
+            <Link to="/explore" className="hidden min-h-11 items-center font-bold text-ink-inverse underline underline-offset-4 focus-visible:outline-white md:inline-flex">
               {t('landing.browseFirst')}
             </Link>
           </div>
-          <p className="text-sm text-accent-muted">{t('landing.ctaNote')}</p>
+          <p className="hidden text-sm text-accent-muted md:block">{t('landing.ctaNote')}</p>
         </div>
-        <Preview />
+        <AuthShowcase variant="landing" className="hidden w-full max-w-lg md:grid lg:ml-auto" />
       </section>
 
       <section aria-labelledby={whyId} className="flex flex-col gap-5">

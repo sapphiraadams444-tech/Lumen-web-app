@@ -109,9 +109,18 @@
       "body": "Obere ebumnuche na-aga n'ihu ka nnukwu mma. Anyị ga-echetara gị nwayọọ.",
       "hours_other": "Awa {{count}}",
       "options": {
-        "light": { "name": "Nwayọọ", "detail": "Ihe dịka nkeji 10 kwa ụbọchị" },
-        "steady": { "name": "Nkwụsi ike", "detail": "Ihe dịka nkeji 25 kwa ụbọchị" },
-        "focused": { "name": "Ntinye uche", "detail": "Ihe dịka nkeji 45 kwa ụbọchị" }
+        "light": {
+          "name": "Nwayọọ",
+          "detail": "Ihe dịka nkeji 10 kwa ụbọchị"
+        },
+        "steady": {
+          "name": "Nkwụsi ike",
+          "detail": "Ihe dịka nkeji 25 kwa ụbọchị"
+        },
+        "focused": {
+          "name": "Ntinye uche",
+          "detail": "Ihe dịka nkeji 45 kwa ụbọchị"
+        }
       },
       "note": "Ị jighị n'aka? Ị nwere ike ịgbanwe nke a mgbe ọ bụla na profaịlụ gị."
     },
@@ -121,5 +130,20 @@
     "skip": "Wụfee ugbu a",
     "toastDone": "Ihe niile adịla njikere, {{name}}! Lee kọọsụ ndị ahọọrọ gị.",
     "toastSkipped": "Ọ dịghị nsogbu. Ị nwere ike ịtọ ihe na-amasị gị mgbe ọ bụla na profaịlụ gị."
+  },
+  "auth": {
+    "showcase": {
+      "nextStep": "Nzọụkwụ gị ọzọ",
+      "startFree": "Malite n’efu taa",
+      "certificate": "Asambodo",
+      "certIncluded": "Asambodo gụnyere",
+      "offline": "Ọ na-arụ ọrụ na-enweghị ịntanetị",
+      "chip": "{{course}} · N’efu"
+    },
+    "proof": {
+      "courses_other": "Kọọsụ {{count}}",
+      "free": "Malite n’efu",
+      "offline": "Ọ na-arụ ọrụ na-enweghị ịntanetị"
+    }
   }
 }

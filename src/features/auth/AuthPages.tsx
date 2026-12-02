@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
-import { Eye, EyeOff, Feather, Info, Lock, Mail, UserRound } from '../../components/ui/icons';
+import { Eye, EyeOff, Info, Lock, Mail, UserRound } from '../../components/ui/icons';
+import { AuthShowcase, ProofRow } from '../../components/brand/AuthShowcase';
 import { useTranslation } from 'react-i18next';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -16,10 +17,12 @@ const MOCK_LATENCY = 700;
 const DEMO = { email: 'amina.yusuf@example.com', password: 'lumen-demo' };
 
 /**
- * Split auth layout (references: Login, Signup): an indigo panel with the promise on the left
- * (a slim logo band on phones), the form on paper on the right with language and Lite mode to hand.
+ * Split auth layout (references: Login, Signup). The indigo panel follows one focal visual →
+ * one benefit headline → one row of proof (a product collage, then the promise, then real facts).
+ * Phones keep a slim logo band so the form stays near the top.
  */
 function AuthShell({
+  variant,
   pitch,
   pitchBody,
   title,
@@ -27,6 +30,7 @@ function AuthShell({
   children,
   footer,
 }: {
+  variant: 'login' | 'signup';
   pitch: string;
   pitchBody: string;
   title: string;
@@ -34,19 +38,19 @@ function AuthShell({
   children: ReactNode;
   footer: ReactNode;
 }) {
-  const { t } = useTranslation();
   return (
     <div className="grid flex-1 grid-cols-1 gap-4 p-3 md:p-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <aside className="adire flex flex-col justify-between gap-8 rounded-xl bg-accent p-5 text-ink-inverse md:p-10">
         <Logo inverse onAccent to="/" />
+        {/* The focal visual: it takes the room between logo and headline (the upper half). */}
+        <div className="hidden flex-1 items-center lg:flex">
+          <AuthShowcase variant={variant} size="lg" className="mx-auto w-full max-w-xl" />
+        </div>
         <div className="hidden flex-col gap-4 lg:flex">
           <h2 className="text-3xl text-ink-inverse xl:text-4xl">{pitch}</h2>
           <p className="max-w-prose text-lg text-accent-soft">{pitchBody}</p>
+          <ProofRow className="mt-2" />
         </div>
-        <p className="hidden items-center gap-2 text-sm font-semibold text-accent-muted lg:flex">
-          <Feather aria-hidden className="h-5 w-5" />
-          {t('auth.lightOnData')}
-        </p>
       </aside>
       <section className="flex flex-col">
         <div className="flex justify-end gap-2">
@@ -157,6 +161,7 @@ export function LoginPage() {
 
   return (
     <AuthShell
+      variant="login"
       pitch={t('auth.login.pitch')}
       pitchBody={t('auth.login.pitchBody')}
       title={t('auth.login.title')}
@@ -236,6 +241,7 @@ export function SignupPage() {
 
   return (
     <AuthShell
+      variant="signup"
       pitch={t('auth.signup.pitch')}
       pitchBody={t('auth.signup.pitchBody')}
       title={t('auth.signup.title')}

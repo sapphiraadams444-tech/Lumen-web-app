@@ -112,9 +112,18 @@
       "hours_one": "Awa {{count}}",
       "hours_other": "Awa {{count}}",
       "options": {
-        "light": { "name": "Sauƙi", "detail": "Kimanin minti 10 a rana" },
-        "steady": { "name": "Matsakaici", "detail": "Kimanin minti 25 a rana" },
-        "focused": { "name": "Mai zurfi", "detail": "Kimanin minti 45 a rana" }
+        "light": {
+          "name": "Sauƙi",
+          "detail": "Kimanin minti 10 a rana"
+        },
+        "steady": {
+          "name": "Matsakaici",
+          "detail": "Kimanin minti 25 a rana"
+        },
+        "focused": {
+          "name": "Mai zurfi",
+          "detail": "Kimanin minti 45 a rana"
+        }
       },
       "note": "Ba ku tabbata ba? Kuna iya canza wannan a kowane lokaci a bayananku."
     },
@@ -124,5 +133,21 @@
     "skip": "Tsallake yanzu",
     "toastDone": "Komai ya shirya, {{name}}! Ga kwasa-kwasan da aka zaɓa muku.",
     "toastSkipped": "Ba matsala. Kuna iya saita sha'awarku a kowane lokaci a bayananku."
+  },
+  "auth": {
+    "showcase": {
+      "nextStep": "Mataki na gaba",
+      "startFree": "Fara kyauta yau",
+      "certificate": "Satifiket",
+      "certIncluded": "Da satifiket",
+      "offline": "Yana aiki ba tare da intanet ba",
+      "chip": "{{course}} · Kyauta"
+    },
+    "proof": {
+      "courses_one": "Kwas {{count}}",
+      "courses_other": "Kwasa-kwasai {{count}}",
+      "free": "Fara kyauta",
+      "offline": "Yana aiki ba tare da intanet ba"
+    }
   }
 }
