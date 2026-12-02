@@ -82,7 +82,7 @@ export function LiteModeSwitch({ className, compact }: { className?: string; com
     <Switch
       icon={Feather}
       label={t('lite.label')}
-      description={compact ? undefined : t('lite.description')}
+      description={t('lite.description')}
       compact={compact}
       checked={on}
       onChange={toggle}

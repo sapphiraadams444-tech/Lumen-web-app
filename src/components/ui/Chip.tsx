@@ -10,7 +10,10 @@ const base =
 interface ChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   children: ReactNode;
   icon?: IconComponent;
-  /** Toggle chip (filters, interests). Selected = ink fill + check icon, never colour alone. */
+  /**
+ * Toggle chip (filters, interests). Unselected chips are quiet (soft fill, no border) so a long
+ * list doesn't shout; selected = ink fill + check icon, never colour alone.
+ */
   selected?: boolean;
 }
 
@@ -24,7 +27,7 @@ export function Chip({ children, icon: Icon, selected, className, type = 'button
         'active:scale-[0.97]',
         selected
           ? 'border-ink bg-ink font-bold text-ink-inverse'
-          : 'border-line-outline bg-surface font-semibold text-ink hover:border-ink',
+          : 'border-transparent bg-surface-sunken font-medium text-ink-secondary hover:border-line-strong hover:text-ink',
         className,
       )}
       {...rest}

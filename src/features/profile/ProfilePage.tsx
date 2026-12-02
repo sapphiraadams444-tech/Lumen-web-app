@@ -1,46 +1,96 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Bell, ChevronRight, Download, Flame, LifeBuoy, LogOut, Move, RotateCcw, Wifi } from '../../components/ui/icons';
+import {
+  Bell,
+  ChevronRight,
+  Download,
+  Feather,
+  Flame,
+  Globe,
+  LifeBuoy,
+  LogOut,
+  Move,
+  RotateCcw,
+  Target,
+  UserRound,
+  Wifi,
+  type IconComponent,
+} from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Avatar } from '../../components/ui/Avatar';
 import { Button } from '../../components/ui/Button';
-import { Card } from '../../components/ui/Card';
 import { Chip } from '../../components/ui/Chip';
 import { Modal } from '../../components/ui/Dialog';
 import { Switch } from '../../components/ui/Switch';
 import { useToast } from '../../components/ui/Toast';
+import { PageHeader } from '../../components/layout/PageHeader';
 import { LiteModeSwitch } from '../../components/layout/LiteModeToggle';
+import { LanguageSwitcher, useLanguage } from '../../components/layout/LanguageSwitcher';
+import { LANGUAGE_NAMES } from '../../i18n/languages';
 import { useFormat } from '../../i18n/format';
 import { useLearner } from '../../state/learner';
 import { useSettings } from '../../state/settings';
 import { courseProgress } from '../../lib/progress';
 import { getCourse } from '../../data/courses';
+import { cn } from '../../lib/cn';
 
-function SettingsSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+/**
+ * A settings group (reference: the settings layout the learner shared): icon + title over a
+ * hairline, content indented under the title so each group reads as one block.
+ */
+function Group({ id, icon: Icon, title, children, className }: { id: string; icon: IconComponent; title: string; children: ReactNode; className?: string }) {
   return (
-    <Card as="section" aria-labelledby={`${id}-title`} id={id} padding="sm" className="flex scroll-mt-20 flex-col gap-1">
-      <h2 id={`${id}-title`} className="px-2 pb-2 text-base font-bold">
+    <section id={id} aria-labelledby={`${id}-title`} className={cn('flex scroll-mt-20 flex-col gap-3', className)}>
+      <h2 id={`${id}-title`} className="flex items-center gap-3 border-b border-line pb-3 text-base font-bold">
+        <Icon aria-hidden className="h-5 w-5 shrink-0 text-ink-muted" />
         {title}
       </h2>
-      {children}
-    </Card>
+      <div className="flex flex-col gap-1 md:pl-8">{children}</div>
+    </section>
+  );
+}
+
+/** One label/value pair in the account block. */
+function Detail({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-1">
+      <dt className="text-xs font-semibold text-ink-muted">{label}</dt>
+      <dd className="break-words font-semibold text-ink">{children}</dd>
+    </div>
+  );
+}
+
+/** A row that goes somewhere (Downloads, Help): same rhythm as the switches. */
+function LinkRow({ to, icon: Icon, label, hint }: { to: string; icon: IconComponent; label: string; hint: string }) {
+  return (
+    <Link to={to} className="flex min-h-12 items-center gap-4 rounded-md py-2 transition-colors duration-fast hover:bg-surface-sunken">
+      <Icon aria-hidden className="h-5 w-5 shrink-0 text-ink-secondary" />
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">{label}</span>
+        <span className="block text-sm text-ink-muted">{hint}</span>
+      </span>
+      <ChevronRight aria-hidden className="h-5 w-5 shrink-0 text-ink-muted" />
+    </Link>
   );
 }
 
 const GOALS = [null, 1, 3, 5] as const;
 
 /**
- * Profile & Settings (one page). Sections, in order:
- * Learning → Data & downloads → Notifications → Motion → Help → Account & demo.
+ * Profile and settings in one white sheet: the account across the top, then settings groups in
+ * two columns (one on phones): Learning · Notifications, Data and downloads · Accessibility,
+ * Help · Demo. One quiet primary-free page: every control saves as you go.
  */
 export default function ProfilePage() {
   const { t } = useTranslation();
   const f = useFormat();
   const navigate = useNavigate();
   const toast = useToast();
+  const accountId = useId();
   const { state, logOut, resetDemo, setWeeklyGoal } = useLearner();
   const { settings, update, reset: resetSettings } = useSettings();
   const [confirmReset, setConfirmReset] = useState(false);
+  const { language } = useLanguage();
   const name = state.account?.name ?? '';
 
   const enrolments = Object.values(state.enrolments);
@@ -50,146 +100,149 @@ export default function ProfilePage() {
   }).length;
   const downloads = Object.values(state.downloads);
   const downloadMb = downloads.reduce((n, d) => n + d.sizeMb, 0);
+  const logOutNow = () => {
+    logOut();
+    navigate('/', { replace: true });
+  };
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-      <h1 className="text-2xl md:text-3xl">{t('profile.title')}</h1>
+    <div className="flex flex-col gap-6">
+      <PageHeader title={t('profile.title')} />
 
-      <Card className="flex flex-col gap-4">
-        <div className="flex items-center gap-4">
-          <Avatar name={name} size="lg" />
-          <div className="min-w-0">
-            <p className="text-lg font-bold">{name}</p>
-            <p className="break-all text-sm text-ink-muted">{state.account?.email}</p>
+      <div className="flex flex-col gap-10 rounded-xl bg-surface p-5 md:p-8">
+        {/* Language is the first row on every screen size: it changes how everything else reads. */}
+        <section aria-labelledby="language-title" className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg bg-surface-sunken p-4">
+          <Globe aria-hidden className="h-6 w-6 shrink-0 text-ink" />
+          <div className="min-w-0 flex-1 basis-48">
+            <h2 id="language-title" className="text-sm font-bold text-ink-muted">
+              {t('language.label')}
+            </h2>
+            <p lang={language} className="font-display text-lg font-extrabold">
+              {LANGUAGE_NAMES[language].name}
+            </p>
+            <p className="text-sm text-ink-muted">{t('language.interfaceNote')}</p>
           </div>
+          <LanguageSwitcher variant="row" />
+        </section>
+
+        {/* Account: who you are and what you've done, with the way out on the right. */}
+        <section aria-labelledby={accountId} className="flex flex-col gap-5">
+          <h2 id={accountId} className="flex items-center gap-3 border-b border-line pb-3 text-base font-bold">
+            <UserRound aria-hidden className="h-5 w-5 shrink-0 text-ink-muted" />
+            {t('profile.accountTitle')}
+          </h2>
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:pl-8">
+            <div className="flex items-center gap-4 md:w-56 md:shrink-0 md:flex-col md:text-center">
+              <Avatar name={name} size="lg" className="md:h-24 md:w-24 md:text-2xl" />
+              <div className="min-w-0">
+                <p className="font-display text-xl font-extrabold tracking-tight">{name}</p>
+                <p className="text-sm text-ink-muted">{t('profile.role')}</p>
+              </div>
+            </div>
+            <dl className="grid min-w-0 flex-1 grid-cols-2 gap-x-6 gap-y-4 lg:grid-cols-3">
+              <Detail label={t('profile.fields.name')}>{name}</Detail>
+              <div className="col-span-2 lg:col-span-2">
+                <Detail label={t('profile.fields.email')}>{state.account?.email}</Detail>
+              </div>
+              <Detail label={t('profile.stats.courses')}>{enrolments.length - completedCount}</Detail>
+              <Detail label={t('profile.stats.completed')}>{completedCount}</Detail>
+              <Detail label={t('profile.stats.streak')}>
+                <span className="inline-flex items-center gap-1">
+                  <Flame aria-hidden filled className="h-4 w-4 text-ink" />
+                  {t('dashboard.streak.big', { count: state.streakDays })}
+                </span>
+              </Detail>
+            </dl>
+            <div className="flex flex-col gap-2 md:w-48 md:shrink-0">
+              <Button variant="danger" icon={LogOut} onClick={logOutNow} fullWidth>
+                {t('profile.logout')}
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
+          <Group id="learning" icon={Target} title={t('settings.sections.learning')}>
+            <fieldset className="flex flex-col gap-3 py-2">
+              <legend className="mb-1 font-semibold">{t('settings.weeklyGoal.label')}</legend>
+              <p className="text-sm text-ink-muted">{t('settings.weeklyGoal.hint')}</p>
+              <div className="flex flex-wrap gap-2">
+                {GOALS.map((g) => (
+                  <Chip key={g ?? 'none'} selected={state.weeklyGoalHours === g} onClick={() => setWeeklyGoal(g)}>
+                    {g === null ? t('settings.weeklyGoal.none') : t('onboarding.goal.hours', { count: g })}
+                  </Chip>
+                ))}
+              </div>
+            </fieldset>
+          </Group>
+
+          <Group id="notifications" icon={Bell} title={t('settings.sections.notifications')}>
+            <Switch
+              compact
+              label={t('settings.notifications.deadlines')}
+              description={t('settings.notifications.deadlinesHint')}
+              checked={settings.notifications.deadlines}
+              onChange={(v) => update({ notifications: { ...settings.notifications, deadlines: v } })}
+            />
+            <Switch
+              compact
+              label={t('settings.notifications.weeklyGoal')}
+              description={t('settings.notifications.weeklyGoalHint')}
+              checked={settings.notifications.weeklyGoal}
+              onChange={(v) => update({ notifications: { ...settings.notifications, weeklyGoal: v } })}
+            />
+            <Switch
+              compact
+              label={t('settings.notifications.newCourses')}
+              description={t('settings.notifications.newCoursesHint')}
+              checked={settings.notifications.newCourses}
+              onChange={(v) => update({ notifications: { ...settings.notifications, newCourses: v } })}
+            />
+            <p className="pt-2 text-xs text-ink-muted">{t('settings.notifications.mockNote')}</p>
+          </Group>
+
+          <Group id="data" icon={Feather} title={t('settings.sections.data')}>
+            <LiteModeSwitch compact />
+            <Switch
+              compact
+              icon={Wifi}
+              label={t('settings.wifiOnly.label')}
+              description={t('settings.wifiOnly.hint')}
+              checked={settings.wifiOnlyDownloads}
+              onChange={(v) => update({ wifiOnlyDownloads: v })}
+            />
+            <LinkRow
+              to="/downloads"
+              icon={Download}
+              label={t('settings.downloads.label')}
+              hint={t('downloads.summary', { count: downloads.length, size: f.decimal(downloadMb) })}
+            />
+          </Group>
+
+          <Group id="motion" icon={Move} title={t('settings.sections.motion')}>
+            <Switch
+              compact
+              label={t('settings.motion.label')}
+              description={t('settings.motion.hint')}
+              checked={settings.motion === 'reduce'}
+              onChange={(v) => update({ motion: v ? 'reduce' : 'system' })}
+            />
+          </Group>
+
+          <Group id="help" icon={LifeBuoy} title={t('settings.sections.help')}>
+            <LinkRow to="/help" icon={LifeBuoy} label={t('nav.help')} hint={t('settings.help.hint')} />
+          </Group>
+
+          <Group id="demo" icon={RotateCcw} title={t('profile.demoTitle')}>
+            <p className="text-sm text-ink-muted">{t('profile.resetHint')}</p>
+            <div className="pt-2">
+              <Button icon={RotateCcw} onClick={() => setConfirmReset(true)}>
+                {t('profile.reset')}
+              </Button>
+            </div>
+          </Group>
         </div>
-        <dl className="grid grid-cols-3 gap-2 border-t border-line pt-4 text-center">
-          <div>
-            <dt className="text-xs text-ink-muted">{t('profile.stats.courses')}</dt>
-            <dd className="text-xl font-bold">{enrolments.length - completedCount}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-ink-muted">{t('profile.stats.completed')}</dt>
-            <dd className="text-xl font-bold">{completedCount}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-ink-muted">{t('profile.stats.streak')}</dt>
-            <dd className="inline-flex items-center gap-1 text-xl font-bold">
-              <Flame aria-hidden className="h-5 w-5 text-accent" />
-              {state.streakDays}
-            </dd>
-          </div>
-        </dl>
-      </Card>
-
-      <SettingsSection id="learning" title={t('settings.sections.learning')}>
-        {/* PHASE 6: the "Language" row goes here, first in this section (above the weekly goal). */}
-        <fieldset className="flex flex-col gap-3 px-2 py-2">
-          <legend className="mb-1 font-semibold">{t('settings.weeklyGoal.label')}</legend>
-          <p className="text-sm text-ink-muted">{t('settings.weeklyGoal.hint')}</p>
-          <div className="flex flex-wrap gap-2">
-            {GOALS.map((g) => (
-              <Chip key={g ?? 'none'} selected={state.weeklyGoalHours === g} onClick={() => setWeeklyGoal(g)}>
-                {g === null ? t('settings.weeklyGoal.none') : t('onboarding.goal.hours', { count: g })}
-              </Chip>
-            ))}
-          </div>
-        </fieldset>
-      </SettingsSection>
-
-      <SettingsSection id="data" title={t('settings.sections.data')}>
-        <LiteModeSwitch className="px-2" />
-        <Switch
-          className="px-2"
-          icon={Wifi}
-          label={t('settings.wifiOnly.label')}
-          description={t('settings.wifiOnly.hint')}
-          checked={settings.wifiOnlyDownloads}
-          onChange={(v) => update({ wifiOnlyDownloads: v })}
-        />
-        <Link
-          to="/learning?tab=downloads"
-          className="flex min-h-12 items-center gap-4 rounded-md px-2 py-2 hover:bg-surface-sunken/60"
-        >
-          <Download aria-hidden className="h-5 w-5 shrink-0 text-ink-secondary" />
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold">{t('settings.downloads.label')}</span>
-            <span className="block text-sm text-ink-muted">
-              {t('downloads.summary', { count: downloads.length, size: f.decimal(downloadMb) })}
-            </span>
-          </span>
-          <ChevronRight aria-hidden className="h-5 w-5 text-ink-muted" />
-        </Link>
-      </SettingsSection>
-
-      <SettingsSection id="notifications" title={t('settings.sections.notifications')}>
-        <p className="flex items-start gap-2 px-2 pb-1 text-sm text-ink-muted">
-          <Bell aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
-          {t('settings.notifications.mockNote')}
-        </p>
-        <Switch
-          className="px-2"
-          label={t('settings.notifications.deadlines')}
-          description={t('settings.notifications.deadlinesHint')}
-          checked={settings.notifications.deadlines}
-          onChange={(v) => update({ notifications: { ...settings.notifications, deadlines: v } })}
-        />
-        <Switch
-          className="px-2"
-          label={t('settings.notifications.weeklyGoal')}
-          description={t('settings.notifications.weeklyGoalHint')}
-          checked={settings.notifications.weeklyGoal}
-          onChange={(v) => update({ notifications: { ...settings.notifications, weeklyGoal: v } })}
-        />
-        <Switch
-          className="px-2"
-          label={t('settings.notifications.newCourses')}
-          description={t('settings.notifications.newCoursesHint')}
-          checked={settings.notifications.newCourses}
-          onChange={(v) => update({ notifications: { ...settings.notifications, newCourses: v } })}
-        />
-      </SettingsSection>
-
-      <SettingsSection id="motion" title={t('settings.sections.motion')}>
-        <Switch
-          className="px-2"
-          icon={Move}
-          label={t('settings.motion.label')}
-          description={t('settings.motion.hint')}
-          checked={settings.motion === 'reduce'}
-          onChange={(v) => update({ motion: v ? 'reduce' : 'system' })}
-        />
-      </SettingsSection>
-
-      <SettingsSection id="help" title={t('settings.sections.help')}>
-        <Link to="/help" className="flex min-h-12 items-center gap-4 rounded-md px-2 py-2 hover:bg-surface-sunken/60">
-          <LifeBuoy aria-hidden className="h-5 w-5 shrink-0 text-ink-secondary" />
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold">{t('nav.help')}</span>
-            <span className="block text-sm text-ink-muted">{t('settings.help.hint')}</span>
-          </span>
-          <ChevronRight aria-hidden className="h-5 w-5 text-ink-muted" />
-        </Link>
-      </SettingsSection>
-
-      <SettingsSection id="account" title={t('profile.accountTitle')}>
-        <p className="px-2 text-sm text-ink-muted">{t('profile.resetHint')}</p>
-        <div className="flex flex-col gap-3 px-2 pt-2 sm:flex-row">
-          <Button icon={RotateCcw} onClick={() => setConfirmReset(true)}>
-            {t('profile.reset')}
-          </Button>
-          <Button
-            variant="danger"
-            icon={LogOut}
-            onClick={() => {
-              logOut();
-              navigate('/', { replace: true });
-            }}
-          >
-            {t('profile.logout')}
-          </Button>
-        </div>
-      </SettingsSection>
+      </div>
 
       <p className="text-center text-xs text-ink-muted">{t('settings.about')}</p>
 

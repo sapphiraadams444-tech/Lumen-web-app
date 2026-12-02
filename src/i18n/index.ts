@@ -1,16 +1,23 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from '../locales/en.json';
+import ha from '../locales/ha.json';
+import yo from '../locales/yo.json';
+import ig from '../locales/ig.json';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './languages';
 import { pseudoPostProcessor } from './pseudo';
 
 /**
- * i18n bootstrap. Phases 1–5 bundle English only. Phase 6 adds ha/yo/ig as
- * lazy-loaded bundles (i18n.addResourceBundle) so English users don't pay for them.
+ * i18n bootstrap. English is complete; ha/yo/ig are partial DRAFT bundles (see locales/GLOSSARY.md).
+ * fallbackLng 'en' means an untranslated key shows in English instead of breaking.
+ * Developer TODO: lazy-load ha/yo/ig with i18n.addResourceBundle so English users don't download them.
  */
 export const resources = {
   en: { translation: en },
-} as const;
+  ha: { translation: ha },
+  yo: { translation: yo },
+  ig: { translation: ig },
+};
 
 void i18n
   .use(pseudoPostProcessor)

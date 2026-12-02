@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { Search } from '../ui/icons';
 import { useTranslation } from 'react-i18next';
 import { LiteModePill } from './LiteModeToggle';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { cn } from '../../lib/cn';
 
 /** Compact course search for page headers: one step from any screen to results. */
@@ -48,8 +49,8 @@ interface PageHeaderProps {
 }
 
 /**
- * The header row from the references: title on the left; search (desktop) and the Lite mode
- * pill (tablet and desktop) on the right. On phones Lite mode lives in the top bar.
+ * The header row from the references: title on the left; search (desktop), the language pill and
+ * the Lite mode pill (tablet and desktop) on the right. On phones these live in the top bar / settings.
  */
 export function PageHeader({ title, titleId, eyebrow, subtitle, lead, search, className }: PageHeaderProps) {
   return (
@@ -65,7 +66,10 @@ export function PageHeader({ title, titleId, eyebrow, subtitle, lead, search, cl
         {subtitle && <p className="text-ink-muted">{subtitle}</p>}
       </div>
       {search && <HeaderSearch className="hidden lg:block" />}
-      <LiteModePill className="hidden md:inline-flex" />
+      <div className="hidden items-center gap-2 md:flex">
+        <LanguageSwitcher variant="pill" />
+        <LiteModePill />
+      </div>
     </header>
   );
 }

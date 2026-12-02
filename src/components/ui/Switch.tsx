@@ -8,7 +8,7 @@ interface SwitchProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
   icon?: IconComponent;
-  /** Smaller type and track to sit among navigation items. */
+  /** Smaller track, for lists of settings (reference: settings layout). */
   compact?: boolean;
   className?: string;
 }
@@ -31,7 +31,7 @@ export function Switch({ label, description, checked, onChange, icon: Icon, comp
     >
       {Icon && <Icon aria-hidden className={cn('h-5 w-5 shrink-0', checked ? 'text-accent-strong' : 'text-ink-secondary')} filled={checked} />}
       <span className="min-w-0 flex-1">
-        <span className={cn('block', compact ? 'text-sm font-medium text-ink-secondary' : 'font-semibold text-ink')}>{label}</span>
+        <span className="block font-semibold text-ink">{label}</span>
         {description && (
           <span id={descId} className="mt-0.5 block text-sm text-ink-muted">
             {description}

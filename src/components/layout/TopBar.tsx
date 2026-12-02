@@ -1,4 +1,5 @@
-import { Link } from 'react-router';
+import { Link, useMatch } from 'react-router';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { useTranslation } from 'react-i18next';
 import { Logo } from './Logo';
 import { LiteModeIconButton } from './LiteModeToggle';
@@ -10,11 +11,14 @@ export function TopBar() {
   const { t } = useTranslation();
   const { state } = useLearner();
   const name = state.account?.name ?? '';
+  // Home gets a globe button so a first-time learner can switch language straight away.
+  const onHome = useMatch('/home');
   return (
     <header className="md:hidden">
       <div className="flex min-h-16 items-center justify-between gap-2 px-4 pt-3">
         <Logo />
         <div className="flex items-center gap-2">
+          {onHome && <LanguageSwitcher variant="icon" />}
           <LiteModeIconButton />
           {name && (
             <Link to="/profile" aria-label={t('nav.profileCard', { name })} className="rounded-full">

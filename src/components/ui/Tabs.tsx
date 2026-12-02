@@ -20,7 +20,10 @@ interface TabsProps<T extends string> {
 export const tabId = (base: string, id: string) => `${base}-tab-${id}`;
 export const panelId = (base: string, id: string) => `${base}-panel-${id}`;
 
-/** Pill tabs (selected = ink fill). Arrow keys move between tabs; labels scroll horizontally instead of truncating. */
+/**
+ * Quiet pill tabs. Selected = pale indigo fill + deep indigo stroke and text; the rest are plain
+ * muted text until hovered. Arrow keys move between tabs; labels scroll instead of truncating.
+ */
 export function Tabs<T extends string>({ idBase, label, tabs, value, onChange, className }: TabsProps<T>) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -61,7 +64,7 @@ export function Tabs<T extends string>({ idBase, label, tabs, value, onChange, c
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(
               'inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border-1.5 px-4 text-sm transition-colors duration-fast',
-              selected ? 'border-ink bg-ink font-bold text-ink-inverse' : 'border-line-outline bg-surface font-semibold text-ink hover:border-ink',
+              selected ? 'border-accent-strong bg-accent-soft font-bold text-accent-strong' : 'border-transparent font-semibold text-ink-muted hover:bg-surface hover:text-ink',
             )}
           >
             <span className="whitespace-nowrap">{tab.label}</span>
@@ -69,13 +72,13 @@ export function Tabs<T extends string>({ idBase, label, tabs, value, onChange, c
               <span
                 className={cn(
                   'rounded-full px-2 text-xs font-bold',
-                  selected ? 'bg-surface text-ink' : 'bg-surface-sunken text-ink-secondary',
+                  selected ? 'bg-surface text-accent-strong' : 'bg-line text-ink-muted',
                 )}
               >
                 {tab.count}
               </span>
             )}
-            {/* Selected state = filled pill + weight, never colour alone */}
+            {/* Selected state = fill + stroke + weight, never colour alone */}
           </button>
         );
       })}

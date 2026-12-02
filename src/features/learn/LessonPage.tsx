@@ -9,6 +9,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { BottomSheet } from '../../components/ui/Dialog';
 import { useToast } from '../../components/ui/Toast';
 import { LiteModePill } from '../../components/layout/LiteModeToggle';
+import { LanguageSwitcher } from '../../components/layout/LanguageSwitcher';
 import { OfflineBanner } from '../../components/layout/OfflineBanner';
 import { DownloadButton } from '../../components/course/DownloadButton';
 import { NotFound } from '../errors/pages';
@@ -81,6 +82,7 @@ function LessonHeader({ course, ref_, total, lessonsDone, closeTo, onOutline }: 
             <span className="max-md:sr-only">{t('lesson.outline.button')}</span>
           </Button>
         )}
+        <LanguageSwitcher variant="pill" className="hidden md:block" />
         <LiteModePill className="hidden md:inline-flex" />
       </header>
     </div>

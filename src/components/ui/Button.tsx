@@ -6,7 +6,7 @@ import { cn } from '../../lib/cn';
 
 /**
  * primary: the ONE filled indigo action per screen.
- * secondary: ink outline (also Ask Lumen, always outlined).
+ * secondary: light outline that turns ink on hover, so only the indigo primary leads.
  * dark: ink fill, only on indigo or tinted surfaces where indigo would vanish.
  * inverse: white fill with ink text, the primary action on an indigo hero tile.
  * tertiary: text link. danger: destructive, outlined.
@@ -35,7 +35,7 @@ const sizes: Record<ButtonSize, string> = {
 const disabled = 'disabled:border-transparent disabled:bg-line disabled:text-ink-subtle';
 const variants: Record<ButtonVariant, string> = {
   primary: `bg-accent text-ink-inverse hover:bg-accent-hover active:bg-accent-press ${disabled}`,
-  secondary: `border-1.5 border-ink bg-transparent text-ink hover:bg-ink/5 ${disabled}`,
+  secondary: `border-1.5 border-line-outline bg-surface text-ink hover:border-ink ${disabled}`,
   dark: `bg-ink text-ink-inverse hover:bg-sidebar-hover ${disabled}`,
   inverse: `bg-surface text-ink hover:bg-accent-soft focus-visible:outline-white ${disabled}`,
   tertiary: 'text-accent hover:text-accent-strong hover:underline underline-offset-4 disabled:text-ink-subtle disabled:no-underline',

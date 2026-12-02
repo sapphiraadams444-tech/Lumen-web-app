@@ -1,11 +1,11 @@
 import { NavLink, useMatch } from 'react-router';
-import { LifeBuoy, Settings } from '../ui/icons';
+import { Settings } from '../ui/icons';
 import type { IconComponent } from '../ui/icons';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/cn';
 import { usePublishHeight } from '../../hooks/usePublishHeight';
 import { useLearner } from '../../state/learner';
-import { BOTTOM_ITEMS, HELP_PATH, SIDE_ITEMS } from './nav.config';
+import { BOTTOM_ITEMS, SIDE_ITEMS } from './nav.config';
 import { Logo, LogoMark } from './Logo';
 import { Avatar } from '../ui/Avatar';
 
@@ -13,7 +13,8 @@ import { Avatar } from '../ui/Avatar';
  * Navigation by width, all driven by nav.config:
  *   < 768    BottomNav: white, five labelled tabs in thumb reach (Amina, Tunde).
  *   768–1023 NavRail: 72px dark icon rail floating in the page gutter.
- *   ≥ 1024   Sidebar: 236px dark tile with Downloads top level, advisor, Settings and the profile row.
+ *   ≥ 1024   Sidebar: 236px dark tile with Downloads top level, Settings and the profile row.
+ * Support lives in Ask Lumen (always one tap away) and Help, reached from Profile and Settings.
  * Active = indigo pill + filled icon + bold label + aria-current, never colour alone.
  */
 
@@ -96,9 +97,6 @@ export function Sidebar() {
 
       <ul className="flex flex-col gap-1">
         <li>
-          <SideLink to={HELP_PATH} label={t('nav.advisor')} icon={LifeBuoy} />
-        </li>
-        <li>
           <SideLink to="/settings" label={t('nav.settings')} icon={Settings} end />
         </li>
       </ul>
@@ -155,8 +153,8 @@ export function NavRail() {
 
       <div className="flex-1" />
 
-      <NavLink to={HELP_PATH} aria-label={t('nav.advisor')} title={t('nav.advisor')} className={railState}>
-        {({ isActive }) => <LifeBuoy aria-hidden className="h-6 w-6" filled={isActive} />}
+      <NavLink to="/settings" aria-label={t('nav.settings')} title={t('nav.settings')} className={railState} end>
+        {({ isActive }) => <Settings aria-hidden className="h-6 w-6" filled={isActive} />}
       </NavLink>
       {name && (
         <NavLink

@@ -1,0 +1,125 @@
+{
+  "_status": "DRAFT – must be reviewed by a native speaker before submission",
+  "common": {
+    "skipToContent": "Wụga gaa n'isi ọdịnaya",
+    "stepOf": "Nzọụkwụ {{current}} n'ime {{total}}",
+    "stepOfNamed": "{{step}} · {{name}}"
+  },
+  "nav": {
+    "label": "Isi menu",
+    "homeLink": "Ụlọ Lumen",
+    "home": "Ụlọ",
+    "explore": "Chọpụta",
+    "learning": "Mmụta m",
+    "achievements": "Ihe m rụzuru",
+    "profile": "Profaịlụ",
+    "help": "Ebe enyemaka",
+    "settings": "Ntọala",
+    "logout": "Pụọ",
+    "downloads": "Nbudata",
+    "profileCard": "{{name}}, lee profaịlụ gị",
+    "short": {
+      "home": "Ụlọ",
+      "explore": "Chọpụta",
+      "learning": "Mmụta",
+      "achievements": "Onyinye",
+      "profile": "Profaịlụ",
+      "downloads": "Nbudata"
+    }
+  },
+  "header": {
+    "searchPlaceholder": "Chọọ kọọsụ"
+  },
+  "lite": {
+    "label": "Ọnọdụ Lite",
+    "description": "Ọ na-ezo foto na mmegharị iji chekwaa data.",
+    "toastOn": "Ọnọdụ Lite agbanyela. E mechiri foto na mmegharị iji chekwaa data.",
+    "toastOff": "Ọnọdụ Lite agbanyụọla. Foto alọghachila.",
+    "pillSaved": " · echekwara MB {{mb}}"
+  },
+  "language": {
+    "label": "Asụsụ",
+    "choose": "Họrọ asụsụ gị",
+    "change": "Gbanwee",
+    "menuLabel": "Gbanwee asụsụ",
+    "current": "Asụsụ: {{name}}",
+    "interfaceNote": "Nke a na-agbanwe bọtịnụ na menu nke ngwa ahụ. Ihe ọmụmụ ga-anọgide n'asụsụ e ji mee ha.",
+    "available": "Dị na {{languages}}",
+    "filter": "Asụsụ"
+  },
+  "home": {
+    "subtitle": "Gịnị ka ị chọrọ ịmụta taa?",
+    "heroMobile": "Gịnị ka ị ga-amụta taa, {{name}}?",
+    "search": {
+      "label": "Chọọ kọọsụ",
+      "placeholder": "Nwalee data, CV ma ọ bụ mmefu ego",
+      "submit": "Chọta kọọsụ"
+    },
+    "greeting": {
+      "morning": "Ụtụtụ ọma, {{name}}",
+      "afternoon": "Ehihie ọma, {{name}}",
+      "evening": "Mgbede ọma, {{name}}"
+    },
+    "popular": {
+      "title": "Ọchụchọ ndị a ma ama",
+      "data": "Nyocha data",
+      "cv": "Dee CV",
+      "budget": "Atụmatụ ego",
+      "freeCert": "N'efu nwere asambodo"
+    }
+  },
+  "continue": {
+    "cta": "Gaa n'ihu n'ihe ọmụmụ"
+  },
+  "progress": {
+    "modulesDone": "Emechaala modulu {{done}} n'ime {{total}}",
+    "toCertificate_other": "Modulu {{count}} fọdụrụ ka ị nweta asambodo gị"
+  },
+  "dashboard": {
+    "hero": {
+      "eyebrow": "Nzọụkwụ gị ọzọ · {{course}}",
+      "upNext": "Na-esote: Ihe ọmụmụ {{number}}, {{title}} (nkeji {{minutes}}).",
+      "withNote": "{{upNext}} {{note}}",
+      "meta": "{{done}} · ihe dịka nkeji {{minutes}} fọdụrụ · {{device}}",
+      "device": {
+        "laptop": "ị mụrụ ihe ikpeazụ na laptọọpụ gị",
+        "phone": "ị mụrụ ihe ikpeazụ na ekwentị gị"
+      }
+    }
+  },
+  "onboarding": {
+    "steps": {
+      "language": "Asụsụ",
+      "interests": "Ihe na-amasị gị",
+      "goal": "Ebumnuche izu"
+    },
+    "language": {
+      "title": "Họrọ asụsụ gị",
+      "body": "Ị nwere ike ịgbanwe ya mgbe ọ bụla na ntọala.",
+      "othersLabel": "Otu ajụjụ ahụ n'asụsụ ndị ọzọ"
+    },
+    "interests": {
+      "title": "Gịnị ka ị chọrọ ịmụta?",
+      "body": "Họrọ ole ị chọrọ. Anyị ga-atụ aro kọọsụ ndị dabara.",
+      "selected_other": "Ahọrọla isiokwu {{count}}",
+      "none": "Ọ dịbeghị ihe ahọrọ. Ị nwere ike ịwụfe nke a."
+    },
+    "goal": {
+      "title": "Oge ole ka ị nwere ike inye kwa izu?",
+      "body": "Obere ebumnuche na-aga n'ihu ka nnukwu mma. Anyị ga-echetara gị nwayọọ.",
+      "hours_other": "Awa {{count}}",
+      "options": {
+        "light": { "name": "Nwayọọ", "detail": "Ihe dịka nkeji 10 kwa ụbọchị" },
+        "steady": { "name": "Nkwụsi ike", "detail": "Ihe dịka nkeji 25 kwa ụbọchị" },
+        "focused": { "name": "Ntinye uche", "detail": "Ihe dịka nkeji 45 kwa ụbọchị" }
+      },
+      "note": "Ị jighị n'aka? Ị nwere ike ịgbanwe nke a mgbe ọ bụla na profaịlụ gị."
+    },
+    "back": "Azụ",
+    "next": "Ọzọ",
+    "finish": "Mechaa",
+    "skip": "Wụfee ugbu a",
+    "toastDone": "Ihe niile adịla njikere, {{name}}! Lee kọọsụ ndị ahọọrọ gị.",
+    "toastSkipped": "Ọ dịghị nsogbu. Ị nwere ike ịtọ ihe na-amasị gị mgbe ọ bụla na profaịlụ gị."
+  }
+}

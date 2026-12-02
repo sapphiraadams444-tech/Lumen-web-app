@@ -1,13 +1,13 @@
 import type { TFunction } from 'i18next';
 import type { IconComponent } from '../../components/ui/icons';
 import { CATEGORIES } from '../../data/categories';
+import { LANGUAGE_NAMES, SUPPORTED_LANGUAGES } from '../../i18n/languages';
 import type { Course } from '../../data/types';
 
 /**
  * Discovery filters are pure config: each group becomes a URL param
  * (?level=beginner,intermediate) and a set of chips. Options inside a group are
  * OR-ed; groups are AND-ed.
- * PHASE 6: add a { id: 'language', … } group here. Nothing else changes.
  */
 type Label = (t: TFunction, naira: (n: number) => string) => string;
 
@@ -69,6 +69,16 @@ export const FILTER_GROUPS: FilterGroup[] = [
         match: (c) => c.priceNaira > 0 && c.priceNaira < 10000,
       },
     ],
+  },
+  {
+    // Lesson language. Names are always in their own language, so they're not translated.
+    id: 'language',
+    title: (t) => t('language.filter'),
+    options: SUPPORTED_LANGUAGES.map((lng) => ({
+      id: lng,
+      label: () => LANGUAGE_NAMES[lng].name,
+      match: (course) => course.availableLanguages.includes(lng),
+    })),
   },
   {
     // A single yes/no option renders as a checkbox row, not a chip.

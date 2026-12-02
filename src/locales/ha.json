@@ -1,0 +1,128 @@
+{
+  "_status": "DRAFT – must be reviewed by a native speaker before submission",
+  "common": {
+    "skipToContent": "Tsallaka zuwa babban abin ciki",
+    "stepOf": "Mataki {{current}} cikin {{total}}",
+    "stepOfNamed": "{{step}} · {{name}}"
+  },
+  "nav": {
+    "label": "Babban menu",
+    "homeLink": "Gidan Lumen",
+    "home": "Gida",
+    "explore": "Bincika",
+    "learning": "Karatuna",
+    "achievements": "Nasarori",
+    "profile": "Bayanan kai",
+    "help": "Cibiyar taimako",
+    "settings": "Saituna",
+    "logout": "Fita",
+    "downloads": "Saukewa",
+    "profileCard": "{{name}}, duba bayanan kanku",
+    "short": {
+      "home": "Gida",
+      "explore": "Bincika",
+      "learning": "Karatu",
+      "achievements": "Nasarori",
+      "profile": "Bayanai",
+      "downloads": "Saukewa"
+    }
+  },
+  "header": {
+    "searchPlaceholder": "Nemi kwasa-kwasai"
+  },
+  "lite": {
+    "label": "Yanayin Lite",
+    "description": "Yana ɓoye hotuna da motsi don adana data.",
+    "toastOn": "An kunna Yanayin Lite. An kashe hotuna da motsi don adana data.",
+    "toastOff": "An kashe Yanayin Lite. Hotuna sun dawo.",
+    "pillSaved": " · an adana MB {{mb}}"
+  },
+  "language": {
+    "label": "Harshe",
+    "choose": "Zaɓi harshenku",
+    "change": "Canza",
+    "menuLabel": "Canza harshe",
+    "current": "Harshe: {{name}}",
+    "interfaceNote": "Wannan yana canza maɓallai da menu na manhajar. Darussa suna nan a harshen da aka yi su da shi.",
+    "available": "Akwai a {{languages}}",
+    "filter": "Harshe"
+  },
+  "home": {
+    "subtitle": "Me kuke so ku koya yau?",
+    "heroMobile": "Me za ku koya yau, {{name}}?",
+    "search": {
+      "label": "Nemi kwasa-kwasai",
+      "placeholder": "Gwada data, CV ko kasafin kuɗi",
+      "submit": "Nemo kwas"
+    },
+    "greeting": {
+      "morning": "Barka da safiya, {{name}}",
+      "afternoon": "Barka da rana, {{name}}",
+      "evening": "Barka da yamma, {{name}}"
+    },
+    "popular": {
+      "title": "Binciken da aka fi yi",
+      "data": "Nazarin bayanai",
+      "cv": "Rubuta CV",
+      "budget": "Kasafin kuɗi",
+      "freeCert": "Kyauta tare da satifiket"
+    }
+  },
+  "continue": {
+    "cta": "Ci gaba da darasi"
+  },
+  "progress": {
+    "modulesDone": "An gama sashe {{done}} cikin {{total}}",
+    "toCertificate_one": "Saura sashe {{count}} zuwa satifiket ɗinku",
+    "toCertificate_other": "Saura sassa {{count}} zuwa satifiket ɗinku"
+  },
+  "dashboard": {
+    "hero": {
+      "eyebrow": "Mataki na gaba · {{course}}",
+      "upNext": "Na gaba: Darasi na {{number}}, {{title}} (minti {{minutes}}).",
+      "withNote": "{{upNext}} {{note}}",
+      "meta": "{{done}} · saura kimanin minti {{minutes}} · {{device}}",
+      "device": {
+        "laptop": "karatun ƙarshe a kwamfutarku",
+        "phone": "karatun ƙarshe a wayarku"
+      }
+    }
+  },
+  "onboarding": {
+    "steps": {
+      "language": "Harshe",
+      "interests": "Sha'awarku",
+      "goal": "Burin mako"
+    },
+    "language": {
+      "title": "Zaɓi harshenku",
+      "body": "Kuna iya canza shi a kowane lokaci a saituna.",
+      "othersLabel": "Tambaya ɗaya a wasu harsuna"
+    },
+    "interests": {
+      "title": "Me kuke so ku koya?",
+      "body": "Zaɓi yadda kuke so. Za mu ba da shawarar kwasa-kwasan da suka dace.",
+      "selected_one": "An zaɓi batu {{count}}",
+      "selected_other": "An zaɓi batutuwa {{count}}",
+      "none": "Ba a zaɓi komai ba tukuna. Kuna iya tsallake wannan."
+    },
+    "goal": {
+      "title": "Lokaci nawa za ku iya bayarwa kowane mako?",
+      "body": "Ƙaramin buri mai ɗorewa ya fi babba. Za mu tunatar da ku a hankali.",
+      "hours_one": "Awa {{count}}",
+      "hours_other": "Awa {{count}}",
+      "options": {
+        "light": { "name": "Sauƙi", "detail": "Kimanin minti 10 a rana" },
+        "steady": { "name": "Matsakaici", "detail": "Kimanin minti 25 a rana" },
+        "focused": { "name": "Mai zurfi", "detail": "Kimanin minti 45 a rana" }
+      },
+      "note": "Ba ku tabbata ba? Kuna iya canza wannan a kowane lokaci a bayananku."
+    },
+    "back": "Baya",
+    "next": "Gaba",
+    "finish": "Gama",
+    "skip": "Tsallake yanzu",
+    "toastDone": "Komai ya shirya, {{name}}! Ga kwasa-kwasan da aka zaɓa muku.",
+    "toastSkipped": "Ba matsala. Kuna iya saita sha'awarku a kowane lokaci a bayananku."
+  }
+}

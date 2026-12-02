@@ -57,10 +57,7 @@ export default function HomePage() {
       <PageHeader className="hidden md:flex" lead={<p className="text-lg font-semibold">{t(greetingKey(new Date().getHours()), { name })}</p>} />
 
       {/* Hero renders instantly (no fake delay) so the first paint is useful on 3G. Phones: on paper; wider: an indigo tile. */}
-      <section
-        aria-labelledby="home-title"
-        className="flex flex-col gap-4 md:adire md:gap-5 md:rounded-xl md:bg-accent md:p-10 md:text-ink-inverse"
-      >
+      <section aria-labelledby="home-title" className="flex flex-col gap-4 md:adire md:gap-5 md:rounded-xl md:bg-accent md:p-10 md:text-ink-inverse">
         <h1 id="home-title" className="text-2xl md:text-4xl md:text-ink-inverse">
           <span className="md:hidden">{t('home.heroMobile', { name })}</span>
           <span className="hidden md:inline">{t('home.subtitle')}</span>
@@ -86,17 +83,26 @@ export default function HomePage() {
             {t('home.search.submit')}
           </Button>
         </form>
-        <div className="scrollbar-none -mx-4 flex items-center gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
-          <span className="mr-1 shrink-0 text-sm font-semibold text-ink-muted md:text-accent-muted">{t('home.popular.title')}</span>
-          {POPULAR.map((p) => (
-            <Link
-              key={p.id}
-              to={p.to}
-              className="inline-flex min-h-11 shrink-0 items-center rounded-full border-1.5 border-line-outline bg-surface px-4 text-sm font-semibold text-ink hover:border-ink md:border-white/40 md:bg-transparent md:text-ink-inverse md:hover:border-white md:hover:bg-white/10 md:focus-visible:outline-white"
-            >
-              {t(`home.popular.${p.id}`)}
-            </Link>
-          ))}
+        {/* Label above the chips: it names the group instead of competing with it. */}
+        <div className="flex flex-col gap-2">
+          <p id="popular-label" className="text-sm font-semibold text-ink-muted md:text-accent-muted">
+            {t('home.popular.title')}
+          </p>
+          <div
+            role="group"
+            aria-labelledby="popular-label"
+            className="scrollbar-none -mx-4 flex items-center gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+          >
+            {POPULAR.map((p) => (
+              <Link
+                key={p.id}
+                to={p.to}
+                className="inline-flex min-h-11 shrink-0 items-center rounded-full border-1.5 border-line-outline bg-surface px-4 text-sm font-semibold text-ink hover:border-ink md:border-white/40 md:bg-transparent md:text-ink-inverse md:hover:border-white md:hover:bg-white/10 md:focus-visible:outline-white"
+              >
+                {t(`home.popular.${p.id}`)}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

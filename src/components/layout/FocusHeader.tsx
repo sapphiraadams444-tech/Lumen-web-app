@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { ArrowLeft, X } from '../ui/icons';
 import { LiteModePill } from './LiteModeToggle';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface FocusHeaderProps {
   /** Where the way-out goes, and its accessible name. */
@@ -34,6 +35,7 @@ export function FocusHeader({ backTo, backLabel, backIcon = 'back', title, subti
             <p className="text-base font-bold leading-6 text-ink">{title}</p>
             {subtitle && <p className="text-sm text-ink-muted">{subtitle}</p>}
           </div>
+          <LanguageSwitcher variant="pill" className="hidden md:block" />
           <LiteModePill className="shrink-0" />
         </div>
         {children}

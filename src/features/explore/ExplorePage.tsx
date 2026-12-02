@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { SearchX, SlidersHorizontal, Search, X } from '../../components/ui/icons';
+import { ChevronDown, SearchX, SlidersHorizontal, Search, X } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -23,9 +23,7 @@ import { PageHeader } from '../../components/layout/PageHeader';
 import { AskLumenPrompt } from '../../components/assistant/AskLumenPrompt';
 
 function readFilters(params: URLSearchParams): ActiveFilters {
-  return Object.fromEntries(
-    FILTER_GROUPS.map((g) => [g.id, (params.get(g.id) ?? '').split(',').filter((id) => g.options.some((o) => o.id === id))]),
-  );
+  return Object.fromEntries(FILTER_GROUPS.map((g) => [g.id, (params.get(g.id) ?? '').split(',').filter((id) => g.options.some((o) => o.id === id))]));
 }
 
 /**
@@ -111,9 +109,7 @@ export default function ExplorePage() {
     );
 
   // Name the search in the count: "3 courses for “data”".
-  const countText = urlQuery.trim()
-    ? t('explore.countFor', { count: results.length, query: urlQuery.trim() })
-    : t('explore.count', { count: results.length });
+  const countText = urlQuery.trim() ? t('explore.countFor', { count: results.length, query: urlQuery.trim() }) : t('explore.count', { count: results.length });
 
   // Offline: no half-working search UI, just what still works.
   if (!online) {
@@ -184,17 +180,21 @@ export default function ExplorePage() {
             </h2>
             <label className="ml-auto flex items-center gap-2 text-sm font-semibold text-ink-muted">
               <span className="max-sm:sr-only">{t('explore.sort.label')}</span>
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value as SortId)}
-                className="min-h-11 rounded-full border-1.5 border-line-outline bg-surface px-4 text-sm font-semibold text-ink hover:border-ink"
-              >
-                {SORTS.map((s) => (
-                  <option key={s} value={s} disabled={s === 'relevance' && tokens.length === 0}>
-                    {t(`explore.sort.${s}`)}
-                  </option>
-                ))}
-              </select>
+              {/* Native select for phones and screen readers; custom chevron so it matches the other pills. */}
+              <span className="relative inline-flex">
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as SortId)}
+                  className="min-h-11 appearance-none rounded-full border-1.5 border-line-outline bg-surface py-2 pl-4 pr-10 text-sm font-semibold text-ink transition-colors duration-fast hover:border-ink-muted"
+                >
+                  {SORTS.map((s) => (
+                    <option key={s} value={s} disabled={s === 'relevance' && tokens.length === 0}>
+                      {t(`explore.sort.${s}`)}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown aria-hidden className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
+              </span>
             </label>
           </div>
 

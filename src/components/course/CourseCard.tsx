@@ -6,6 +6,7 @@ import type { Course } from '../../data/types';
 import { cn } from '../../lib/cn';
 import { CourseThumbnail } from './CourseThumbnail';
 import { PriceTag } from './PriceTag';
+import { LanguageBadge } from './LanguageBadge';
 import { Rating } from './Rating';
 import { getCategory } from '../../data/categories';
 
@@ -50,8 +51,9 @@ export function CourseCard({ course, layout = 'vertical', actions, headingLevel:
       />
 
       <div className={cn('flex min-w-0 flex-1 flex-col gap-1', !horizontal && !responsive && 'px-2 pb-2', responsive && 'md:px-2 md:pb-2')}>
-        <p className="text-xs font-bold" style={{ color: tint.ink }}>
-          {t(`categories.${course.category}`)}
+        <p className="flex items-center justify-between gap-2 text-xs font-bold" style={{ color: tint.ink }}>
+          <span>{t(`categories.${course.category}`)}</span>
+          <LanguageBadge languages={course.availableLanguages} />
         </p>
         <Heading className="text-base leading-6">
           <Link
@@ -67,7 +69,6 @@ export function CourseCard({ course, layout = 'vertical', actions, headingLevel:
           <li>{t(`course.level.${course.level}`)}</li>
           <li>{t('course.weeks', { count: course.durationWeeks })}</li>
           {showHours && <li>{t('course.hoursShort', { count: course.totalHours })}</li>}
-          {/* PHASE 6: <LanguageBadge languages={course.availableLanguages} /> goes here as another <li>. */}
         </ul>
 
         <Rating rating={course.rating} count={course.reviewCount} />

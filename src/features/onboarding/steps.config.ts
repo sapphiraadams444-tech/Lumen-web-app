@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import type { CategoryId } from '../../data/types';
-import { GoalStep, InterestsStep } from './steps';
+import { GoalStep, InterestsStep, LanguageStep } from './steps';
 
 export interface OnboardingDraft {
   interests: CategoryId[];
@@ -14,14 +14,14 @@ export interface StepProps {
   headingId: string;
 }
 
-export type OnboardingStepId = 'interests' | 'goal';
+export type OnboardingStepId = 'language' | 'interests' | 'goal';
 
 /**
  * Onboarding is a config array: order here = order on screen = "Step X of Y".
- * PHASE 6: prepend { id: 'language', Component: LanguageStep } and add its
- * label key (onboarding.steps.language.label). No other code changes.
+ * Language comes first so everything after it is already in the learner's language.
  */
 export const ONBOARDING_STEPS: ReadonlyArray<{ id: OnboardingStepId; Component: ComponentType<StepProps> }> = [
+  { id: 'language', Component: LanguageStep },
   { id: 'interests', Component: InterestsStep },
   { id: 'goal', Component: GoalStep },
 ];

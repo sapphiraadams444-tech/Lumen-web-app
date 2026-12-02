@@ -23,7 +23,7 @@
     "learning": "My learning",
     "achievements": "Achievements",
     "profile": "Profile",
-    "help": "Help & advisor",
+    "help": "Help centre",
     "viewProfile": "View profile",
     "settings": "Settings",
     "logout": "Log out",
@@ -302,8 +302,8 @@
       "learning": "Learning",
       "data": "Data and downloads",
       "notifications": "Notifications",
-      "motion": "Motion",
-      "help": "Help"
+      "motion": "Accessibility",
+      "help": "Help and support"
     },
     "weeklyGoal": {
       "label": "Weekly goal",
@@ -322,7 +322,7 @@
       "hint": "Lumen already follows your device setting. Turn this on to stop all animation in the app."
     },
     "help": {
-      "hint": "Ask an advisor about courses, payments or your account."
+      "hint": "FAQs about courses, payments and your account. Ask Lumen is always one tap away too."
     },
     "about": "Lumen prototype · demo data only · nothing leaves this device"
   },
@@ -840,6 +840,7 @@
   },
   "onboarding": {
     "steps": {
+      "language": "Language",
       "interests": "Your interests",
       "goal": "Weekly goal"
     },
@@ -876,12 +877,16 @@
     "finish": "Finish",
     "skip": "Skip for now",
     "toastDone": "You're all set, {{name}}! Here are courses picked for you.",
-    "toastSkipped": "No problem. You can set your interests any time in your profile."
+    "toastSkipped": "No problem. You can set your interests any time in your profile.",
+    "language": {
+      "title": "Choose your language",
+      "body": "You can change it any time in settings.",
+      "othersLabel": "The same question in other languages"
+    }
   },
   "profile": {
-    "title": "Profile",
-    "dataTitle": "Data saving",
-    "accountTitle": "Account and demo",
+    "title": "Profile and settings",
+    "accountTitle": "Account",
     "resetHint": "Reset the demo to bring back Amina's courses, streak and certificate.",
     "reset": "Reset demo",
     "logout": "Log out",
@@ -896,6 +901,12 @@
       "courses": "In progress",
       "completed": "Completed",
       "streak": "Day streak"
+    },
+    "demoTitle": "Demo",
+    "role": "Learner",
+    "fields": {
+      "name": "Name",
+      "email": "Email"
     }
   },
   "downloads": {
@@ -1383,7 +1394,7 @@
     "achievements": "Achievements",
     "certificate": "Certificate",
     "profile": "Profile and settings",
-    "help": "Help and advisor",
+    "help": "Help centre",
     "styleguide": "Design system",
     "notFound": "Page not found",
     "downloads": "Downloads"
@@ -1447,10 +1458,14 @@
     "career": "Career",
     "finance": "Money"
   },
-  "contentLanguages": {
-    "en": "English",
-    "ha": "Hausa",
-    "yo": "Yorùbá",
-    "ig": "Igbo"
+  "language": {
+    "label": "Language",
+    "choose": "Choose your language",
+    "change": "Change",
+    "menuLabel": "Change language",
+    "current": "Language: {{name}}",
+    "interfaceNote": "This changes the app's buttons and menus. Lessons stay in the language they were made in.",
+    "available": "Available in {{languages}}",
+    "filter": "Language"
   }
 }

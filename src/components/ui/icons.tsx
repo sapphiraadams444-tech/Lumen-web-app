@@ -118,6 +118,7 @@ export const PartyPopper = icon('confetti', 'PartyPopper');
 export const Lightbulb = icon('lightbulb', 'Lightbulb');
 export const CalendarClock = icon('calendar-check', 'CalendarClock');
 export const Languages = icon('translate', 'Languages');
+export const Globe = icon('globe', 'Globe');
 export const Move = icon('arrows-out-cardinal', 'Move');
 export const Sparkles = icon('sparkle', 'Sparkles');
 export const SendHorizontal = icon('paper-plane-right', 'SendHorizontal');

@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, Clock, Compass, Download, LifeBuoy, Star } from '../../components/ui/icons';
+import { useNavigate, useParams } from 'react-router';
+import { ArrowLeft, ArrowRight, Award, CheckCircle2, Clock, Compass, Download, Star } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { ButtonLink } from '../../components/ui/Button';
 import { Avatar } from '../../components/ui/Avatar';
@@ -8,6 +8,7 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { SegmentedProgress } from '../../components/ui/ProgressBar';
 import { LoadingRegion, Skeleton, SkeletonText } from '../../components/ui/Skeleton';
 import { ModuleList } from '../../components/course/ModuleList';
+import { LanguageBadge } from '../../components/course/LanguageBadge';
 import { useDuration } from '../../components/course/useDuration';
 import { PageGate } from '../../components/feedback/PageStates';
 import { getCategory } from '../../data/categories';
@@ -131,16 +132,6 @@ function Instructor({ course }: { course: Course }) {
   );
 }
 
-function AdvisorLink() {
-  const { t } = useTranslation();
-  return (
-    <Link to="/help" className="inline-flex min-h-11 items-center gap-2 rounded-md font-bold text-accent underline-offset-4 hover:underline">
-      <LifeBuoy aria-hidden className="h-5 w-5" />
-      {t('courseDetails.questions')}
-    </Link>
-  );
-}
-
 /** Phones: a sticky bar with the fee and Enrol (replaces the bottom nav here; reference: MobileCourse). */
 function StickyEnrolBar({ course }: { course: Course }) {
   const { t } = useTranslation();
@@ -239,7 +230,6 @@ export default function CourseDetailsPage() {
     t('courseDetails.lessons', { count: lessonCount(course) }),
     ...(course.certificate ? [t('course.certificate')] : []),
     t('courseDetails.ratingLine', { rating: f.rating(course.rating), count: course.reviewCount, formatted: f.number(course.reviewCount) }),
-    f.list(course.availableLanguages.map((l) => t(`contentLanguages.${l}`))),
   ];
 
   // The header (title, summary, fee) shows instantly: the learner already saw it on the card
@@ -270,6 +260,8 @@ export default function CourseDetailsPage() {
                   <li key={m}>{m}</li>
                 ))}
               </ul>
+              {/* Lessons come in these languages; the interface language is separate. */}
+              <LanguageBadge languages={course.availableLanguages} className="bg-surface" />
             </header>
 
             {/* Tablet: the enrol card sits right under the hero (reference: TabletCourse). */}
@@ -337,10 +329,9 @@ export default function CourseDetailsPage() {
                   </ul>
                 </Tile>
 
-                {/* Phones and tablets: instructor and advisor after the content. */}
-                <div className="flex flex-col gap-3 lg:hidden">
+                {/* Phones and tablets: the instructor after the content. */}
+                <div className="lg:hidden">
                   <Instructor course={course} />
-                  <AdvisorLink />
                 </div>
               </div>
             </PageGate>
@@ -350,7 +341,6 @@ export default function CourseDetailsPage() {
             <div className="sticky top-6 flex flex-col gap-4">
               <EnrolCard course={course} />
               <Instructor course={course} />
-              <AdvisorLink />
             </div>
           </aside>
         </div>

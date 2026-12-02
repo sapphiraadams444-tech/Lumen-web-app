@@ -1,0 +1,125 @@
+{
+  "_status": "DRAFT – must be reviewed by a native speaker before submission",
+  "common": {
+    "skipToContent": "Fò lọ sí àkóónú pàtàkì",
+    "stepOf": "Ìgbésẹ̀ {{current}} nínú {{total}}",
+    "stepOfNamed": "{{step}} · {{name}}"
+  },
+  "nav": {
+    "label": "Àkójọ pàtàkì",
+    "homeLink": "Ilé Lumen",
+    "home": "Ilé",
+    "explore": "Ṣàwárí",
+    "learning": "Ẹ̀kọ́ mi",
+    "achievements": "Àṣeyọrí",
+    "profile": "Profaili",
+    "help": "Ibùdó ìrànlọ́wọ́",
+    "settings": "Ètò",
+    "logout": "Jáde",
+    "downloads": "Ìgbàsílẹ̀",
+    "profileCard": "{{name}}, wo profaili rẹ",
+    "short": {
+      "home": "Ilé",
+      "explore": "Ṣàwárí",
+      "learning": "Ẹ̀kọ́",
+      "achievements": "Àmì-ẹ̀yẹ",
+      "profile": "Profaili",
+      "downloads": "Ìgbàsílẹ̀"
+    }
+  },
+  "header": {
+    "searchPlaceholder": "Wá àwọn kọ́ọ̀sì"
+  },
+  "lite": {
+    "label": "Ipò Lite",
+    "description": "Ó ń fi àwọn àwòrán àti ìṣípòpadà pamọ́ láti dín lílo dátà kù.",
+    "toastOn": "Ipò Lite ti wà. A ti pa àwòrán àti ìṣípòpadà láti dín dátà kù.",
+    "toastOff": "Ipò Lite ti kúrò. Àwọn àwòrán ti padà.",
+    "pillSaved": " · MB {{mb}} ti fipamọ́"
+  },
+  "language": {
+    "label": "Èdè",
+    "choose": "Yan èdè rẹ",
+    "change": "Yí padà",
+    "menuLabel": "Yí èdè padà",
+    "current": "Èdè: {{name}}",
+    "interfaceNote": "Èyí ń yí àwọn bọ́tìnnì àti àkójọ inú áàpù padà. Àwọn ẹ̀kọ́ máa wà ní èdè tí wọ́n fi ṣe wọ́n.",
+    "available": "Ó wà ní {{languages}}",
+    "filter": "Èdè"
+  },
+  "home": {
+    "subtitle": "Kí ni o fẹ́ kọ́ lónìí?",
+    "heroMobile": "Kí ni ìwọ yóò kọ́ lónìí, {{name}}?",
+    "search": {
+      "label": "Wá àwọn kọ́ọ̀sì",
+      "placeholder": "Gbìyànjú dátà, CV tàbí ìnáwó",
+      "submit": "Wá kọ́ọ̀sì"
+    },
+    "greeting": {
+      "morning": "Ẹ káàárọ̀, {{name}}",
+      "afternoon": "Ẹ káàsán, {{name}}",
+      "evening": "Ẹ káalẹ́, {{name}}"
+    },
+    "popular": {
+      "title": "Àwọn ìwádìí tó gbajúmọ̀",
+      "data": "Àyẹ̀wò dátà",
+      "cv": "Kọ CV",
+      "budget": "Ìṣètò ìnáwó",
+      "freeCert": "Ọ̀fẹ́ pẹ̀lú ìwé-ẹ̀rí"
+    }
+  },
+  "continue": {
+    "cta": "Tẹ̀síwájú ẹ̀kọ́"
+  },
+  "progress": {
+    "modulesDone": "O ti parí módù {{done}} nínú {{total}}",
+    "toCertificate_other": "Módù {{count}} ló kù kí o tó gba ìwé-ẹ̀rí rẹ"
+  },
+  "dashboard": {
+    "hero": {
+      "eyebrow": "Ìgbésẹ̀ rẹ tó kàn · {{course}}",
+      "upNext": "Èyí tó kàn: Ẹ̀kọ́ {{number}}, {{title}} (ìṣẹ́jú {{minutes}}).",
+      "withNote": "{{upNext}} {{note}}",
+      "meta": "{{done}} · nǹkan bí ìṣẹ́jú {{minutes}} ló kù · {{device}}",
+      "device": {
+        "laptop": "o kẹ́kọ̀ọ́ kẹ́yìn lórí kọ̀ǹpútà rẹ",
+        "phone": "o kẹ́kọ̀ọ́ kẹ́yìn lórí fóònù rẹ"
+      }
+    }
+  },
+  "onboarding": {
+    "steps": {
+      "language": "Èdè",
+      "interests": "Ohun tí o fẹ́ràn",
+      "goal": "Àfojúsùn ọ̀sẹ̀"
+    },
+    "language": {
+      "title": "Yan èdè rẹ",
+      "body": "O lè yí i padà nígbàkúùgbà nínú ètò.",
+      "othersLabel": "Ìbéèrè kan náà ní àwọn èdè mìíràn"
+    },
+    "interests": {
+      "title": "Kí ni o fẹ́ kọ́?",
+      "body": "Yan iye tí o bá fẹ́. A ó dábàá àwọn kọ́ọ̀sì tó bá a mu.",
+      "selected_other": "O ti yan kókó {{count}}",
+      "none": "O kò tíì yan nǹkan kan. O lè fò ó."
+    },
+    "goal": {
+      "title": "Àkókò mélòó ni o lè fi sílẹ̀ lọ́sẹ̀?",
+      "body": "Àfojúsùn kékeré tó dúró ṣinṣin dára ju ńlá lọ. A ó máa rán ọ létí jẹ́jẹ́.",
+      "hours_other": "Wákàtí {{count}}",
+      "options": {
+        "light": { "name": "Fẹ́ẹ́rẹ́", "detail": "Nǹkan bí ìṣẹ́jú 10 lójúmọ́" },
+        "steady": { "name": "Déédé", "detail": "Nǹkan bí ìṣẹ́jú 25 lójúmọ́" },
+        "focused": { "name": "Àfọkànsí", "detail": "Nǹkan bí ìṣẹ́jú 45 lójúmọ́" }
+      },
+      "note": "Kò dá ọ lójú? O lè yí èyí padà nígbàkúùgbà nínú profaili rẹ."
+    },
+    "back": "Padà",
+    "next": "Tẹ̀síwájú",
+    "finish": "Parí",
+    "skip": "Fò ó fún báyìí",
+    "toastDone": "Gbogbo nǹkan ti ṣetán, {{name}}! Àwọn kọ́ọ̀sì tí a yàn fún ọ nìyí.",
+    "toastSkipped": "Kò burú. O lè ṣètò ohun tí o fẹ́ràn nígbàkúùgbà nínú profaili rẹ."
+  }
+}
