@@ -36,7 +36,7 @@ export function BottomNav() {
               className={({ isActive }) =>
                 cn(
                   'flex min-h-16 flex-col items-center justify-start gap-1 px-1 pb-2 pt-2 text-center text-xs leading-4',
-                  isActive ? 'font-bold text-accent' : 'font-semibold text-ink-muted',
+                  isActive ? 'font-bold text-accent' : 'font-normal text-ink-muted',
                 )
               }
             >
@@ -58,7 +58,7 @@ export function BottomNav() {
 
 const sideItem = 'flex min-h-12 items-center gap-3 rounded-md px-3.5 text-base transition-colors duration-fast';
 const sideState = ({ isActive }: { isActive: boolean }) =>
-  cn(sideItem, isActive ? 'bg-accent font-bold text-ink-inverse' : 'font-semibold text-sidebar-text hover:bg-sidebar-hover hover:text-ink-inverse');
+  cn(sideItem, isActive ? 'bg-accent font-bold text-ink-inverse' : 'font-normal text-sidebar-text hover:bg-sidebar-hover hover:text-ink-inverse');
 
 function SideLink({ to, label, icon: Icon, end }: { to: string; label: string; icon: IconComponent; end?: boolean }) {
   return (
@@ -107,8 +107,8 @@ export function Sidebar() {
           aria-label={t('nav.profileCard', { name })}
           className={({ isActive }) =>
             cn(
-              'mt-2 flex min-h-12 items-center gap-3 border-t border-sidebar-line px-3 pt-3.5 text-sm font-semibold text-ink-inverse hover:underline',
-              isActive && 'underline underline-offset-4',
+              'mt-2 flex min-h-12 items-center gap-3 border-t border-sidebar-line px-3 pt-3.5 text-sm font-normal text-ink-inverse hover:underline',
+              isActive && 'font-bold underline underline-offset-4',
             )
           }
         >

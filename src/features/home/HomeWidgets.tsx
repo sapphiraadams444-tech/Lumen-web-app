@@ -73,8 +73,8 @@ export function ContinueStrip({ item }: { item: InProgress }) {
   const accentBar = bar('accent');
   return (
     <>
-      <Link to={to} className="adire flex items-center gap-3 rounded-xl bg-accent p-4 text-ink-inverse md:hidden">
-        <span className="flex min-w-0 flex-1 flex-col gap-2">
+      <Link to={to} className="adire flex items-center gap-4 rounded-xl bg-accent px-5 py-6 text-ink-inverse md:hidden">
+        <span className="flex min-w-0 flex-1 flex-col gap-3">
           <span className="text-sm font-semibold text-accent-muted">{t('home.continue.mobileTitle', { course: course.title })}</span>
           <span className="font-display text-lg font-extrabold leading-6 tracking-tight">{toCert}</span>
           {inverseBar}

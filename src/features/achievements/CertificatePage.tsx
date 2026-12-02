@@ -133,11 +133,12 @@ export default function CertificatePage() {
             <h2 id="download-title" className="text-xl">
               {t('certificate.downloadTitle')}
             </h2>
+            {/* Two equal buttons with short labels, so neither ever wraps. */}
             <div className="grid grid-cols-2 gap-3">
-              <Button icon={ImageDown} onClick={downloadPng} loading={busy}>
+              <Button icon={ImageDown} onClick={downloadPng} loading={busy} fullWidth className="whitespace-nowrap px-4">
                 {t('certificate.png')}
               </Button>
-              <Button icon={FileDown} onClick={() => window.print()}>
+              <Button icon={FileDown} onClick={() => window.print()} fullWidth className="whitespace-nowrap px-4">
                 {t('certificate.pdf')}
               </Button>
             </div>

@@ -229,7 +229,7 @@ function ConfirmStep({ course }: { course: Course }) {
         </StickyBar>
       }
     >
-      <h1 className="text-2xl md:text-3xl">{t('enrol.confirm.title')}</h1>
+      <h1 className="text-2xl">{t('enrol.confirm.title')}</h1>
       <CourseBox course={course} />
       <div className="flex flex-col gap-3 rounded-xl bg-surface p-5 md:p-6">
         <h2 className="text-base font-bold">{t('courseDetails.included.title')}</h2>
@@ -448,7 +448,7 @@ function PayStep({ course }: { course: Course }) {
         </StickyBar>
       }
     >
-      <h1 className="text-2xl md:text-3xl">{t('enrol.pay.methodTitle')}</h1>
+      <h1 className="text-2xl">{t('enrol.pay.methodTitle')}</h1>
 
       {failed && (
         <div id="payment-error" tabIndex={-1} className="focus:outline-none">
@@ -641,7 +641,7 @@ function SuccessStep({ course }: { course: Course }) {
           <PartyPopper aria-hidden className="h-8 w-8" filled />
         </span>
         <div className="flex flex-col gap-2">
-          <h1 className="text-3xl md:text-4xl">{t('enrol.success.title')}</h1>
+          <h1 className="text-3xl">{t('enrol.success.title')}</h1>
           <p className="text-lg text-ink">{t('enrol.success.bodyWithReceipt', { body: t('enrol.success.body', { course: course.title }), receipt })}</p>
         </div>
 

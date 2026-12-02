@@ -59,7 +59,7 @@ export function PageHeader({ title, titleId, eyebrow, subtitle, lead, search, cl
         {lead}
         {eyebrow}
         {title && (
-          <h1 id={titleId} className="text-2xl md:text-3xl">
+          <h1 id={titleId} className="text-2xl">
             {title}
           </h1>
         )}

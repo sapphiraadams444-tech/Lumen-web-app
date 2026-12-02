@@ -12,7 +12,7 @@ export function InterestsStep({ draft, setDraft, headingId }: StepProps) {
     <fieldset className="flex flex-col gap-6">
       <legend className="sr-only">{t('onboarding.interests.title')}</legend>
       <div className="flex flex-col gap-2">
-        <h1 id={headingId} className="text-3xl">
+        <h1 id={headingId} className="text-2xl">
           {t('onboarding.interests.title')}
         </h1>
         <p className="text-ink-muted">{t('onboarding.interests.body')}</p>
@@ -74,7 +74,7 @@ export function GoalStep({ draft, setDraft, headingId }: StepProps) {
     <fieldset className="flex flex-col gap-6">
       <legend className="sr-only">{t('onboarding.goal.title')}</legend>
       <div className="flex flex-col gap-2">
-        <h1 id={headingId} className="text-3xl">
+        <h1 id={headingId} className="text-2xl">
           {t('onboarding.goal.title')}
         </h1>
         <p className="text-ink-muted">{t('onboarding.goal.body')}</p>
@@ -136,7 +136,7 @@ export function LanguageStep({ headingId }: StepProps) {
     <fieldset className="flex flex-col gap-6">
       <legend className="sr-only">{t('onboarding.language.title')}</legend>
       <div className="flex flex-col gap-2">
-        <h1 id={headingId} className="text-3xl">
+        <h1 id={headingId} className="text-2xl">
           {t('onboarding.language.title')}
         </h1>
         <ul aria-label={t('onboarding.language.othersLabel')} className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">

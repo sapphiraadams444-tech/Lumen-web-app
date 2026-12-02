@@ -58,7 +58,7 @@ export default function HomePage() {
 
       {/* Hero renders instantly (no fake delay) so the first paint is useful on 3G. Phones: on paper; wider: an indigo tile. */}
       <section aria-labelledby="home-title" className="flex flex-col gap-4 md:adire md:gap-5 md:rounded-xl md:bg-accent md:p-10 md:text-ink-inverse">
-        <h1 id="home-title" className="text-2xl md:text-4xl md:text-ink-inverse">
+        <h1 id="home-title" className="text-2xl md:text-3xl md:text-ink-inverse">
           <span className="md:hidden">{t('home.heroMobile', { name })}</span>
           <span className="hidden md:inline">{t('home.subtitle')}</span>
         </h1>

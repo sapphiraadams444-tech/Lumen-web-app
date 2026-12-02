@@ -39,7 +39,7 @@ export default function CourseCompletePage() {
                 {t('complete.unlocked')}
               </Badge>
             )}
-            <h1 className="text-3xl md:text-5xl">{t('complete.title')}</h1>
+            <h1 className="text-3xl md:text-4xl">{t('complete.title')}</h1>
             <p className="max-w-prose text-lg text-ink-secondary">
               {cert ? t('complete.bodyCertificate', { course: course.title }) : t('complete.body', { course: course.title })}
             </p>

@@ -253,7 +253,7 @@ export default function CourseDetailsPage() {
               <span className="w-fit rounded-full px-3 py-1 text-xs font-bold text-ink-inverse" style={{ background: tint.ink }}>
                 {t(`categories.${course.category}`)}
               </span>
-              <h1 className="text-2xl md:text-4xl">{course.title}</h1>
+              <h1 className="text-2xl md:text-3xl">{course.title}</h1>
               <p className="max-w-prose text-lg text-ink-secondary">{course.summary}</p>
               <ul className="flex flex-wrap gap-x-2 gap-y-1 text-sm font-semibold text-ink-secondary [&>li+li]:before:mr-2 [&>li+li]:before:content-['·']">
                 {meta.map((m) => (

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { ChevronDown, SearchX, SlidersHorizontal, Search, X } from '../../components/ui/icons';
+import { SearchX, SlidersHorizontal, Search, X } from '../../components/ui/icons';
+import { SelectMenu } from '../../components/ui/SelectMenu';
 import { useTranslation } from 'react-i18next';
 import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
@@ -178,24 +179,13 @@ export default function ExplorePage() {
             <h2 id="explore-results" className="text-xl max-lg:sr-only">
               {status === 'ready' ? countText : t('explore.resultsHeading')}
             </h2>
-            <label className="ml-auto flex items-center gap-2 text-sm font-semibold text-ink-muted">
-              <span className="max-sm:sr-only">{t('explore.sort.label')}</span>
-              {/* Native select for phones and screen readers; custom chevron so it matches the other pills. */}
-              <span className="relative inline-flex">
-                <select
-                  value={sort}
-                  onChange={(e) => setSort(e.target.value as SortId)}
-                  className="min-h-11 appearance-none rounded-full border-1.5 border-line-outline bg-surface py-2 pl-4 pr-10 text-sm font-semibold text-ink transition-colors duration-fast hover:border-ink-muted"
-                >
-                  {SORTS.map((s) => (
-                    <option key={s} value={s} disabled={s === 'relevance' && tokens.length === 0}>
-                      {t(`explore.sort.${s}`)}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown aria-hidden className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
-              </span>
-            </label>
+            <SelectMenu<SortId>
+              className="ml-auto"
+              label={t('explore.sort.label')}
+              value={sort}
+              onChange={setSort}
+              options={SORTS.map((s) => ({ value: s, label: t(`explore.sort.${s}`), disabled: s === 'relevance' && tokens.length === 0 }))}
+            />
           </div>
 
           {activeCount > 0 && (

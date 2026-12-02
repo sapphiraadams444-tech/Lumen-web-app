@@ -39,14 +39,14 @@ export function NextStepHero({ item, note, lastDevice }: { item: InProgress; not
   const upNext = t('dashboard.hero.upNext', { number: resume.number, title: resume.lesson.title, minutes: resume.lesson.minutes });
   const done = t('progress.modulesDone', { done: progress.modulesDone, total: progress.modulesTotal });
   return (
-    <section aria-labelledby={id} className="adire flex flex-col gap-6 rounded-xl bg-accent p-6 text-ink-inverse md:p-8 lg:flex-row lg:items-end">
-      <div className="flex min-w-0 flex-1 flex-col gap-3">
+    <section aria-labelledby={id} className="adire flex flex-col gap-8 rounded-xl bg-accent px-6 py-8 text-ink-inverse md:px-10 md:py-12 lg:flex-row lg:items-end lg:gap-12">
+      <div className="flex min-w-0 flex-1 flex-col gap-4">
         <p className="text-sm font-semibold text-accent-muted">{t('dashboard.hero.eyebrow', { course: course.title })}</p>
-        <h2 id={id} className="text-2xl text-ink-inverse md:text-4xl">
+        <h2 id={id} className="text-2xl text-ink-inverse md:text-3xl">
           {t('progress.toCertificate', { count: left })}
         </h2>
-        <p className="max-w-prose text-accent-soft">{note ? t('dashboard.hero.withNote', { upNext, note }) : upNext}</p>
-        <div className="flex max-w-md flex-col gap-2 pt-1">
+        <p className="max-w-prose leading-7 text-accent-soft">{note ? t('dashboard.hero.withNote', { upNext, note }) : upNext}</p>
+        <div className="flex max-w-md flex-col gap-3 pt-3">
           <SegmentedProgress
             total={progress.modulesTotal}
             done={progress.modulesDone}

@@ -242,7 +242,7 @@ export default function LessonPage() {
   const titleBlock = (
     <div className="flex flex-col gap-2">
       <p className="text-sm font-semibold text-ink-muted">{t('lesson.eyebrow', { week: ref.module.week, module: ref.module.title })}</p>
-      <h1 className="text-2xl md:text-3xl">{ref.lesson.title}</h1>
+      <h1 className="text-2xl">{ref.lesson.title}</h1>
       <div className="flex flex-wrap items-center gap-3 text-sm text-ink-secondary">
         <span>
           {ref.lesson.type === 'quiz'
@@ -259,7 +259,7 @@ export default function LessonPage() {
     <>
       {header}
       <OfflineBanner />
-      <div className="mx-auto grid w-full max-w-content grid-cols-1 gap-6 px-4 pb-40 pt-5 md:px-5 xl:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="mx-auto grid w-full max-w-content grid-cols-1 gap-6 px-4 pb-40 pt-5 md:px-5 xl:grid-cols-[20rem_minmax(0,1fr)]">
         {/* Wide screens: the whole course beside the lesson, so the learner never loses their place. */}
         {!preview && (
           <aside className="hidden xl:block">
@@ -309,7 +309,7 @@ export default function LessonPage() {
 
       {/* One next step, always in the same place. */}
       <div ref={barRef} className="fixed inset-x-0 bottom-0 z-nav border-t border-line bg-surface pb-safe">
-        <div className="mx-auto grid max-w-content grid-cols-1 gap-6 px-4 md:px-5 xl:grid-cols-[18rem_minmax(0,1fr)]">
+        <div className="mx-auto grid max-w-content grid-cols-1 gap-6 px-4 md:px-5 xl:grid-cols-[20rem_minmax(0,1fr)]">
           <div className="flex w-full max-w-3xl items-center gap-3 py-3 xl:col-start-2">
             {prev && !preview ? (
               <ButtonLink

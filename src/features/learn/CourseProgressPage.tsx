@@ -65,8 +65,8 @@ export default function CourseProgressPage() {
           <p className="text-sm font-bold" style={{ color: tint.ink }}>
             {t(`categories.${course.category}`)}
           </p>
-          <h1 className="text-2xl md:text-3xl">{course.title}</h1>
-          <p className="font-display text-xl font-extrabold tracking-tight md:text-3xl">
+          <h1 className="text-2xl">{course.title}</h1>
+          <p className="font-display text-xl font-extrabold tracking-tight md:text-2xl">
             {p.complete ? t('progressPage.complete') : t('progress.toCertificate', { count: left })}
           </p>
           <p className="text-ink-secondary">

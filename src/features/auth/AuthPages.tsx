@@ -47,7 +47,7 @@ function AuthShell({
           <AuthShowcase variant={variant} size="lg" className="mx-auto w-full max-w-xl" />
         </div>
         <div className="hidden flex-col gap-4 lg:flex">
-          <h2 className="text-3xl text-ink-inverse xl:text-4xl">{pitch}</h2>
+          <h2 className="text-3xl text-ink-inverse">{pitch}</h2>
           <p className="max-w-prose text-lg text-accent-soft">{pitchBody}</p>
           <ProofRow className="mt-2" />
         </div>
@@ -59,7 +59,7 @@ function AuthShell({
         </div>
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 py-8">
           <div className="flex flex-col gap-2">
-            <h1 className="text-3xl">{title}</h1>
+            <h1 className="text-2xl">{title}</h1>
             <p className="text-ink-muted">{subtitle}</p>
           </div>
           <div className="rounded-xl bg-surface p-5 md:p-6">{children}</div>

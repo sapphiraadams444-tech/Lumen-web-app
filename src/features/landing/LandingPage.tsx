@@ -35,7 +35,7 @@ export default function LandingPage() {
         <AuthShowcase variant="landing" compact className="md:hidden" />
         <div className="flex flex-col items-start gap-5">
           <p className="hidden rounded-full bg-celebrate px-4 py-1 text-sm font-bold text-celebrate-ink md:block">{t('landing.eyebrow')}</p>
-          <h1 id="landing-title" className="text-3xl text-ink-inverse md:text-5xl">
+          <h1 id="landing-title" className="text-3xl text-ink-inverse md:text-4xl">
             {t('landing.title')}
           </h1>
           <p className="hidden max-w-prose text-lg text-accent-soft md:block">{t('landing.subtitle')}</p>
