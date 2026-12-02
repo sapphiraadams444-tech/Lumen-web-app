@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- lang is overwritten at runtime from the i18n language (src/i18n/index.ts) -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F4F2ED" />
+    <meta name="description" content="Lumen: find a course fast, start it today, finish it with momentum, even on 3G." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Start the font download before the CSS/JS so text renders once, in the right font (no relayout). -->
+    <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <title>Lumen</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+# Dependencies and build output (Netlify/Vercel rebuild these)
+node_modules/
+dist/
+dist-ssr/
+
+# Local env files and editor/OS clutter
+.env
+.env.*
+*.local
+.vite/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/

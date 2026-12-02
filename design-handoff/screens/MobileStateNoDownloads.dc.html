@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumen · Mobile offline nothing downloaded</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+body{margin:0;background:#F4F2ED}
+a{color:#3446B0;text-decoration:none}a:hover{color:#26338A}
+svg{flex-shrink:0}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.adire{background-image:radial-gradient(rgba(255,255,255,.15) 2.2px,transparent 2.8px),radial-gradient(rgba(255,255,255,.07) 6px,transparent 6.5px);background-size:22px 22px,66px 66px;background-position:0 0,11px 11px}
+.adire-l{background-image:radial-gradient(rgba(46,37,128,.12) 2.2px,transparent 2.8px);background-size:22px 22px}
+.tile{border-radius:24px;box-sizing:border-box;animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+.nav a{display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;border-radius:14px;color:#C5C8DD;font-size:15px;font-weight:600}
+.nav a:hover{background:#22253F;color:#FFFFFF}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;font-size:12px;font-weight:600;color:#4A4D66}
+.sk{animation:pulse 1.4s ease-in-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.tile,.sk{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #F4F2ED; font-family: 'Instrument Sans', system-ui, sans-serif; color: #14162B">
+<div style="padding: 16px 18px 0; display: flex; flex-direction: column; gap: 14px; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; gap: 8px"><a href="MobileLearning.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #D9D6CC; background: #FFFFFF; color: #14162B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><span style="font-size: 16px; font-weight: 700">Downloads</span><span style="width: 44px; display: flex; justify-content: flex-end"></span></div>
+<div role="status" style="display: flex; align-items: center; gap: 12px; background: #14162B; color: #FFFFFF; border-radius: 18px; padding: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE27A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18"/></svg><span style="font-size: 15px; font-weight: 700">You're offline.</span></div>
+<div class="tile" style="background: #FFFFFF; padding: 28px 22px; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center;"><span style="width: 64px; height: 64px; border-radius: 26px; background: #F4F2ED; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4A4D66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span><h2 class="d" style="margin: 0; font-size: 22px; line-height: 1.1; font-weight: 800; letter-spacing: -.6px; max-width: 520px">Nothing downloaded yet</h2><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A4D66; max-width: 480px">When you're back online, tap “Download” on any lesson to study it without data. Audio-only versions are about 10× smaller.</p><div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin-top: 4px"><a href="MobileLearning.dc.html" style="flex: 0 0 auto; padding: 0 22px; display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 999px; border: 1.5px solid #14162B; color: #14162B; font-size: 15px; font-weight: 700">Browse my courses</a></div></div>
+</div>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: #FFFFFF; border-top: 1px solid #E4E1D8; display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px"><a href="MobileHome.dc.html" class="tab"><span style="height: 30px; display: flex; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a><a href="MobileExplore.dc.html" class="tab"><span style="height: 30px; display: flex; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>Explore</a><a href="MobileLearning.dc.html" class="tab" aria-current="page" style="color: #3446B0; font-weight: 700"><span style="width: 54px; height: 30px; border-radius: 99px; background: #E4E7F8; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg></span>Learning</a><a href="MobileAchievements.dc.html" class="tab"><span style="height: 30px; display: flex; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span>Awards</a><a href="MobileProfile.dc.html" class="tab"><span style="height: 30px; display: flex; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profile</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

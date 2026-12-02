@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumen · Mobile onboarding goal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+body{margin:0;background:#F4F2ED}
+a{color:#3446B0;text-decoration:none}a:hover{color:#26338A}
+svg{flex-shrink:0}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.adire{background-image:radial-gradient(rgba(255,255,255,.15) 2.2px,transparent 2.8px),radial-gradient(rgba(255,255,255,.07) 6px,transparent 6.5px);background-size:22px 22px,66px 66px;background-position:0 0,11px 11px}
+.adire-l{background-image:radial-gradient(rgba(46,37,128,.12) 2.2px,transparent 2.8px);background-size:22px 22px}
+.tile{border-radius:24px;box-sizing:border-box;animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+.nav a{display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;border-radius:14px;color:#C5C8DD;font-size:15px;font-weight:600}
+.nav a:hover{background:#22253F;color:#FFFFFF}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;font-size:12px;font-weight:600;color:#4A4D66}
+.sk{animation:pulse 1.4s ease-in-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.tile,.sk{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #F4F2ED; font-family: 'Instrument Sans', system-ui, sans-serif; color: #14162B">
+<div style="padding: 16px 18px 0; display: flex; flex-direction: column; gap: 14px; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; gap: 12px"><span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700">Step 2 of 2</span><div style="display: flex; gap: 6px"><span style="flex: 1; height: 6px; border-radius: 99px; background: #3446B0"></span><span style="flex: 1; height: 6px; border-radius: 99px; background: #3446B0"></span></div></span><a href="MobileHome.dc.html" style="font-size: 14px; font-weight: 700">Skip</a></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><h1 class="d" style="margin: 0; font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1px">How much time can you give each week?</h1><p style="margin: 0; font-size: 15px; color: #4A4D66">A small, steady goal beats a big one.</p></div>
+<div role="radiogroup" aria-label="Weekly goal" style="display: flex; flex-direction: column; gap: 10px"><label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 22px; border: 1.5px solid #E4E1D8; background: #FFFFFF"><span style="display: flex; justify-content: space-between; align-items: center"><span class="d" style="font-size: 22px; font-weight: 800">1 hour</span><input type="radio" name="goal"  style="width: 22px; height: 22px; margin: 0; accent-color: #3446B0"></span><span style="font-size: 16px; font-weight: 700">Light</span><span style="font-size: 14px; color: #4A4D66">About 10 minutes a day</span></label><label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 22px; border: 2.5px solid #3446B0; background: #F3F4FC"><span style="display: flex; justify-content: space-between; align-items: center"><span class="d" style="font-size: 22px; font-weight: 800">3 hours</span><input type="radio" name="goal" checked style="width: 22px; height: 22px; margin: 0; accent-color: #3446B0"></span><span style="font-size: 16px; font-weight: 700">Steady</span><span style="font-size: 14px; color: #4A4D66">About 25 minutes a day</span></label><label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 22px; border: 1.5px solid #E4E1D8; background: #FFFFFF"><span style="display: flex; justify-content: space-between; align-items: center"><span class="d" style="font-size: 22px; font-weight: 800">5 hours</span><input type="radio" name="goal"  style="width: 22px; height: 22px; margin: 0; accent-color: #3446B0"></span><span style="font-size: 16px; font-weight: 700">Focused</span><span style="font-size: 14px; color: #4A4D66">About 45 minutes a day</span></label></div><span style="font-size: 14px; color: #4A4D66">You can change this any time.</span>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; min-height: 92px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #E4E1D8; padding: 14px 18px 20px; display: flex; align-items: center; gap: 12px"><a href="MobileOnboardingInterests.dc.html" aria-label="Back" style="width: 52px; height: 52px; border-radius: 999px; border: 1.5px solid #14162B; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14162B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><a href="MobileHome.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 999px; background: #3446B0; color: #FFFFFF; font-size: 16px; font-weight: 700">Finish<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumen · Mobile assistant fallback</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+body{margin:0;background:#F4F2ED}
+a{color:#3446B0;text-decoration:none}a:hover{color:#26338A}
+svg{flex-shrink:0}
+.d{font-family:'Bricolage Grotesque',sans-serif}
+.adire{background-image:radial-gradient(rgba(255,255,255,.15) 2.2px,transparent 2.8px),radial-gradient(rgba(255,255,255,.07) 6px,transparent 6.5px);background-size:22px 22px,66px 66px;background-position:0 0,11px 11px}
+.adire-l{background-image:radial-gradient(rgba(46,37,128,.12) 2.2px,transparent 2.8px);background-size:22px 22px}
+.tile{border-radius:24px;box-sizing:border-box;animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+.nav a{display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;border-radius:14px;color:#C5C8DD;font-size:15px;font-weight:600}
+.nav a:hover{background:#22253F;color:#FFFFFF}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;font-size:12px;font-weight:600;color:#4A4D66}
+.sk{animation:pulse 1.4s ease-in-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.tile,.sk{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; color: #14162B">
+<header style="display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #E4E1D8">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #E4E7F8; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3446B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Ask Lumen</span><span style="font-size: 12px; color: #4A4D66">Works offline</span></span>
+<a href="MobileHome.dc.html" aria-label="Close assistant" style="width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #D9D6CC; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14162B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a></header>
+<div role="log" aria-live="polite" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="align-self: flex-end; max-width: 80%; background: #14162B; color: #FFFFFF; border-radius: 18px 18px 6px 18px; padding: 10px 14px; font-size: 15px; line-height: 1.4">Can I get a refund if I change my mind?</div>
+<div style="align-self: flex-start; max-width: 88%; background: #F4F2ED; border-radius: 18px 18px 18px 6px; padding: 10px 14px; font-size: 15px; line-height: 1.4">I'm not sure about that yet. I can help with finding courses, fees, your progress and what to do next.</div>
+<div style="border: 1.5px solid #E4E1D8; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 40px; border-radius: 999px; background: #FFD9C7; color: #6A2A12; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6A2A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Talk to a human advisor</span><span style="font-size: 12px; color: #4A4D66">Replies within 24 hours · Mon–Sat</span></span></span>
+<span style="font-size: 14px; line-height: 1.45; color: #4A4D66">We'll send your question so you don't have to type it again.</span>
+<a href="MobileHelp.dc.html" style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 999px; background: #3446B0; color: #FFFFFF; font-size: 16px; font-weight: 700">Ask an advisor<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<span style="font-size: 13px; color: #4A4D66">Or try one of these:</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><button style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #D9D6CC; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600">What does Python Basics cost?</button><button style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #D9D6CC; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600">What should I do next?</button></div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-top: 1px solid #E4E1D8; padding: 12px 14px 18px"><label style="display: flex; align-items: center; gap: 8px; border: 1.5px solid #D9D6CC; border-radius: 999px; padding: 0 5px 0 16px; height: 50px"><input aria-label="Message the assistant" placeholder="Type your question" style="flex: 1; min-width: 0; border: none; outline: none; font: inherit; font-size: 15px; background: transparent"><button aria-label="Send" style="width: 40px; height: 40px; border-radius: 999px; border: none; background: #14162B; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button></label></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

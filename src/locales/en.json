@@ -1,0 +1,1456 @@
+{
+  "app": {
+    "name": "Lumen",
+    "documentTitle": "Lumen: learn anything, even on 3G"
+  },
+  "common": {
+    "loading": "Loading…",
+    "close": "Close",
+    "dismiss": "Dismiss",
+    "on": "On",
+    "completed": "(completed)",
+    "removeFilter": "Remove filter: {{label}}",
+    "skipToContent": "Skip to main content",
+    "stepOf": "Step {{current}} of {{total}}",
+    "progressSteps": "Progress",
+    "stepOfNamed": "{{step}} · {{name}}"
+  },
+  "nav": {
+    "label": "Main",
+    "homeLink": "Lumen home",
+    "home": "Home",
+    "explore": "Explore",
+    "learning": "My learning",
+    "achievements": "Achievements",
+    "profile": "Profile",
+    "help": "Help & advisor",
+    "viewProfile": "View profile",
+    "settings": "Settings",
+    "logout": "Log out",
+    "profileCard": "{{name}}, view your profile",
+    "downloads": "Downloads",
+    "advisor": "Talk to an advisor",
+    "short": {
+      "home": "Home",
+      "explore": "Explore",
+      "learning": "Learning",
+      "achievements": "Awards",
+      "profile": "Profile",
+      "downloads": "Downloads"
+    }
+  },
+  "lite": {
+    "label": "Lite mode",
+    "description": "Hides images and animations to save data.",
+    "toastOn": "Lite mode on. Images and animations are off to save data.",
+    "toastOff": "Lite mode off. Images are back.",
+    "pillSaved": " · {{mb}} MB saved"
+  },
+  "offline": {
+    "title": "You're offline.",
+    "body": "Your downloaded lessons still work.",
+    "action": "Go to my downloads",
+    "nothingDownloaded": {
+      "title": "Nothing downloaded yet",
+      "body": "When you're back online, tap \"Download\" on any lesson to study it without data.",
+      "action": "Browse my courses"
+    },
+    "page": {
+      "title": "This page needs a connection",
+      "body": "It will load when you're back online. Your downloaded lessons still work now.",
+      "exploreTitle": "Search needs a connection",
+      "courseTitle": "This course page needs a connection"
+    },
+    "bodyDownloads": "Your downloaded lessons still work. Progress syncs when you reconnect."
+  },
+  "course": {
+    "level": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "weeks_one": "{{count}} week",
+    "weeks_other": "{{count}} weeks",
+    "free": "Free",
+    "certificate": "Certificate",
+    "ratingLabel_one": "Rated {{rating}} out of 5 from {{formattedCount}} review",
+    "ratingLabel_other": "Rated {{rating}} out of 5 from {{formattedCount}} reviews",
+    "reviewCountShort": "({{value}})",
+    "instalmentsFrom": "or 3 × {{amount}}",
+    "module": {
+      "week": "Week {{week}}",
+      "summary_one": "{{count}} lesson · {{duration}}",
+      "summary_other": "{{count}} lessons · {{duration}}",
+      "done": "Done",
+      "preview": "Preview free",
+      "previewAria": "Preview \"{{lesson}}\" for free",
+      "previewNote": " · first lesson free to preview"
+    },
+    "lessonType": {
+      "video": "Video",
+      "reading": "Reading",
+      "quiz": "Quiz"
+    },
+    "hoursShort_one": "{{count}} hr",
+    "hoursShort_other": "{{count}} hrs"
+  },
+  "categories": {
+    "tech-data": "Tech & Data",
+    "design": "Design",
+    "business": "Business",
+    "communication": "Communication & Writing",
+    "career": "Career Skills",
+    "finance": "Personal Finance"
+  },
+  "progress": {
+    "modulesDone": "{{done}} of {{total}} modules done",
+    "fraction": "{{done}}/{{total}}",
+    "modulesUnit_one": "module",
+    "modulesUnit_other": "modules",
+    "leftWithTime_one": "{{count}} module left · about {{minutes}} min",
+    "leftWithTime_other": "{{count}} modules left · about {{minutes}} min",
+    "complete": "All done. Your certificate is ready.",
+    "hoursOf": "{{done}} of {{total}} hours",
+    "summaryLine": "{{done}} · {{left}}",
+    "upNext": "Up next",
+    "toCertificate_one": "{{count}} module to your certificate",
+    "toCertificate_other": "{{count}} modules to your certificate"
+  },
+  "enrol": {
+    "steps": {
+      "confirm": "Confirm",
+      "pay": "Pay",
+      "done": "Start learning"
+    },
+    "headerTitle": "Enrol",
+    "backToCourse": "Back to course",
+    "backToConfirm": "Back to step 1",
+    "summaryMeta": "{{level}} · {{weeks}}",
+    "needOnline": "You're offline. Connect to the internet to enrol.",
+    "confirm": {
+      "title": "Check your course",
+      "freeNote": "This course is free. There is no payment step: you can start lesson 1 straight away.",
+      "instalmentNote": "On the next step you can pay in full, by bank transfer, or in 3 monthly instalments of {{amount}}.",
+      "paidNote": "On the next step you can pay by card or bank transfer.",
+      "enrolFree": "Enrol for free",
+      "toPayment": "Continue to payment",
+      "getLessons_one": "{{count}} short lesson with quizzes, at your own pace",
+      "getLessons_other": "{{count}} short lessons and quizzes, at your own pace",
+      "noExtra": "No extra charges"
+    },
+    "pay": {
+      "dueToday": "Due today",
+      "methodTitle": "How do you want to pay?",
+      "methods": {
+        "card": {
+          "label": "Debit card",
+          "detail": "Verve, Mastercard or Visa. Pay {{amount}} once."
+        },
+        "transfer": {
+          "label": "Bank transfer",
+          "detail": "Pay {{amount}} from your bank app."
+        },
+        "instalments": {
+          "label": "Pay in 3 instalments",
+          "detail": "{{first}} today, then {{rest}} a month. No extra charge."
+        }
+      },
+      "schedule": {
+        "title": "Your payment plan",
+        "today": "Today",
+        "note": "We'll remind you 3 days before each payment. You keep full access the whole time."
+      },
+      "card": {
+        "title": "Card details",
+        "useTest": "Use test card",
+        "number": "Card number",
+        "numberPlaceholder": "1234 5678 9012 3456",
+        "expiry": "Expiry date",
+        "expiryPlaceholder": "MM/YY",
+        "cvc": "Security code",
+        "cvcPlaceholder": "123",
+        "cvcHint": "3 digits on the back",
+        "demoHint": "Demo: no real money moves. Use 4242 4242 4242 4242. To see a failed payment, use 4000 0000 0000 0002.",
+        "errors": {
+          "number": "Enter the 16-digit number on the front of your card.",
+          "expiry": "Enter the expiry date like 08/27.",
+          "expired": "This card has expired. Try another card.",
+          "cvc": "Enter the 3-digit code on the back."
+        }
+      },
+      "transfer": {
+        "title": "Transfer {{amount}} to:",
+        "bank": "Bank",
+        "account": "Account number",
+        "name": "Account name",
+        "reference": "Reference",
+        "note": "Use the reference so we can match your payment. It usually confirms in a minute.",
+        "copy": "Copy {{label}}",
+        "copyShort": "Copy",
+        "copied": "{{label}} copied",
+        "sent": "I've sent the money"
+      },
+      "failed": {
+        "title": "Payment didn't go through",
+        "body": "Your card wasn't charged. Check the details and try again, or choose another way to pay."
+      },
+      "pay": "Pay {{amount}}",
+      "payToday": "Pay {{amount}} today",
+      "paying": "Paying…",
+      "confirmingTransfer": "Confirming your transfer…",
+      "secure": "Secure payment · demo only",
+      "methodLegend": "Payment method",
+      "summary": {
+        "plan": "Plan",
+        "planInstalments": "3 × {{amount}}",
+        "planOnce": "Pay once",
+        "extra": "Extra charges"
+      }
+    },
+    "success": {
+      "title": "You're in!",
+      "body": "{{course}} is now in My learning.",
+      "firstUp": "First up",
+      "start": "Start lesson 1",
+      "later": "I'll start later",
+      "receipt": {
+        "free": "Free course. Nothing to pay.",
+        "card": "Paid {{amount}} by card. A receipt is on its way to {{email}}.",
+        "transfer": "Transfer of {{amount}} confirmed.",
+        "instalments": "{{amount}} paid today. Next payment: {{next}} on {{date}}."
+      },
+      "bodyWithReceipt": "{{body}} {{receipt}}",
+      "position": "Lesson 1 of {{total}}",
+      "lessonMetaFull": "{{position}} · {{type}} · {{minutes}} min",
+      "lessonMetaAudio": "{{position}} · {{type}} · {{minutes}} min · or audio only, {{size}} MB",
+      "downloadWeek": "Download week 1 for offline",
+      "weekDownloading": "Downloading week 1…",
+      "weekSaved": "Week 1 saved for offline",
+      "weekSize": "About {{size}} MB",
+      "tip": "Tip: a 10-minute lesson a day finishes this course in {{weeks}}."
+    },
+    "leave": "Leave enrolment",
+    "summaryMetaFull": "{{level}} · {{weeks}} · {{lessons}} · {{instructor}}"
+  },
+  "learning": {
+    "tabs": {
+      "inProgress": "In progress",
+      "completed": "Completed",
+      "downloads": "Downloaded"
+    }
+  },
+  "explore": {
+    "empty": {
+      "title": "No courses match yet",
+      "body": "Try removing a filter or searching for something shorter, like \"data\".",
+      "action": "Clear all filters",
+      "titleQuery": "No courses match \"{{query}}\" yet",
+      "popular": "Popular right now"
+    },
+    "title": "Explore courses",
+    "search": {
+      "label": "Search courses",
+      "placeholder": "Search by topic, skill or job",
+      "clear": "Clear search"
+    },
+    "resultsHeading": "Results",
+    "count_one": "{{count}} course",
+    "count_other": "{{count}} courses",
+    "clearAll": "Clear all",
+    "sort": {
+      "label": "Sort",
+      "relevance": "Best match",
+      "popular": "Most popular",
+      "newest": "Newest",
+      "price": "Price: low to high",
+      "shortest": "Shortest first"
+    },
+    "filters": {
+      "title": "Filters",
+      "button": "Filters",
+      "buttonCount": "Filters ({{count}})",
+      "show_one": "Show {{count}} course",
+      "show_other": "Show {{count}} courses",
+      "category": "Category",
+      "level": "Level",
+      "duration": "Duration",
+      "durationShort": "Up to 2 weeks",
+      "durationMedium": "3–4 weeks",
+      "durationLong": "5+ weeks",
+      "free": "Free",
+      "paid": "Paid",
+      "price": "Price",
+      "priceUnder": "Under {{amount}}",
+      "certificate": "Certificate",
+      "withCertificate": "Gives a certificate"
+    },
+    "countFor_one": "{{count}} course for “{{query}}”",
+    "countFor_other": "{{count}} courses for “{{query}}”",
+    "askPrompt": "Not sure which one? Ask Lumen something like “a beginner data course under 4 weeks”."
+  },
+  "settings": {
+    "notifications": {
+      "deadlines": "Deadline reminders",
+      "deadlinesHint": "A nudge two days before something is due.",
+      "weeklyGoal": "Weekly goal check-ins",
+      "mockNote": "Demo: these save your choice but don't send real notifications.",
+      "weeklyGoalHint": "A short summary every Sunday.",
+      "newCourses": "New courses for you",
+      "newCoursesHint": "When a course matches your interests."
+    },
+    "sections": {
+      "learning": "Learning",
+      "data": "Data and downloads",
+      "notifications": "Notifications",
+      "motion": "Motion",
+      "help": "Help"
+    },
+    "weeklyGoal": {
+      "label": "Weekly goal",
+      "hint": "How much time you want to spend learning each week.",
+      "none": "No goal"
+    },
+    "wifiOnly": {
+      "label": "Download on Wi-Fi only",
+      "hint": "Saves your mobile data. Downloads wait until you're on Wi-Fi."
+    },
+    "downloads": {
+      "label": "Manage downloads"
+    },
+    "motion": {
+      "label": "Reduce motion",
+      "hint": "Lumen already follows your device setting. Turn this on to stop all animation in the app."
+    },
+    "help": {
+      "hint": "Ask an advisor about courses, payments or your account."
+    },
+    "about": "Lumen prototype · demo data only · nothing leaves this device"
+  },
+  "errors": {
+    "retry": "Try again",
+    "network": {
+      "title": "We couldn't reach Lumen",
+      "body": "Your connection dropped. Your progress is saved, so try again when you're ready."
+    },
+    "generic": {
+      "title": "Something went wrong",
+      "body": "This page didn't load properly. Trying again usually fixes it."
+    },
+    "notFound": {
+      "title": "We can't find that page",
+      "body": "The link may be old or mistyped. Let's get you back on track.",
+      "action": "Go to home"
+    }
+  },
+  "placeholder": {
+    "screens": {
+      "home": "Home",
+      "explore": "Explore courses",
+      "learning": "My learning",
+      "achievements": "Achievements",
+      "profile": "Profile & settings",
+      "help": "Help & advisor",
+      "enrol": "Enrolment",
+      "learn": "Lesson"
+    },
+    "body": "This screen is built in Phase {{phase}}. The foundations are ready. Open the styleguide to see every component.",
+    "action": "Open the styleguide"
+  },
+  "styleguide": {
+    "eyebrow": "Design system",
+    "title": "Lumen design system",
+    "intro": "Bold bento in adire indigo, light on data, WCAG 2.2 AA. Every colour, size and component in Lumen with its live states, built mobile-first for slow data and ready for longer languages.",
+    "contents": "Sections",
+    "controls": {
+      "title": "Stress tests",
+      "longText": "Long-text test",
+      "longTextHint": "Makes every string in the app about 40% longer and accented, to check nothing breaks or gets cut off.",
+      "offline": "Simulate offline",
+      "offlineHint": "Shows the offline banner without turning off your Wi-Fi."
+    },
+    "sections": {
+      "colours": "Colour",
+      "type": "Type",
+      "spacing": "Spacing & shape",
+      "buttons": "Buttons",
+      "inputs": "Inputs",
+      "chips": "Chips & badges",
+      "progress": "Progress",
+      "cards": "Course cards",
+      "states": "States",
+      "navigation": "Steps, tabs & switches",
+      "overlays": "Overlays & toasts",
+      "glyphs": "Glyph test"
+    },
+    "colors": {
+      "title": "Colour by role",
+      "intro": "One action colour. Categories in soft tints. Yellow only for celebration. Green, amber and red only for status, always with an icon or words.",
+      "level": {
+        "aa": "{{ratio}}:1 · AA",
+        "ui": "{{ratio}}:1 · UI only",
+        "decorative": "{{ratio}}:1 · Decorative"
+      },
+      "groups": {
+        "action": "Action and neutrals",
+        "categories": "Categories (tint + dark text)",
+        "celebrate": "Celebration and status",
+        "support": "Supporting tokens"
+      },
+      "categoryInk": "Text and icon {{hex}}",
+      "pair": {
+        "whiteOn": "White text on it",
+        "inkOn": "Ink text on it",
+        "onWhite": "As text or line on white",
+        "onPaper": "As text on paper",
+        "ownInk": "Its dark text on it",
+        "strongOnSoft": "Accent-strong on accent-soft",
+        "onSidebar": "Sidebar text on it"
+      },
+      "roles": {
+        "accent": {
+          "name": "Adire indigo",
+          "use": "Primary buttons, active nav, progress, links"
+        },
+        "ink": {
+          "name": "Ink",
+          "use": "Text, dark surfaces, sidebar"
+        },
+        "inkMuted": {
+          "name": "Muted ink",
+          "use": "Secondary text"
+        },
+        "paper": {
+          "name": "Paper",
+          "use": "Page background and inner panels"
+        },
+        "white": {
+          "name": "White",
+          "use": "Cards and inputs"
+        },
+        "celebrate": {
+          "name": "Danfo yellow",
+          "use": "Streaks, badges, certificates, results"
+        },
+        "success": {
+          "name": "Success",
+          "use": "Correct, works offline"
+        },
+        "danger": {
+          "name": "Error",
+          "use": "Failed payment, wrong answer, form errors"
+        },
+        "warning": {
+          "name": "Warning",
+          "use": "Deadlines due soon"
+        },
+        "accentStrong": {
+          "name": "Indigo, strong",
+          "use": "Text on pale indigo"
+        },
+        "accentSoft": {
+          "name": "Indigo, pale",
+          "use": "Active tab pill, active filters"
+        },
+        "accentTrack": {
+          "name": "Progress track",
+          "use": "Empty part of bars and segments"
+        },
+        "line": {
+          "name": "Line",
+          "use": "Dividers, card borders, skeletons"
+        },
+        "lineOutline": {
+          "name": "Outline",
+          "use": "Decorative outlines next to a visible label"
+        },
+        "lineStrong": {
+          "name": "Control border",
+          "use": "Borders that must reach 3:1 on their own"
+        },
+        "sidebar": {
+          "name": "Sidebar",
+          "use": "Dark nav on desktop and tablet"
+        }
+      }
+    },
+    "type": {
+      "title": "Type scale",
+      "intro": "Two typefaces: Bricolage Grotesque for headings and big numbers (20px and up), Instrument Sans for everything else. Both self-hosted as variable fonts.",
+      "roles": {
+        "display": {
+          "name": "Display",
+          "spec": "Bricolage Grotesque 800 · 52–64px",
+          "sample": "2 modules to go"
+        },
+        "h1": {
+          "name": "Heading 1",
+          "spec": "Bricolage Grotesque 800 · 40px",
+          "sample": "My learning"
+        },
+        "h2": {
+          "name": "Heading 2",
+          "spec": "Bricolage Grotesque 800 · 24px",
+          "sample": "Your courses"
+        },
+        "bodyLarge": {
+          "name": "Body large",
+          "spec": "Instrument Sans 400 · 20px",
+          "sample": "Turn messy spreadsheets into clear answers."
+        },
+        "body": {
+          "name": "Body",
+          "spec": "Instrument Sans 400–700 · 16px",
+          "sample": "Lesson 7: For and while loops · 12 min"
+        },
+        "small": {
+          "name": "Small",
+          "spec": "Instrument Sans 600 · 14px",
+          "sample": "3 of 5 modules done"
+        },
+        "caption": {
+          "name": "Caption",
+          "spec": "Instrument Sans 400–700 · 12px (minimum)",
+          "sample": "Last studied on your laptop"
+        }
+      }
+    },
+    "spacing": {
+      "title": "Spacing, radius and layout",
+      "intro": "8pt grid. Breakpoints: 360 mobile (bottom nav), 768 tablet (72px icon rail), 1440 desktop (236px sidebar).",
+      "scale": "Spacing",
+      "px": "{{px}}",
+      "radiusTitle": "Radius",
+      "radius": {
+        "input": "Input 14",
+        "inner": "Inner card 18",
+        "tile": "Tile 24",
+        "pill": "Pill"
+      },
+      "elevation": "Elevation",
+      "shadow": {
+        "flat": "Flat: cards on paper",
+        "raised": "Raised: Ask Lumen button and panel",
+        "hard": "Hard: the Enrol and Pay card only"
+      },
+      "tap": "Every control is at least 44 × 44px."
+    },
+    "glyphs": {
+      "title": "Glyph test",
+      "intro": "Yoruba and Igbo letters with tone marks, plus the naira sign, in both typefaces. Checked before Hausa, Yoruba and Igbo ship.",
+      "display": "Bricolage Grotesque (headings)",
+      "body": "Instrument Sans (body)",
+      "note": "Checked in the browser, character by character. Bricolage Grotesque draws everything except ṣ and ṅ. Instrument Sans has no ẹ ọ ị ụ, tone marks on those vowels, ṣ, ṅ or ₦. The naira sign is borrowed from Bricolage so prices stay on brand. The rest falls back to the system font today and gets a matching fallback before Yoruba and Igbo ship."
+    },
+    "buttons": {
+      "title": "Buttons",
+      "intro": "One primary button per screen. Pill-shaped, at least 48px tall (44px minimum touch target).",
+      "variants": "Variants",
+      "primary": "Start lesson 1",
+      "secondary": "View course",
+      "tertiary": "See all courses",
+      "danger": "Remove download",
+      "sizes": "Sizes",
+      "small": "Small · 44px",
+      "medium": "Medium · 48px",
+      "large": "Large · 56px",
+      "iconOnly": "Filters",
+      "states": "States",
+      "disabled": "Pay {{amount}}",
+      "loading": "Paying…",
+      "withIcon": "Download for offline",
+      "wrapping": "Long labels wrap",
+      "long": "Continue to payment and pay in three monthly instalments",
+      "special": "Special cases",
+      "onIndigo": "Start learning",
+      "onIndigoHint": "On indigo tiles, the button is ink so it stays visible.",
+      "askHint": "Ask Lumen is always outlined and floats above the page."
+    },
+    "inputs": {
+      "title": "Inputs",
+      "intro": "Every field has a visible label. Errors use an icon and words, not just red.",
+      "email": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "emailHint": "We'll send your certificate here.",
+      "emailError": "Add the part after the @, like amina@gmail.com",
+      "disabled": "Course (locked)",
+      "disabledValue": "Data Analysis for Beginners",
+      "search": "Search courses",
+      "searchPlaceholder": "What do you want to learn? Try \"data\" or \"CV\""
+    },
+    "chips": {
+      "title": "Chips & badges",
+      "intro": "Selected chips are ink with a check mark. Active filters are pale indigo and remove on tap.",
+      "toggle": "Category chips (tap to select)",
+      "removable": "Active filters (tap to remove)",
+      "filters": {
+        "level": "Beginner",
+        "free": "Free only",
+        "certificate": "With certificate"
+      },
+      "reset": "Bring filters back",
+      "static": "Popular this week"
+    },
+    "badges": {
+      "title": "Badges",
+      "neutral": "3 weeks",
+      "success": "Completed",
+      "warning": "Due in 2 days",
+      "danger": "Payment failed",
+      "note": "Status badges always carry an icon. Yellow is only for things you earned."
+    },
+    "progress": {
+      "title": "Progress",
+      "intro": "Progress is always shown as modules done and what is left, never a bare percentage.",
+      "ringLabel": "Course progress",
+      "bars": "Goal bar",
+      "weeklyGoal": "Weekly goal",
+      "heroHint": "Hero tile (adire texture, removed in Lite mode)",
+      "segmented": "Segmented bar, one segment per module",
+      "celebrate": "Streak (celebration)",
+      "rings": "Course rings (lists)"
+    },
+    "cards": {
+      "title": "Course cards",
+      "intro": "Course thumbnails are a category tint with one icon: no photos, nearly zero data, and they work in Lite mode. The fee is always on the card.",
+      "grid": "Grid card",
+      "compact": "Compact card (mobile results and AI replies)",
+      "thumbnails": "Category thumbnails"
+    },
+    "states": {
+      "title": "Loading, empty and error states",
+      "intro": "Every state answers \"what do I do now?\" with one button.",
+      "loading": "Skeleton loaders",
+      "empty": "Empty and error states",
+      "banners": "Banners"
+    },
+    "banners": {
+      "infoTitle": "New week unlocked",
+      "infoBody": "Week 2 of Data Analysis for Beginners is ready.",
+      "successTitle": "Lesson saved for offline",
+      "successBody": "You can watch it without data.",
+      "warningTitle": "Deadline in 2 days",
+      "warningBody": "Finish the Week 1 quiz by Friday to stay on track.",
+      "dangerTitle": "Payment didn't go through",
+      "dangerBody": "Your card wasn't charged. Check the details or try another method."
+    },
+    "navigation": {
+      "title": "Steps, tabs & switches",
+      "intro": "Enrolment shows where you are. A free course skips payment, so it has 2 steps instead of 3.",
+      "steps": "Step indicator (paid course, then free course)",
+      "tabs": "Tabs (use the arrow keys)",
+      "panel": "This is the \"{{tab}}\" panel.",
+      "switches": "Switches"
+    },
+    "overlays": {
+      "title": "Overlays & toasts",
+      "intro": "Native dialogs: focus is trapped, Esc closes, and focus returns to the button you tapped.",
+      "openModal": "Open modal",
+      "openSheet": "Open bottom sheet",
+      "openPanel": "Open side panel",
+      "toast": "Show toast",
+      "toastWithAction": "Show error toast",
+      "toastSuccess": "Lesson downloaded · {{size}} MB",
+      "toastError": "Payment failed. Your card wasn't charged.",
+      "modalTitle": "Leave without enrolling?",
+      "modalBody": "You haven't paid anything yet. You can come back to this course any time.",
+      "modalCancel": "Stay",
+      "modalConfirm": "Leave",
+      "sheetTitle": "Filters",
+      "sheetApply_one": "Show {{count}} course",
+      "sheetApply_other": "Show {{count}} courses",
+      "panelTitle": "Side panel",
+      "panelBody": "On desktop this slides in from the right (the AI assistant uses it). On mobile it fills the screen."
+    }
+  },
+  "duration": {
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hours_one": "{{count}} hr",
+    "hours_other": "{{count}} hrs",
+    "hoursMinutes": "{{hours}} hr {{minutes}} min",
+    "minutesShort": "{{count}}m"
+  },
+  "continue": {
+    "eyebrow": "Continue where you left off",
+    "lesson": "Lesson {{number}}: {{title}} · {{minutes}} min",
+    "progressLabel": "{{course}} progress",
+    "cta": "Continue lesson",
+    "synced": {
+      "laptop": "Last studied on your laptop · synced 2 min ago",
+      "phone": "Last studied on your phone · synced 2 min ago"
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "subtitle": "What do you want to learn today?",
+    "search": {
+      "label": "Search courses",
+      "placeholder": "Try data, CV or budgeting",
+      "submit": "Find a course"
+    },
+    "categories": "Browse by category",
+    "rows": {
+      "recommended": "Recommended for you",
+      "recommendedBecause": "Because you picked {{interests}}",
+      "recommendedPopular": "Popular with learners like you",
+      "free": "Free courses",
+      "freeSubtitle": "Start today and pay nothing",
+      "seeAll": "See all"
+    },
+    "courseCount_one": "{{count}} course",
+    "courseCount_other": "{{count}} courses",
+    "heroMobile": "What will you learn today, {{name}}?",
+    "allCourses": "All courses",
+    "popular": {
+      "title": "Popular searches",
+      "data": "Data analysis",
+      "cv": "Write a CV",
+      "budget": "Budgeting",
+      "freeCert": "Free with certificate"
+    },
+    "continue": {
+      "title": "{{course}} · Lesson {{number}}: {{lesson}}",
+      "meta": "{{remaining}} · about {{minutes}} min",
+      "resume": "Resume",
+      "mobileTitle": "Continue {{course}}"
+    }
+  },
+  "courseDetails": {
+    "back": "Back to results",
+    "fee": "Course fee",
+    "lessons_one": "{{count}} lesson",
+    "lessons_other": "{{count}} lessons",
+    "objectives": "What you'll learn",
+    "content": "Course content",
+    "contentSummary": "{{weeks}} · {{lessons}} · {{duration}}",
+    "instructor": "Your instructor",
+    "reviews": {
+      "title": "What learners say",
+      "basedOn_one": "based on {{formatted}} review",
+      "basedOn_other": "based on {{formatted}} reviews",
+      "stars_one": "{{count}} star out of 5",
+      "stars_other": "{{count}} stars out of 5",
+      "quote": "“{{text}}”",
+      "byline": "{{author}} · {{date}}"
+    },
+    "questions": "Questions? Talk to an advisor",
+    "enrolCardLabel": "Enrol in this course",
+    "yourProgress": "Your progress",
+    "cta": {
+      "enrol": "Enrol now",
+      "enrolFree": "Enrol for free",
+      "continue": "Continue learning",
+      "certificate": "View your certificate"
+    },
+    "included": {
+      "title": "What you get",
+      "lessons_one": "{{count}} lesson · {{duration}}",
+      "lessons_other": "{{count}} lessons · {{duration}}",
+      "pace_one": "{{count}} week, at your own pace",
+      "pace_other": "{{count}} weeks, at your own pace",
+      "offline": "Download lessons to learn offline",
+      "certificate": "A certificate to share on WhatsApp and LinkedIn"
+    },
+    "notFound": {
+      "title": "We can't find that course",
+      "body": "It may have moved, or the link is wrong. Try searching instead.",
+      "action": "Explore courses"
+    },
+    "freeForever": "nothing to pay, ever",
+    "noPaymentStep": "no payment step",
+    "freeNote": "No payment step. You can start lesson 1 straight away.",
+    "paidNote": "You choose how to pay on the next step. No extra charges.",
+    "instalmentsShort": "or 3 × {{amount}} · no extra charge",
+    "weeksHours": "{{weeks}} · {{hours}}",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "ratingLine_one": "★ {{rating}} ({{formatted}} review)",
+    "ratingLine_other": "★ {{rating}} ({{formatted}} reviews)"
+  },
+  "landing": {
+    "eyebrow": "Free to start · Works on 3G",
+    "title": "Find it fast, start it today, finish it with momentum.",
+    "subtitle": "Short, practical courses for students, school leavers and busy professionals. Built to be light on data.",
+    "cta": "Get started, it's free",
+    "ctaNote": "No card needed. Takes under a minute.",
+    "whyTitle": "Why Lumen",
+    "points": {
+      "find": {
+        "title": "Find a course in under a minute",
+        "body": "Search for what you want to do, like \"get a job\" or \"start a business\". Fees are shown upfront."
+      },
+      "start": {
+        "title": "Enrol in 3 taps",
+        "body": "Free courses start straight away. Paid ones can be split into 3 instalments."
+      },
+      "finish": {
+        "title": "Always know your next step",
+        "body": "Your next lesson, time left and progress are always one tap away."
+      },
+      "data": {
+        "title": "Light on data",
+        "body": "Lite mode and offline lessons keep learning cheap on mobile data."
+      }
+    },
+    "previewSaved": "Lite mode · {{mb}} MB saved this week"
+  },
+  "auth": {
+    "login": {
+      "link": "Log in",
+      "title": "Welcome back",
+      "subtitle": "Log in to pick up where you left off.",
+      "submit": "Log in",
+      "submitting": "Logging in…",
+      "noAccount": "New to Lumen?",
+      "welcome": "Welcome back, {{name}}!"
+    },
+    "signup": {
+      "link": "Create an account",
+      "title": "Create your free account",
+      "subtitle": "Start learning in under a minute.",
+      "submit": "Create account",
+      "submitting": "Creating your account…",
+      "haveAccount": "Already have an account?",
+      "terms": "This is a demo: nothing is sent anywhere and no real account is created."
+    },
+    "demo": {
+      "title": "Demo account",
+      "body": "Any email and password work. You'll log in as Amina, a learner with courses in progress.",
+      "fill": "Fill in demo details"
+    },
+    "fields": {
+      "name": "First name",
+      "email": "Email address",
+      "emailHint": "We'll send your certificates here.",
+      "password": "Password",
+      "passwordHint": "At least {{min}} characters.",
+      "showPassword": "Show password"
+    },
+    "errors": {
+      "nameRequired": "Enter your first name so we know what to call you.",
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "Enter an email like amina@gmail.com.",
+      "passwordRequired": "Enter your password.",
+      "passwordShort": "Use at least {{min}} characters."
+    }
+  },
+  "onboarding": {
+    "steps": {
+      "interests": "Your interests",
+      "goal": "Weekly goal"
+    },
+    "interests": {
+      "title": "What do you want to learn?",
+      "body": "Pick as many as you like. We'll suggest courses to match.",
+      "selected_one": "{{count}} topic picked",
+      "selected_other": "{{count}} topics picked",
+      "none": "Nothing picked yet. You can skip this."
+    },
+    "goal": {
+      "title": "How much time can you give each week?",
+      "body": "A small, steady goal beats a big one. We'll remind you gently.",
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "options": {
+        "light": {
+          "name": "Light",
+          "detail": "About 10 minutes a day"
+        },
+        "steady": {
+          "name": "Steady",
+          "detail": "About 25 minutes a day"
+        },
+        "focused": {
+          "name": "Focused",
+          "detail": "About 45 minutes a day"
+        }
+      },
+      "note": "Not sure? You can change this any time in your profile."
+    },
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "skip": "Skip for now",
+    "toastDone": "You're all set, {{name}}! Here are courses picked for you.",
+    "toastSkipped": "No problem. You can set your interests any time in your profile."
+  },
+  "profile": {
+    "title": "Profile",
+    "dataTitle": "Data saving",
+    "accountTitle": "Account and demo",
+    "resetHint": "Reset the demo to bring back Amina's courses, streak and certificate.",
+    "reset": "Reset demo",
+    "logout": "Log out",
+    "resetConfirm": {
+      "title": "Reset the demo?",
+      "body": "This restores Amina's sample progress and turns Lite mode off. Anything you did in this demo will be cleared.",
+      "cancel": "Cancel",
+      "confirm": "Reset demo",
+      "done": "Demo reset. Amina's progress is back."
+    },
+    "stats": {
+      "courses": "In progress",
+      "completed": "Completed",
+      "streak": "Day streak"
+    }
+  },
+  "downloads": {
+    "action": "Download for offline · {{size}} MB",
+    "actionAudio": "Download audio for offline · {{size}} MB",
+    "downloading": "Downloading… {{percent}}%",
+    "progressLabel": "Download progress",
+    "savedLabel": "Available offline · {{size}} MB",
+    "savedAudio": "Audio available offline · {{size}} MB",
+    "saved": "Saved for offline · {{size}} MB",
+    "remove": "Remove",
+    "removeNamed": "Remove download: {{lesson}}",
+    "removed": "Download removed. Space freed up.",
+    "needOnline": "Connect to the internet to download this lesson.",
+    "summary_one": "{{count}} lesson saved · {{size}} MB on this device",
+    "summary_other": "{{count}} lessons saved · {{size}} MB on this device",
+    "worksOffline": "These work without internet.",
+    "empty": {
+      "title": "No downloads yet",
+      "body": "Open any lesson and tap \"Download for offline\" to study later without using data.",
+      "action": "Go to my courses"
+    },
+    "title": "Downloads",
+    "intro": "Lessons saved on this device. They work without internet and use no data.",
+    "kindAudio": "Audio + transcript",
+    "rowMeta": "Week {{week}} · {{kind}} · {{size}} MB",
+    "worksOfflineShort": "Works offline",
+    "open": "Open",
+    "openNamed": "Open {{lesson}}",
+    "tip": {
+      "title": "Save more for later",
+      "body": "When you're on Wi-Fi, download a whole week at once. Audio-only versions are about 10× smaller.",
+      "note": "Needs a connection"
+    }
+  },
+  "lesson": {
+    "close": "Close lesson",
+    "position": "Lesson {{number}} of {{total}}",
+    "eyebrow": "Week {{week}} · {{module}}",
+    "completed": "Completed",
+    "doneNote": "Lesson complete",
+    "transcript": "Transcript",
+    "player": {
+      "play": "Play",
+      "pause": "Pause",
+      "progress": "Playback progress",
+      "finished": "Finished. Mark the lesson complete when you're ready.",
+      "audioNote": "Audio + transcript · {{minutes}} · {{size}} MB",
+      "switchAudio": "Listen with audio only · {{size}} MB",
+      "switchVideo": "Watch the video instead · {{size}} MB",
+      "saving": "Audio only saves {{size}} MB on this lesson.",
+      "videoLabel": "Video lesson · {{minutes}} · {{size}} MB"
+    },
+    "quiz": {
+      "questionLabel": "Question {{number}} of {{total}}",
+      "score": "You got {{score}} of {{total}} right.",
+      "perfect": "Perfect! Mark it complete to move on.",
+      "keepGoing": "Read the notes below, then mark it complete or try again.",
+      "retry": "Try again",
+      "answerAll_one": "Answer {{count}} more question first.",
+      "answerAll_other": "Answer {{count}} more questions first.",
+      "correctAnswer": "Correct answer",
+      "yourAnswer": "Your answer",
+      "meta_one": "{{count}} question · about {{minutes}} min · you can try again",
+      "meta_other": "{{count}} questions · about {{minutes}} min · you can try again"
+    },
+    "actions": {
+      "check": "Check answers",
+      "complete": "Mark as complete",
+      "next": "Next lesson",
+      "previous": "Previous",
+      "finish": "See what you've earned",
+      "previousAria": "Previous lesson"
+    },
+    "offline": {
+      "title": "This lesson isn't downloaded",
+      "body": "Connect to the internet to open it, or pick a lesson you saved for offline."
+    },
+    "toast": {
+      "moduleDone": "Week {{week}} done! {{left}}"
+    },
+    "outline": {
+      "completed": "{{done}} of {{total}} weeks completed",
+      "title": "Course outline",
+      "button": "Outline"
+    },
+    "headerMobile": "{{course}} · {{position}}",
+    "headerDesktop": "{{course}} · Week {{week}} · {{module}}",
+    "positionQuiz": "{{position}} · {{type}}",
+    "lessonsDone": "{{done}} of {{total}} lessons done",
+    "meta": "{{type}} · {{minutes}} min",
+    "nextUp": "Next: {{title}} · {{minutes}} min",
+    "weekDoneAfter": "Week {{week}} done after this",
+    "preview": {
+      "notice": "You're previewing the first lesson of {{course}} for free. Enrol to save your progress and unlock every lesson.",
+      "hint": "Enjoying it? Enrol to keep going."
+    }
+  },
+  "progressPage": {
+    "summaryLabel": "Your progress",
+    "complete": "Course complete",
+    "completeBody": "Every module is done. Well done!",
+    "viewCertificate": "View your certificate",
+    "findNext": "Find your next course",
+    "remaining_one": "Still to do · {{count}} week",
+    "remaining_other": "Still to do · {{count}} weeks",
+    "completed_one": "Completed · {{count}} week",
+    "completed_other": "Completed · {{count}} weeks",
+    "lessonsLeft": "{{done}} of {{total}} lessons done · about {{minutes}} min left",
+    "nextActivity": "Next activity",
+    "nextLesson": "Lesson {{number}} · {{title}}",
+    "nextMetaThen": "{{type}} · {{minutes}} min · then {{lesson}} (due {{date}})",
+    "dueTag": "Due {{date}}",
+    "weekDone_one": "{{count}} lesson · done",
+    "weekDone_other": "{{count}} lessons · done",
+    "sideLabel": "Certificate, streak and downloads",
+    "certTitle": "Your certificate",
+    "certLocked": "Unlocks when you finish Week {{week}}. You'll be able to share it on WhatsApp and LinkedIn.",
+    "streakNext": "Finish lesson {{number}} today to make it {{count}}.",
+    "offlineTitle": "Saved for offline",
+    "offlineSaved_one": "{{count}} lesson is on this device ({{size}} MB). It works without internet.",
+    "offlineSaved_other": "{{count}} lessons are on this device ({{size}} MB). They work without internet.",
+    "offlineNone": "Nothing from this course is saved yet. Download a lesson to learn without data.",
+    "manageDownloads": "Manage downloads"
+  },
+  "complete": {
+    "title": "Course complete!",
+    "bodyCertificate": "You finished {{course}}. Your certificate is ready to download and share.",
+    "body": "You finished {{course}}. Great work. Keep the momentum going.",
+    "viewCertificate": "View and share certificate",
+    "backToLearning": "Back to My learning",
+    "unlocked": "Certificate unlocked",
+    "momentum": "Keep the momentum"
+  },
+  "dashboard": {
+    "statsLabel": "Your week",
+    "coursesLabel": "Your courses",
+    "certificateReady": "Certificate ready",
+    "empty": {
+      "title": "You haven't started a course yet",
+      "body": "Pick a free course and start in under a minute. Your progress will show up here.",
+      "action": "Find a course"
+    },
+    "noneInProgress": {
+      "title": "Nothing in progress",
+      "body": "Start a new course and it will show up here."
+    },
+    "noneCompleted": {
+      "title": "No finished courses yet",
+      "body": "Finish your first course to earn a certificate. You're closer than you think."
+    },
+    "goal": {
+      "title": "Weekly goal",
+      "reached": "Goal reached. Well done!",
+      "toGo": "{{hours}} hrs to go this week.",
+      "none": "A small weekly goal helps you keep going.",
+      "set": "Set a weekly goal",
+      "big": "{{done}} of {{total}} hrs"
+    },
+    "streak": {
+      "title": "Streak",
+      "days_one": "{{count}}-day streak",
+      "days_other": "{{count}}-day streak",
+      "doneToday": "You've studied today. See you tomorrow!",
+      "keepItGoing": "Finish one lesson today to keep it going.",
+      "big_one": "{{count}} day",
+      "big_other": "{{count}} days"
+    },
+    "data": {
+      "mb": "{{mb}} MB",
+      "offHint": "Lite mode plays audio instead of video and hides images, saving up to 85% of your data.",
+      "titleWeek": "Data saved this week"
+    },
+    "deadlines": {
+      "title": "Upcoming deadlines",
+      "none": "No deadlines right now. Learn at your own pace.",
+      "today": "Due today",
+      "inDays_one": "Due in {{count}} day",
+      "inDays_other": "Due in {{count}} days",
+      "line": "{{course}} · {{when}} · {{minutes}} min",
+      "dueToday": "due today",
+      "dueIn_one": "due in {{count}} day",
+      "dueIn_other": "due in {{count}} days",
+      "nothingElse": "Nothing else due. Learn at your own pace."
+    },
+    "next": {
+      "title": "Recommended next step",
+      "deadline": "\"{{lesson}}\" is due {{date}} ({{minutes}} min).",
+      "deadlineAction": "Do it now",
+      "goal": "{{hours}} hrs left on your weekly goal. A short lesson in {{course}} gets you closer.",
+      "goalAction": "Start a short lesson",
+      "explore": "You're on track this week. Find your next course while you have momentum.",
+      "exploreAction": "Explore courses"
+    },
+    "findNew": "Find a new course",
+    "hero": {
+      "eyebrow": "Your next step · {{course}}",
+      "upNext": "Up next: Lesson {{number}}, {{title}} ({{minutes}} min).",
+      "withNote": "{{upNext}} {{note}}",
+      "meta": "{{done}} · about {{minutes}} min left · {{device}}",
+      "device": {
+        "laptop": "last studied on your laptop",
+        "phone": "last studied on your phone"
+      }
+    },
+    "row": {
+      "meta": "{{category}} · {{done}} of {{total}} modules · {{left}}",
+      "left_one": "{{count}} left, about {{duration}}",
+      "left_other": "{{count}} left, about {{duration}}",
+      "completed": "{{category}} · finished {{date}}",
+      "resume": "Resume",
+      "view": "View"
+    }
+  },
+  "badges": {
+    "unlockedToast": "Badge unlocked: {{name}}!",
+    "first-course": {
+      "name": "First Course",
+      "description": "Finish your first course."
+    },
+    "streak-7": {
+      "name": "7-Day Streak",
+      "description": "Learn something 7 days in a row."
+    },
+    "night-owl": {
+      "name": "Night Owl",
+      "description": "Finish a lesson after 9 pm."
+    },
+    "data-saver": {
+      "name": "Data Saver",
+      "description": "Save 10 MB with Lite mode."
+    },
+    "offline-ready": {
+      "name": "Offline Ready",
+      "description": "Download 3 lessons for offline."
+    },
+    "quiz-ace": {
+      "name": "Quiz Ace",
+      "description": "Get every answer right in a quiz."
+    }
+  },
+  "achievements": {
+    "summary": "{{certificates}} · {{badges}}",
+    "certificateCount_one": "{{count}} certificate",
+    "certificateCount_other": "{{count}} certificates",
+    "badgeCount": "{{count}} of {{total}} badges",
+    "certificates": "Certificates",
+    "badges": "Badges",
+    "issued": "Issued {{date}}",
+    "viewShare": "View and share",
+    "unlocked": "Unlocked",
+    "locked": "Locked",
+    "progress": "{{current}} of {{target}}",
+    "empty": {
+      "title": "Your first certificate is waiting",
+      "body": "Finish any course that offers a certificate to earn one. Free courses count too.",
+      "closeBody_one": "You're {{count}} module away in {{course}}. That's about {{minutes}} minutes of learning.",
+      "closeBody_other": "You're {{count}} modules away in {{course}}. That's about {{minutes}} minutes of learning.",
+      "continue": "Keep going",
+      "find": "Find a free course with a certificate"
+    },
+    "certLine": "{{name}} · {{id}}",
+    "badgesIntro": "Earn them by learning, saving data and keeping your streak",
+    "next": {
+      "title": "Next certificate",
+      "body_one": "You're {{count}} module away. That's about {{minutes}} minutes of learning.",
+      "body_other": "You're {{count}} modules away. That's about {{minutes}} minutes of learning.",
+      "cta": "Keep going"
+    }
+  },
+  "certificate": {
+    "title": "Your certificate",
+    "artLabel": "Certificate of completion: {{name}} completed {{course}} on {{date}}. Certificate ID {{id}}.",
+    "heading": "Certificate of completion",
+    "certifies": "This certifies that",
+    "completed": "has successfully completed",
+    "instructor": "Instructor",
+    "idLabel": "Certificate ID",
+    "dateLabel": "Date issued",
+    "detail": "{{hours}} · {{level}}",
+    "shareTitle": "Share your achievement",
+    "whatsapp": "Share on WhatsApp",
+    "linkedin": "Add to LinkedIn profile",
+    "copy": "Copy link",
+    "more": "More ways to share",
+    "downloadTitle": "Download",
+    "png": "Image (PNG)",
+    "pdf": "PDF",
+    "pdfHint": "PDF opens your print screen. Choose \"Save as PDF\".",
+    "downloaded": "Certificate saved · {{size}} KB",
+    "downloadFailed": "Couldn't create the image. Try PDF instead.",
+    "copied": "Link copied. Paste it anywhere to share.",
+    "copyFailed": "Couldn't copy. Here's the link: {{url}}",
+    "share": {
+      "message": "I just earned my certificate in \"{{course}}\" on Lumen! 🎉 {{url}}"
+    },
+    "notFound": {
+      "title": "We can't find that certificate",
+      "body": "It may belong to another account. Your certificates are all in Achievements.",
+      "action": "Go to Achievements"
+    },
+    "earned": "Earned {{date}}",
+    "momentum": "Keep the momentum",
+    "nextUp": "Next up: {{course}}",
+    "nextMeta": "Builds on what you just learned · {{weeks}}"
+  },
+  "assistant": {
+    "title": "Ask Lumen",
+    "name": "Lumen assistant",
+    "you": "You",
+    "fabLabel": "Ask Lumen",
+    "fabAria": "Ask Lumen assistant",
+    "inputLabel": "Message the assistant",
+    "placeholder": "Type your question",
+    "send": "Send",
+    "conversation": "Conversation",
+    "welcome": "Hi {{name}}! I can find courses, explain fees, check your progress and enrol you.",
+    "demoNote": "Answers come from Lumen's course data, so they work offline too. You can ask for a human advisor at any time.",
+    "typing": "Lumen is typing…",
+    "tryAsking": "Try asking",
+    "clear": "Clear chat",
+    "prompts": {
+      "findData": "Find a beginner data course under 4 weeks",
+      "progressIn": "How far am I in {{course}}?",
+      "progress": "How am I doing?",
+      "costThis": "What does this course cost?",
+      "costPython": "What does Python Basics cost?",
+      "next": "What should I do next?",
+      "free": "Show me free courses with a certificate",
+      "human": "Talk to a human advisor"
+    },
+    "filters": {
+      "under_one": "under {{count}} week",
+      "under_other": "under {{count}} weeks",
+      "atMost_one": "{{count}} week or less",
+      "atMost_other": "{{count}} weeks or less",
+      "paid": "paid",
+      "certificate": "with a certificate"
+    },
+    "replies": {
+      "search": {
+        "found_one": "I found {{count}} course that fits: {{filters}}.",
+        "found_other": "I found {{count}} courses that fit: {{filters}}. Here are the best matches.",
+        "foundAny_one": "Here's {{count}} course you might like.",
+        "foundAny_other": "Here are some courses you might like.",
+        "relaxed": "Nothing matches exactly ({{filters}}), so here are the closest options.",
+        "relaxedAny": "I couldn't find an exact match, so here are popular courses."
+      },
+      "fee": {
+        "which": "Which course? Tap one below, or ask like \"What does Python Basics cost?\"",
+        "free": "Good news: {{course}} is free. Nothing to pay.",
+        "paid": "Here's what {{course}} costs. No hidden fees.",
+        "instalments": "Here's what {{course}} costs. You can pay in full or split it into 3 monthly instalments at no extra charge."
+      },
+      "progress": {
+        "one": "In {{course}} you've done {{done}} of {{total}} modules. {{left}}.",
+        "complete": "You've finished {{course}}. Well done! Your certificate is in Achievements.",
+        "notEnrolled": "You haven't started {{course}} yet. Want to enrol?",
+        "all_one": "You have {{count}} course in progress:",
+        "all_other": "You have {{count}} courses in progress:",
+        "none": "You haven't started a course yet. Shall I find you one?"
+      },
+      "next": {
+        "deadline": "Your most urgent task: \"{{lesson}}\" in {{course}} is due soon.",
+        "continue": "Pick up {{course}} where you left off. The next lesson takes about {{minutes}} minutes.",
+        "none": "Start a course and I'll always tell you the next step. Want a suggestion?"
+      },
+      "human": "Sure. An advisor can help with courses, payments or your account. They usually reply within a few hours.",
+      "greeting": "Hello {{name}}! What would you like to learn today?",
+      "thanks": "You're welcome! Anything else?",
+      "fallback": "I'm not sure about that yet. I can help with finding courses, fees, your progress and what to do next, or a human advisor can help.",
+      "error": "Something went wrong on my side. Try again, or talk to a human advisor.",
+      "enrolConfirm": "Great choice. Confirm and you can start {{course}} right away. It's free.",
+      "enrolled": "Done! You're enrolled in {{course}}.",
+      "notNow": "No problem. It'll be here when you're ready."
+    },
+    "actions": {
+      "view": "View",
+      "enrol": "Enrol",
+      "continue": "Continue",
+      "continueLesson": "Continue lesson {{number}}",
+      "viewProgress": "View progress",
+      "start": "Start now"
+    },
+    "fee": {
+      "full": "Pay in full",
+      "instalments": "Or pay in 3 instalments",
+      "certificate": "Certificate",
+      "included": "Included",
+      "notIncluded": "Not included"
+    },
+    "next": {
+      "meta": "{{course}} · Lesson {{number}} · {{minutes}} min"
+    },
+    "confirm": {
+      "meta": "Free · {{weeks}} · {{lessons}}",
+      "yes": "Confirm enrolment",
+      "no": "Not now"
+    },
+    "enrolledShort": "You're enrolled",
+    "handoff": {
+      "body": "A Lumen advisor will get back to you. We pass your question along, so you only ask once.",
+      "action": "Talk to a human advisor",
+      "title": "Talk to a human advisor"
+    },
+    "welcomeTitle": "How can I help, {{name}}?",
+    "subtitle": "Works offline · answers from Lumen's courses",
+    "close": "Close Ask Lumen",
+    "courseMeta": "{{weeks}} · ★ {{rating}}",
+    "courseMetaCert": "{{weeks}} · ★ {{rating}} · Certificate",
+    "preferPerson": "Prefer a person?"
+  },
+  "help": {
+    "title": "Help & advisor",
+    "subtitle": "Get answers fast, or talk to a real person.",
+    "assistant": {
+      "title": "Ask the Lumen assistant",
+      "body": "Instant answers about courses, fees and your progress.",
+      "action": "Open assistant"
+    },
+    "advisor": {
+      "title": "Talk to an advisor",
+      "hours": "Mon–Sat, 8 am – 8 pm (WAT) · replies within 24 hours"
+    },
+    "form": {
+      "fromChat": "We added your question from the chat. Edit it if you like.",
+      "topic": "What's it about?",
+      "message": "Your question",
+      "messageHint": "A sentence or two is enough.",
+      "messageError": "Tell us a little more (at least 10 characters) so the advisor can help.",
+      "contact": "How should we reply?",
+      "submit": "Send to an advisor",
+      "offline": "You're offline. Connect to send your request."
+    },
+    "topics": {
+      "course": "Choosing a course",
+      "payment": "Payments and instalments",
+      "technical": "Something isn't working",
+      "certificate": "Certificates",
+      "other": "Something else"
+    },
+    "contact": {
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "call": "Phone call"
+    },
+    "sent": {
+      "title": "Request sent",
+      "body": {
+        "whatsapp": "An advisor will message you on WhatsApp within 24 hours. Your reference is {{ref}}.",
+        "email": "An advisor will email {{email}} within 24 hours. Your reference is {{ref}}.",
+        "call": "An advisor will call you within 24 hours. Your reference is {{ref}}."
+      }
+    },
+    "faq": {
+      "title": "Quick answers",
+      "offline": {
+        "q": "Can I learn without data?",
+        "a": "Yes. Tap \"Download for offline\" on any lesson while you're on Wi-Fi. Turn on Lite mode to get audio instead of video, which uses about 85% less data."
+      },
+      "instalments": {
+        "q": "How do instalments work?",
+        "a": "Courses over ₦10,000 can be split into 3 monthly payments at no extra cost. You start learning after the first payment."
+      },
+      "certificate": {
+        "q": "Are certificates free to share?",
+        "a": "Yes. Download them as an image or PDF, share on WhatsApp, or add them to your LinkedIn profile."
+      }
+    }
+  },
+  "titles": {
+    "pattern": "{{page}} · Lumen",
+    "landing": "Learn fast, even on 3G",
+    "login": "Log in",
+    "signup": "Create your account",
+    "onboarding": "Get started",
+    "home": "Home",
+    "explore": "Explore courses",
+    "course": "Course details",
+    "enrol": "Enrol",
+    "lesson": "Lesson",
+    "progress": "Course progress",
+    "complete": "Course complete",
+    "learning": "My learning",
+    "achievements": "Achievements",
+    "certificate": "Certificate",
+    "profile": "Profile and settings",
+    "help": "Help and advisor",
+    "styleguide": "Design system",
+    "notFound": "Page not found",
+    "downloads": "Downloads"
+  },
+  "dev": {
+    "short": "Dev",
+    "open": "Open dev panel",
+    "title": "Dev panel",
+    "hide": "Hide dev panel (bring it back with ?dev=1)",
+    "offline": "Simulate offline",
+    "loading": "Force loading state",
+    "loadingHint": "Shows skeletons on every page that loads data.",
+    "error": "Force errors",
+    "errorHint": "Network error on pages, and payments fail.",
+    "amina": "Reset to Amina (seeded demo)",
+    "newLearner": "New learner (empty states)",
+    "finishCourse": "Finish Data Analysis (unlock certificate)",
+    "clearChat": "Clear assistant chat",
+    "landing": "Log out and show landing",
+    "sections": {
+      "states": "Network and loading",
+      "display": "Display",
+      "data": "Demo data",
+      "jump": "Jump to a screen"
+    },
+    "done": {
+      "amina": "Amina's demo data is back.",
+      "newLearner": "Signed in as Tunde, a new learner.",
+      "chat": "Chat cleared."
+    },
+    "jump": {
+      "home": "Home",
+      "homeAssistant": "Home + assistant open",
+      "explore": "Explore (beginner filter)",
+      "exploreEmpty": "Explore: no results",
+      "course": "Course details",
+      "enrolConfirm": "Enrol: confirm (paid)",
+      "enrolPay": "Enrol: payment",
+      "lessonVideo": "Lesson: video",
+      "lessonQuiz": "Lesson: quiz",
+      "lessonReading": "Lesson: reading",
+      "dashboard": "My learning",
+      "downloads": "My learning: downloads",
+      "progress": "Course progress",
+      "achievements": "Achievements",
+      "certificate": "Certificate",
+      "help": "Help and advisor",
+      "profile": "Profile and settings",
+      "styleguide": "Design system",
+      "notFound": "404 page"
+    }
+  },
+  "header": {
+    "searchPlaceholder": "Search courses"
+  },
+  "categoriesShort": {
+    "tech-data": "Tech & Data",
+    "design": "Design",
+    "business": "Business",
+    "communication": "Writing",
+    "career": "Career",
+    "finance": "Money"
+  },
+  "contentLanguages": {
+    "en": "English",
+    "ha": "Hausa",
+    "yo": "Yorùbá",
+    "ig": "Igbo"
+  }
+}

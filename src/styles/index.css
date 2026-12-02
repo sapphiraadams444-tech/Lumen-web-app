@@ -1,0 +1,194 @@
+/*
+ * Two variable typefaces, self-hosted from /public/fonts (index.html preloads both latin files):
+ *   Instrument Sans: body and UI (400–700).
+ *   Bricolage Grotesque: headings and big numbers, 20px and up (800, negative tracking).
+ * Split by unicode-range, so a file downloads only if the page uses those characters.
+ * latin-ext carries the naira sign (U+20A6) and ṣ ṅ; Bricolage also has a "vietnamese" file
+ * with ẹ ọ ị ụ and the combining tone marks. Instrument Sans lacks these and ₦ (see below and /styleguide).
+ */
+@font-face {
+  font-family: 'Instrument Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Instrument Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('/fonts/instrument-sans-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/bricolage-grotesque-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/bricolage-grotesque-vietnamese-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/*
+ * Instrument Sans has no naira sign. This face lends it Bricolage Grotesque's ₦ (and only that
+ * character), so prices never drop to a system font. It sits second in the sans stack.
+ */
+@font-face {
+  font-family: 'Lumen Naira';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+20A6;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-surface-canvas font-sans text-base text-ink antialiased;
+    overflow-wrap: break-word; /* long words (and longer languages) wrap instead of overflowing */
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-sans font-bold text-ink;
+    text-wrap: balance;
+  }
+  /* Bricolage Grotesque only from 20px up: every h1, and h2–h4 set at text-lg or larger. */
+  h1,
+  :is(h2, h3, h4):is([class*='text-lg'], [class*='text-xl'], [class*='text-2xl'], [class*='text-3xl'], [class*='text-4xl'], [class*='text-5xl']) {
+    @apply font-display font-extrabold;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    @apply bg-accent-soft text-ink;
+  }
+
+  /* One visible focus style for everything, keyboard only. */
+  :focus-visible {
+    outline: 3px solid theme('colors.accent.ring');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  [data-focus-inset]:focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* Hidden attribute must win over display utilities. */
+  [hidden] {
+    display: none !important;
+  }
+
+  dialog {
+    @apply text-ink;
+    max-width: none;
+    max-height: none;
+  }
+  dialog::backdrop {
+    background: rgba(15, 23, 42, 0.45);
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tap {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  /* Adire dot texture for indigo hero tiles (decoration; removed in Lite mode). */
+  .adire {
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.15) 2.2px, transparent 2.8px),
+      radial-gradient(rgba(255, 255, 255, 0.07) 6px, transparent 6.5px);
+    background-size:
+      22px 22px,
+      66px 66px;
+    background-position:
+      0 0,
+      11px 11px;
+  }
+  html[data-lite='true'] .adire {
+    background-image: none;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Motion is micro-feedback only and disappears for reduced motion and Lite mode. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-motion='reduced'] *,
+html[data-motion='reduced'] *::before,
+html[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Lite mode: decorative graphics are removed from the DOM in components; this is a safety net. */
+html[data-lite='true'] [data-decorative] {
+  display: none !important;
+}
+
+/* "Download PDF" prints only the certificate, landscape, edge to edge. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+  }
+  .print-area > div {
+    box-shadow: none !important;
+  }
+}
