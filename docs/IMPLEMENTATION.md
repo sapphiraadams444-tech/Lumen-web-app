@@ -72,6 +72,7 @@ The design, components and navigation were kept. Changes to the frontend connect
 
 ### Signature features
 - [x] Live Learning Studio `/studio`: typed or handwritten rows, pen/eraser chalkboard, step checking on the device, first error circled, 3 levels of local hints, saved per exercise *(7 tests; browser, online and with the server stopped)*. AI hint and handwriting reading need an AI key `[!]`
+- [x] Studio handwriting pack: optional ~47 MB download (Pix2Text MFR 1.5 int8 ONNX + onnxruntime-web WASM) kept in Cache Storage, run in a Web Worker, reads each row as LaTeX (fractions, powers, roots, integrals, limits) on the device and offline; Submit asks the AI only when the model is unsure or the checker cannot read a row *(browser: download, live reading, fraction and integral rows, Submit → OpenRouter fallback)*. `[!]` Model files are git-ignored: run `npm run models:fetch` before building, or host `public/models/mfr/` on R2 and set `VITE_MFR_MODEL_URL`. Without them the pack button is hidden and the built-in quick reader is used. The step checker only verifies algebra rows; calculus rows are read but not checked on the device.
 - [x] Learning Worlds `/worlds`: "Power a rural clinic" playable end to end (load, panels, battery, cloudy-day test, budget), evidence to the learning profile; other worlds listed as Coming soon *(3 tests; browser)*
 - [~] Teach It Back `/teach-back`: built; needs an AI key `[!]`
 - [x] Practice labs hub `/labs` (sidebar item; on phones via Settings)

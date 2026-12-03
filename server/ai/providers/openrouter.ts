@@ -39,6 +39,8 @@ export const openrouter: AiProvider = {
         },
         body: JSON.stringify({
           model: req.model,
+          // OpenRouter routes to the next model in this list if one is rate-limited or unavailable.
+          models: [req.model, ...env().OPENROUTER_FALLBACK_MODELS.split(',').map((m) => m.trim()).filter((m) => m && m !== req.model)],
           messages,
           max_tokens: req.maxTokens,
           temperature: req.temperature,

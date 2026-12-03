@@ -31,9 +31,7 @@ export const EXERCISES: Exercise[] = [
   { id: 'sim-3', kind: 'simplify', prompt: '2x(x + 3) - x^2', variable: 'x', skill: 'algebra:expanding-brackets' },
 ];
 
-export type StepStatus =
-  | { ok: true }
-  | { ok: false; kind: 'syntax' | 'not_equation' | 'sign_error' | 'one_side_only' | 'not_equivalent' | 'unsupported' };
+export type StepStatus = { ok: true } | { ok: false; kind: 'syntax' | 'not_equation' | 'sign_error' | 'one_side_only' | 'not_equivalent' | 'unsupported' };
 
 export interface CheckResult {
   steps: StepStatus[];
@@ -63,8 +61,13 @@ function compile(expr: string, v: string): ((x: number) => number) | null {
     const node: MathNode = parse(normalise(expr));
     const code = node.compile();
     return (x: number) => {
-      const r = code.evaluate({ [v]: x });
-      return typeof r === 'number' ? r : NaN;
+      // Unknown symbols (a misread letter, "∫"…) throw here: treat as unreadable, not a crash.
+      try {
+        const r = code.evaluate({ [v]: x });
+        return typeof r === 'number' ? r : NaN;
+      } catch {
+        return NaN;
+      }
     };
   } catch {
     return null;

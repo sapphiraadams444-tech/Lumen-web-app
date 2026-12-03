@@ -32,6 +32,8 @@ function devApi(): Plugin {
 
 export default defineConfig({
   plugins: [react(), devApi(), serviceWorker()],
+  // ES-module workers: the handwriting worker (src/features/studio/mfr) imports onnxruntime-web.
+  worker: { format: 'es' },
   build: {
     target: 'es2020',
     cssCodeSplit: true,

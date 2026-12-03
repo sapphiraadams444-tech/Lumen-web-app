@@ -21,6 +21,8 @@ const schema = z.object({
   OPENROUTER_API_KEY: z.string().min(1).optional(),
   OPENROUTER_MODEL: z.string().default('google/gemma-4-26b-a4b-it:free'),
   OPENROUTER_VISION_MODEL: z.string().default('google/gemma-4-26b-a4b-it:free'),
+  /** Tried in order by OpenRouter when the main model is rate-limited or down (free models often are). */
+  OPENROUTER_FALLBACK_MODELS: z.string().default('google/gemma-4-31b-it:free,nvidia/nemotron-3.5-super-vl:free'),
   /** Comma list, first is preferred. Providers without a key are skipped. */
   AI_PROVIDER_ORDER: z.string().default('openai,gemini,openrouter'),
   AI_TIMEOUT_MS: z.coerce.number().int().positive().default(20000),

@@ -35,6 +35,7 @@ describe('OpenRouter provider', () => {
     expect((init.headers as Record<string, string>).authorization).toBe('Bearer test-openrouter-key');
     const body = JSON.parse(init.body as string);
     expect(body.model).toBe('google/gemma-4-26b-a4b-it:free');
+    expect(body.models).toEqual(['google/gemma-4-26b-a4b-it:free', 'google/gemma-4-31b-it:free', 'nvidia/nemotron-3.5-super-vl:free']);
     expect(body.messages[0]).toEqual({ role: 'system', content: 'Return JSON only.' });
     expect(body.response_format).toBeUndefined();
   });

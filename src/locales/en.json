@@ -1702,7 +1702,7 @@
     "readOffline": "Reading handwriting needs internet. Offline, type your steps: checking still works.",
     "readDone": "We read your board. Check each row is what you meant, then press Check my working.",
     "readFailed": "We couldn't read the board. Try writing larger, or type your steps.",
-    "writeThenRead": "Write your steps, then press Read my handwriting to check them.",
+    "writeThenRead": "Write one step per row, then press Submit. You can correct any misread row afterwards.",
     "check": "Check my working",
     "hint": "Hint",
     "aiHint": "Ask AI for a hint",
@@ -1735,7 +1735,23 @@
         "unsupported": "The studio checks linear equations. Keep x to the first power."
       }
     },
-    "privacy": "Your working stays on this device and in your account. It is only sent to the AI when you press an AI button."
+    "privacy": "Your working stays on this device and in your account. It is only sent to the AI when you press an AI button.",
+    "submit": "Submit",
+    "submitNote": "Your writing is read on this device as you write. Submit checks it; only if the reading is unsure is one picture of the board sent to the AI.",
+    "submitNoteOffline": "Your writing is read on this device as you write, even offline. Submit checks it.",
+    "liveReading": "Read on this device",
+    "liveEmpty": "Start writing: each row appears here as text.",
+    "readFailedLocal": "The AI could not read the board, so your working was checked from this device’s reading. Fix any row below if it was misread.",
+    "readUnsureOffline": "Some symbols were hard to read (highlighted). Check the rows below and correct them if needed.",
+    "pack": {
+      "offer": "Download the handwriting pack to read algebra and calculus (fractions, powers, roots, integrals, limits) on this device, even offline.",
+      "download": "Download ({{size}} MB)",
+      "downloadPlain": "Download",
+      "downloading": "Downloading the handwriting pack: {{done}} of {{total}} MB",
+      "ready": "Handwriting pack ready. Your writing is read on this device, even offline.",
+      "remove": "Remove",
+      "failed": "The handwriting pack could not be downloaded or loaded. You can try again."
+    }
   },
   "labs": {
     "title": "Practice labs",

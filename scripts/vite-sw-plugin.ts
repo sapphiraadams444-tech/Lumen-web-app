@@ -19,9 +19,10 @@ export function serviceWorker(): Plugin {
         fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
       const publicFiles = walk(publicDir)
         .map((f) => '/' + path.relative(publicDir, f).split(path.sep).join('/'))
-        .filter((f) => !f.startsWith('/_') && f !== '/sw.js' && !f.includes('apple-touch-icon'));
+        // The handwriting model is an optional download (see src/features/studio/mfr), never precached.
+        .filter((f) => !f.startsWith('/_') && !f.startsWith('/models/') && f !== '/sw.js' && !f.includes('apple-touch-icon'));
       const built = Object.keys(bundle)
-        .filter((f) => !f.endsWith('.map') && f !== 'index.html')
+        .filter((f) => !f.endsWith('.map') && !f.endsWith('.wasm') && f !== 'index.html')
         .map((f) => `/${f}`);
       const list = ['/index.html', ...built, ...publicFiles];
       const version = createHash('sha256').update(list.join('\n')).digest('hex').slice(0, 12);
