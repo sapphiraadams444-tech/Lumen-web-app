@@ -688,9 +688,86 @@ export const COURSES: Course[] = [
     publishedAt: '2026-11-18',
     tags: ['security', 'scams', 'passwords', 'safety', 'phishing', 'cyber'],
   },
+  // ─── Engineering ──────────────────────────────────────────────
+  {
+    id: 'arduino-foundations',
+    title: 'Arduino from Zero: Electronics You Can Build',
+    summary: 'Wire, code and build real circuits: LEDs, buttons, sensors, motors and a smart plant project. Works offline with a built-in simulator.',
+    category: 'engineering',
+    level: 'beginner',
+    durationWeeks: 6,
+    totalHours: 9,
+    priceNaira: 0,
+    instalmentsAvailable: false,
+    certificate: true,
+    rating: 4.9,
+    reviewCount: 0,
+    instructor: {
+      name: 'Lumen Engineering Team',
+      title: 'Electronics and embedded systems',
+      bio: 'Written for students who have never touched a breadboard. Every sketch runs in the offline simulator before you buy a single part.',
+    },
+    objectives: [
+      'Explain what a microcontroller is and find your way around an Arduino Uno',
+      'Wire LEDs, buttons, knobs and sensors safely on a breadboard',
+      'Write sketches with variables, conditions, loops and functions',
+      'Read analog sensors and control brightness, sound and motors',
+      'Build and troubleshoot a complete smart plant monitor',
+    ],
+    modules: [
+      mod(1, 'Meet Arduino', [
+        ['Meet the board', 10, 'reading', { sizeMb: 0.2 }],
+        ['The IDE and your first sketch', 15, 'reading', { sizeMb: 0.2 }],
+      ]),
+      mod(2, 'Digital output', [
+        ['Blink an external LED', 15, 'reading', { sizeMb: 0.2 }],
+        ['Build a traffic light', 20, 'reading', { sizeMb: 0.2 }],
+        ['Quick check: outputs', 5, 'quiz', { sizeMb: 0.1 }],
+      ]),
+      mod(3, 'Inputs', [
+        ['Push a button', 15, 'reading', { sizeMb: 0.2 }],
+        ['Turn a knob: analog input', 15, 'reading', { sizeMb: 0.2 }],
+        ['Sense light: automatic lighting', 20, 'reading', { sizeMb: 0.2 }],
+        ['Quick check: inputs', 5, 'quiz', { sizeMb: 0.1 }],
+      ]),
+      mod(4, 'Analog output and sound', [
+        ['Fade an LED with PWM', 15, 'reading', { sizeMb: 0.2 }],
+        ['Mix colours with an RGB LED', 15, 'reading', { sizeMb: 0.2 }],
+        ['Make a sound: mini piano', 20, 'reading', { sizeMb: 0.2 }],
+      ]),
+      mod(5, 'Sensors and modules', [
+        ['Sense heat: temperature monitor', 20, 'reading', { sizeMb: 0.2 }],
+        ['Measure distance with ultrasound', 20, 'reading', { sizeMb: 0.2 }],
+        ['Sweep a servo', 15, 'reading', { sizeMb: 0.2 }],
+        ['Show it on an LCD', 20, 'reading', { sizeMb: 0.2 }],
+      ]),
+      mod(6, 'Build a project', [
+        ['Code toolbox: variables, loops, functions', 20, 'reading', { sizeMb: 0.2 }],
+        ['Project: smart plant monitor', 45, 'reading', { sizeMb: 0.2 }],
+        ['Final check', 10, 'quiz', { sizeMb: 0.1 }],
+      ]),
+    ],
+    reviews: [],
+    availableLanguages: ['en'],
+    popularThisWeek: true,
+    publishedAt: '2026-12-01',
+    tags: ['arduino', 'electronics', 'engineering', 'circuits', 'microcontroller', 'embedded', 'iot', 'sensors', 'robotics', 'c++', 'hardware'],
+  },
 ];
 
 const BY_ID = new Map(COURSES.map((c) => [c.id, c]));
+
+/**
+ * The list above is the catalogue bundled with the app (it works on first launch with no
+ * signal). The live catalogue from the server replaces it in place when it arrives, so every
+ * screen that reads COURSES or getCourse sees the published version.
+ */
+export function replaceCatalog(next: Course[]): void {
+  if (!next.length) return;
+  COURSES.splice(0, COURSES.length, ...next);
+  BY_ID.clear();
+  for (const c of COURSES) BY_ID.set(c.id, c);
+}
 
 export function getCourse(id: string): Course | undefined {
   return BY_ID.get(id);

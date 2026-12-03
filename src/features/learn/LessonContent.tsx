@@ -1,131 +1,68 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { CheckCircle2, Headphones, Lightbulb, Pause, Play, Video, XCircle } from '../../components/ui/icons';
+import { BookOpenText, CheckCircle2, Lightbulb, Play, Video, XCircle } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
-import type { Course, Lesson, Module } from '../../data/types';
-import { readingFor, transcriptFor, type QuizQuestion } from '../../data/lessonContent';
+import type { Lesson } from '../../data/types';
+import type { QuizQuestion, ReadingContent } from '../../shared/lessonPackage';
 import { useFormat } from '../../i18n/format';
 import { Button } from '../../components/ui/Button';
 import { cn } from '../../lib/cn';
 
 /* ───────── Video / audio ───────── */
 
-const DEMO_PLAY_MS = 8000; // a "lesson" plays in 8s in the demo
-
-function usePlayback() {
-  const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    if (!playing) return;
-    const id = window.setInterval(() => {
-      setProgress((p) => {
-        const next = Math.min(100, p + (250 / DEMO_PLAY_MS) * 100);
-        if (next >= 100) setPlaying(false);
-        return next;
-      });
-    }, 250);
-    return () => window.clearInterval(id);
-  }, [playing]);
-  return {
-    playing,
-    progress,
-    toggle: () => {
-      if (progress >= 100) setProgress(0);
-      setPlaying((p) => !p);
-    },
-  };
-}
-
-/** 0:00 style clock for the demo timeline. */
-function clock(totalSeconds: number) {
-  const s = Math.round(totalSeconds);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-}
-
 interface VideoLessonProps {
-  course: Course;
   lesson: Lesson;
-  /** Start in audio + transcript mode (Lite mode, or only audio was downloaded). */
-  audioFirst: boolean;
-  /** Video can't be chosen (e.g. offline with an audio-only download). */
-  audioLocked: boolean;
-  /** Extra actions beside the audio toggle (the download button). */
+  transcript: string[];
+  /** Hosted video, when one has been uploaded. */
+  mediaUrl?: string | null;
+  /** Lite mode: don't load the video until the learner asks for it. */
+  liteMode: boolean;
+  /** Extra actions beside the player (the download button). */
   actions?: ReactNode;
   /** The lesson title block, placed between the player actions and the transcript (reference: Lesson). */
   children?: ReactNode;
 }
 
-/** Dark player tile (reference: Lesson): what it is and its size, a big play button and a timeline. */
-export function VideoLesson({ course, lesson, audioFirst, audioLocked, actions, children }: VideoLessonProps) {
+/**
+ * Dark player tile (reference: Lesson). A real <video> when the lesson has a hosted file; in
+ * Lite mode it stays unloaded until asked for. Without a file the tile says so plainly and the
+ * transcript (the full lesson text) is open below.
+ */
+export function VideoLesson({ lesson, transcript, mediaUrl, liteMode, actions, children }: VideoLessonProps) {
   const { t } = useTranslation();
   const f = useFormat();
-  const [mode, setMode] = useState<'video' | 'audio'>(audioFirst ? 'audio' : 'video');
-  const play = usePlayback();
-  const audioSize = lesson.audioSizeMb ?? lesson.sizeMb;
+  const [load, setLoad] = useState(!liteMode);
   const minutesLabel = t('duration.minutes', { count: lesson.minutes });
-  const playLabel = play.playing ? t('lesson.player.pause') : t('lesson.player.play');
-  const elapsed = clock((play.progress / 100) * lesson.minutes * 60);
-  const total = clock(lesson.minutes * 60);
-  const audio = mode === 'audio';
-  const label =
-    play.progress >= 100
-      ? t('lesson.player.finished')
-      : audio
-        ? t('lesson.player.audioNote', { minutes: minutesLabel, size: f.decimal(audioSize) })
-        : t('lesson.player.videoLabel', { minutes: minutesLabel, size: f.decimal(lesson.sizeMb) });
+  const showVideo = Boolean(mediaUrl) && load;
 
   return (
     <div className="flex flex-col gap-3">
-      <div className={cn('flex flex-col justify-between gap-4 rounded-xl bg-ink p-4 text-ink-inverse md:p-5', !audio && 'aspect-video')}>
-        <p className="flex items-center gap-2 text-sm font-semibold text-sidebar-text">
-          {audio ? <Headphones aria-hidden className="h-4 w-4 shrink-0" /> : <Video aria-hidden className="h-4 w-4 shrink-0" />}
-          {label}
-        </p>
-        <button
-          type="button"
-          onClick={play.toggle}
-          aria-label={playLabel}
-          className={cn(
-            'flex shrink-0 items-center justify-center self-center rounded-full bg-surface text-ink transition-transform duration-fast focus-visible:outline-accent-muted active:scale-95',
-            audio ? 'h-14 w-14' : 'h-16 w-16 md:h-20 md:w-20',
+      {showVideo ? (
+        <video controls preload="metadata" src={mediaUrl!} className="aspect-video w-full rounded-xl bg-ink">
+          <track kind="captions" />
+        </video>
+      ) : (
+        <div className="flex flex-col justify-between gap-4 rounded-xl bg-ink p-4 text-ink-inverse md:p-5">
+          <p className="flex items-center gap-2 text-sm font-semibold text-sidebar-text">
+            {mediaUrl ? <Video aria-hidden className="h-4 w-4 shrink-0" /> : <BookOpenText aria-hidden className="h-4 w-4 shrink-0" />}
+            {mediaUrl ? t('lesson.player.liteHeld', { minutes: minutesLabel, size: f.decimal(lesson.sizeMb) }) : t('lesson.player.pending', { minutes: minutesLabel })}
+          </p>
+          {mediaUrl && (
+            <Button variant="secondary" size="sm" icon={Play} onClick={() => setLoad(true)} className="self-start">
+              {t('lesson.player.loadVideo', { size: f.decimal(lesson.sizeMb) })}
+            </Button>
           )}
-        >
-          {play.playing ? <Pause aria-hidden className="h-8 w-8" filled /> : <Play aria-hidden className="ml-1 h-8 w-8" filled />}
-        </button>
-        <div className="flex items-center gap-3 text-xs font-semibold text-sidebar-text">
-          <span aria-hidden>{elapsed}</span>
-          <div
-            role="progressbar"
-            aria-label={t('lesson.player.progress')}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(play.progress)}
-            className="h-1 flex-1 overflow-hidden rounded-full bg-sidebar-line"
-          >
-            <div className="h-full rounded-full bg-surface transition-[width] duration-base" style={{ width: `${play.progress}%` }} />
-          </div>
-          <span aria-hidden>{total}</span>
         </div>
-      </div>
+      )}
 
-      <div className="flex flex-wrap items-center gap-2">
-        {!audioLocked && lesson.audioSizeMb !== undefined && (
-          <Button variant="secondary" size="sm" icon={audio ? Video : Headphones} onClick={() => setMode((m) => (m === 'video' ? 'audio' : 'video'))}>
-            {audio ? t('lesson.player.switchVideo', { size: f.decimal(lesson.sizeMb) }) : t('lesson.player.switchAudio', { size: f.decimal(audioSize) })}
-          </Button>
-        )}
-        {actions}
-        {audio && !audioLocked && (
-          <p className="basis-full text-sm text-ink-muted">{t('lesson.player.saving', { size: f.decimal(lesson.sizeMb - audioSize) })}</p>
-        )}
-      </div>
+      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
 
       {children && <div className="pt-2">{children}</div>}
 
-      <details open={audio} className="group rounded-xl bg-surface">
+      <details open={!showVideo} className="group rounded-xl bg-surface">
         <summary className="flex min-h-12 cursor-pointer list-none items-center px-5 font-bold marker:hidden">{t('lesson.transcript')}</summary>
         <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-ink-secondary">
-          {transcriptFor(course, lesson).map((p) => (
-            <p key={p}>{p}</p>
+          {transcript.map((p, i) => (
+            <p key={i}>{p}</p>
           ))}
         </div>
       </details>
@@ -135,8 +72,7 @@ export function VideoLesson({ course, lesson, audioFirst, audioLocked, actions, 
 
 /* ───────── Reading ───────── */
 
-export function ReadingLesson({ course, module, lesson }: { course: Course; module: Module; lesson: Lesson }) {
-  const content = readingFor(course, module, lesson);
+export function ReadingLesson({ content }: { content: ReadingContent }) {
   return (
     <article className="flex flex-col gap-5 rounded-xl bg-surface p-5 text-lg leading-8 text-ink-secondary md:p-8">
       <p>{content.intro}</p>

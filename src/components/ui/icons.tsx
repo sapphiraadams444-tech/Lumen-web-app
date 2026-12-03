@@ -73,6 +73,28 @@ export const X = icon('x', 'X');
 export const Wrench = icon('wrench', 'Wrench');
 export const Settings = icon('gear-six', 'Settings');
 export const Hammer = icon('hammer', 'Hammer');
+export const Circuitry = icon('circuitry', 'Circuitry');
+export const Cpu = icon('cpu', 'Cpu');
+export const Code = icon('code', 'Code');
+export const Terminal = icon('terminal-window', 'Terminal');
+export const PencilSimple = icon('pencil-simple', 'PencilSimple');
+export const Eraser = icon('eraser', 'Eraser');
+export const NotePencil = icon('note-pencil', 'NotePencil');
+export const PathIcon = icon('path', 'PathIcon');
+export const Brain = icon('brain', 'Brain');
+export const Chalkboard = icon('chalkboard-simple', 'Chalkboard');
+export const UsersThree = icon('users-three', 'UsersThree');
+export const Student = icon('student', 'Student');
+export const Plug = icon('plug', 'Plug');
+export const Flask = icon('flask', 'Flask');
+export const ShieldCheck = icon('shield-check', 'ShieldCheck');
+export const CloudCheck = icon('cloud-check', 'CloudCheck');
+export const CloudUpload = icon('cloud-arrow-up', 'CloudUpload');
+export const Database = icon('database', 'Database');
+export const Plus = icon('plus', 'Plus');
+export const Sun = icon('sun', 'Sun');
+export const Lightning = icon('lightning', 'Lightning');
+export const World = icon('globe-hemisphere-west', 'World');
 
 // Status
 export const Check = icon('check', 'Check');
@@ -147,3 +169,13 @@ export const Eye = icon('eye', 'Eye');
 export const EyeOff = icon('eye-slash', 'EyeOff');
 export const Laptop = icon('laptop', 'Laptop');
 export const Smartphone = icon('device-mobile', 'Smartphone');
+
+// Arduino workbench view controls
+export const RotateCw = icon('arrow-clockwise', 'RotateCw');
+export const ZoomIn = icon('magnifying-glass-plus', 'ZoomIn');
+export const ZoomOut = icon('magnifying-glass-minus', 'ZoomOut');
+export const FrameCorners = icon('frame-corners', 'FrameCorners');
+export const CornersOut = icon('corners-out', 'CornersOut');
+export const CornersIn = icon('corners-in', 'CornersIn');
+export const Stop = icon('stop', 'Stop');
+export const Tag = icon('tag', 'Tag');

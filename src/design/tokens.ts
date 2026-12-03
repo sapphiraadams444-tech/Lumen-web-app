@@ -69,6 +69,7 @@ export const categoryColors = {
   communication: { bg: '#D4EEF3', ink: '#0E4A57' }, // aqua
   career: { bg: '#FFD9C7', ink: '#6A2A12' }, // peach
   finance: { bg: '#FBE1EA', ink: '#72243E' }, // rose
+  engineering: { bg: '#D7EEDC', ink: '#1C4D2C' }, // circuit green
 } as const;
 
 /** Type scale: 12 / 14 / 16 / 20 / 24 / 32 / 40, plus 52 / 64 display sizes for hero headlines. */

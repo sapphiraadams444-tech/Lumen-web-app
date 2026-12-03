@@ -31,6 +31,7 @@ export const en: IntentLexicon = {
     communication: ['writing', 'speaking', 'communication', 'public speaking', 'email', 'emails', 'presentation'],
     career: ['cv', 'resume', 'job', 'jobs', 'interview', 'career', 'employment'],
     finance: ['money', 'finance', 'budget', 'budgeting', 'saving', 'savings', 'invest', 'investing', 'investment'],
+    engineering: ['engineering', 'arduino', 'electronics', 'circuit', 'circuits', 'robotics', 'hardware', 'microcontroller', 'iot'],
   },
   durationUnder: /\b(?:under|less than|below|shorter than)\s+(\d+)\s*(?:weeks?|wks?)\b/,
   durationAtMost: /\b(?:(?:within|max|maximum|at most|not more than|up to)\s+(\d+)\s*(?:weeks?|wks?)|(\d+)\s*(?:weeks?|wks?)\s*(?:or less|max|or under))\b/,

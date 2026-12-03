@@ -10,11 +10,12 @@ interface SwitchProps {
   icon?: IconComponent;
   /** Smaller track, for lists of settings (reference: settings layout). */
   compact?: boolean;
+  disabled?: boolean;
   className?: string;
 }
 
 /** Full-row switch: the label is part of the hit area (≥ 44px tall). */
-export function Switch({ label, description, checked, onChange, icon: Icon, compact, className }: SwitchProps) {
+export function Switch({ label, description, checked, onChange, icon: Icon, compact, disabled, className }: SwitchProps) {
   const descId = useId();
   return (
     <button
@@ -22,9 +23,10 @@ export function Switch({ label, description, checked, onChange, icon: Icon, comp
       role="switch"
       aria-checked={checked}
       aria-describedby={description ? descId : undefined}
+      disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        'flex w-full items-center rounded-md py-2 text-left transition-colors duration-fast hover:bg-surface-sunken',
+        'flex w-full items-center rounded-md py-2 text-left transition-colors duration-fast hover:bg-surface-sunken disabled:cursor-not-allowed disabled:opacity-60',
         compact ? 'min-h-11 gap-3' : 'min-h-12 gap-4',
         className,
       )}

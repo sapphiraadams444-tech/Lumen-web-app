@@ -1,4 +1,4 @@
-import { BarChart3, Briefcase, Coin, MessageSquareText, Palette, Target, type IconComponent } from '../components/ui/icons';
+import { BarChart3, Briefcase, Circuitry, Coin, MessageSquareText, Palette, Target, type IconComponent } from '../components/ui/icons';
 import { categoryColors } from '../design/tokens';
 import type { CategoryId } from './types';
 
@@ -17,6 +17,7 @@ export const CATEGORIES: Category[] = [
   { id: 'communication', icon: MessageSquareText, color: categoryColors.communication },
   { id: 'career', icon: Target, color: categoryColors.career },
   { id: 'finance', icon: Coin, color: categoryColors.finance },
+  { id: 'engineering', icon: Circuitry, color: categoryColors.engineering },
 ];
 
 const BY_ID = Object.fromEntries(CATEGORIES.map((c) => [c.id, c])) as Record<CategoryId, Category>;

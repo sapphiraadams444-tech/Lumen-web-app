@@ -13,5 +13,5 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "include": ["vite.config.ts", "tailwind.config.ts", "src/design/tokens.ts"]
+  "include": ["vite.config.ts", "tailwind.config.ts", "src/design/tokens.ts", "scripts/*.ts"]
 }

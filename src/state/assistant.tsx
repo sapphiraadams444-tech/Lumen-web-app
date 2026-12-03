@@ -4,6 +4,17 @@ import type { AssistantCard, AssistantReply, AssistantService, ChatMessage } fro
 import type { CategoryId, Level } from '../data/types';
 import { useLearner } from './learner';
 import { readJSON, writeJSON } from './storage';
+import { api, ApiError, isNetworkError } from '../lib/api';
+import { loadServerConfig } from '../lib/config';
+import { dayKey } from '../data/seed';
+
+interface ServerAnswer {
+  text: string;
+  cards: AssistantCard[];
+  suggestions: AssistantReply['suggestions'];
+  conversationId: string;
+  grounded: boolean;
+}
 
 /**
  * Chat state for the session (sessionStorage): messages survive page changes and
@@ -24,6 +35,8 @@ interface AssistantContextValue {
 interface Chat {
   account: string | null;
   messages: ChatMessage[];
+  /** Server conversation (saved to the learner's account when the AI answers). */
+  conversationId?: string;
 }
 
 const KEY = 'assistant-chat';
@@ -37,7 +50,7 @@ function courseIdsIn(cards: AssistantCard[] = []): string[] {
 
 /** `service` defaults to the local intent matcher, loaded on the first question (keeps the first page light). */
 export function AssistantProvider({ children, service }: { children: ReactNode; service?: AssistantService }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { state } = useLearner();
   const account = state.account?.email ?? null;
   const [open, setOpen] = useState(false);
@@ -47,15 +60,17 @@ export function AssistantProvider({ children, service }: { children: ReactNode; 
 
   const stateRef = useRef(state);
   const messagesRef = useRef(messages);
+  const convRef = useRef<string | undefined>(chat.account === account ? chat.conversationId : undefined);
   useEffect(() => {
     stateRef.current = state;
     messagesRef.current = messages;
-  }, [state, messages]);
+    convRef.current = chat.account === account ? chat.conversationId : undefined;
+  }, [state, messages, chat, account]);
   useEffect(() => writeJSON(KEY, chat, 'session'), [chat]);
 
   const update = useCallback(
     (fn: (m: ChatMessage[]) => ChatMessage[]) =>
-      setChat((c) => ({ account, messages: fn(c.account === account ? c.messages : []) })),
+      setChat((c) => ({ account, messages: fn(c.account === account ? c.messages : []), conversationId: c.account === account ? c.conversationId : undefined })),
     [account],
   );
 
@@ -69,6 +84,29 @@ export function AssistantProvider({ children, service }: { children: ReactNode; 
       update((m) => [...m, { id: newId(), role: 'user', text: trimmed }]);
       setTyping(true);
       try {
+        // Online with AI switched on: the server answers from real courses and progress.
+        if (!service && stateRef.current.account && navigator.onLine && (await loadServerConfig()).ai) {
+          try {
+            const res = await api<ServerAnswer>('/ai/assistant', {
+              method: 'POST',
+              timeoutMs: 30_000,
+              body: {
+                message: trimmed,
+                currentCourseId,
+                recentCourseIds: recentCourseIds.slice(0, 10),
+                language: (['en', 'ha', 'yo', 'ig'].includes(i18n.language) ? i18n.language : 'en') as string,
+                today: dayKey(),
+                conversationId: convRef.current,
+              },
+            });
+            setChat((c) => ({ ...c, conversationId: res.conversationId }));
+            push({ text: res.text, cards: res.cards, suggestions: res.suggestions, source: 'ai', grounded: res.grounded });
+            return;
+          } catch (e) {
+            // AI limit reached, AI down, or the connection dropped: the on-device helper answers instead (labelled).
+            if (!(isNetworkError(e) || (e instanceof ApiError && [429, 502, 503].includes(e.status)))) throw e;
+          }
+        }
         const impl = service ?? (await import('../assistant/assistant')).localAssistant;
         const reply = await impl.reply(trimmed, {
           state: stateRef.current,
@@ -79,17 +117,17 @@ export function AssistantProvider({ children, service }: { children: ReactNode; 
             level: (level: Level) => t(`course.level.${level}`),
           },
         });
-        push(reply);
+        push({ ...reply, source: service ? undefined : 'local' });
       } catch {
         push({ i18n: { key: 'assistant.replies.error' }, cards: [{ type: 'handoff' }] });
       } finally {
         setTyping(false);
       }
     },
-    [push, service, t, update],
+    [push, service, t, i18n, update],
   );
 
-  const clear = useCallback(() => update(() => []), [update]);
+  const clear = useCallback(() => setChat({ account, messages: [] }), [account]);
 
   const value = useMemo(() => ({ open, setOpen, messages, typing, send, push, clear }), [open, messages, typing, send, push, clear]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

@@ -1,24 +1,14 @@
 import type { Course, Lesson, Module } from './types';
+import type { LessonPackage, QuizQuestion, ReadingContent } from '../shared/lessonPackage';
+
+export type { QuizQuestion, ReadingContent };
 
 /**
- * Mock lesson CONTENT (course-language text, not UI copy). The key-flow course
+ * Generated lesson CONTENT (course-language text, not UI copy). The key-flow course
  * (Data Analysis for Beginners) has hand-written quizzes; every other course gets
  * plausible generated content built from its own objectives.
  */
 
-export interface QuizQuestion {
-  id: string;
-  question: string;
-  options: string[];
-  answer: number;
-  explanation: string;
-}
-
-export interface ReadingContent {
-  intro: string;
-  sections: Array<{ heading: string; body: string }>;
-  tip: string;
-}
 
 const HAND_WRITTEN_QUIZZES: Record<string, QuizQuestion[]> = {
   'data-analysis-beginners:m1/w1l3': [
@@ -124,4 +114,21 @@ export function transcriptFor(course: Course, lesson: Lesson): string[] {
     'We start with a simple example, then look at a common mistake, and finish with a short practice task you can do on your phone.',
     'Pause any time. When you are ready, mark the lesson complete and move on to the next step.',
   ];
+}
+
+/**
+ * The stored lesson package for courses without hand-authored content. Used by the
+ * server seed (server/db/seed.ts); the client reads packages from the API or IndexedDB.
+ */
+export function generatedPackage(course: Course, module: Module, lesson: Lesson): LessonPackage {
+  const lessonKey = `${module.id}/${lesson.id}`;
+  return {
+    courseId: course.id,
+    lessonKey,
+    contentVersion: 1,
+    reading: lesson.type === 'reading' ? readingFor(course, module, lesson) : undefined,
+    transcript: lesson.type === 'video' ? transcriptFor(course, lesson) : undefined,
+    quiz: lesson.type === 'quiz' ? quizFor(course, module, lesson) : undefined,
+    capabilities: { worksOffline: true, needsInternet: lesson.type === 'video' ? ['videoStream'] : [] },
+  };
 }

@@ -13,7 +13,8 @@
     "skipToContent": "Skip to main content",
     "stepOf": "Step {{current}} of {{total}}",
     "progressSteps": "Progress",
-    "stepOfNamed": "{{step}} · {{name}}"
+    "stepOfNamed": "{{step}} · {{name}}",
+    "cancel": "Cancel"
   },
   "nav": {
     "label": "Main",
@@ -36,8 +37,10 @@
       "learning": "Learning",
       "achievements": "Awards",
       "profile": "Profile",
-      "downloads": "Downloads"
-    }
+      "downloads": "Downloads",
+      "labs": "Labs"
+    },
+    "labs": "Practice labs"
   },
   "lite": {
     "label": "Lite mode",
@@ -100,7 +103,8 @@
     "business": "Business",
     "communication": "Communication & Writing",
     "career": "Career Skills",
-    "finance": "Personal Finance"
+    "finance": "Personal Finance",
+    "engineering": "Engineering"
   },
   "progress": {
     "modulesDone": "{{done}} of {{total}} modules done",
@@ -205,6 +209,18 @@
         "planInstalments": "3 × {{amount}}",
         "planOnce": "Pay once",
         "extra": "Extra charges"
+      },
+      "unavailable": {
+        "title": "Paid enrolment isn't open yet",
+        "body": "Card and transfer payments are not switched on for this site. Free courses work as normal."
+      },
+      "testMode": {
+        "title": "Test mode: no real money moves",
+        "body": "Payments here are simulated. Card details stay on your device. Use 4000 0000 0000 0002 to see a declined payment."
+      },
+      "network": {
+        "title": "The connection dropped",
+        "body": "We couldn't confirm the payment. Try again: you won't be charged twice."
       }
     },
     "success": {
@@ -817,7 +833,8 @@
       "noAccount": "New to Lumen?",
       "welcome": "Welcome back, {{name}}!",
       "pitch": "Your next lesson is waiting.",
-      "pitchBody": "Pick up exactly where you left off, on any device. Your progress, streak and downloads come with you."
+      "pitchBody": "Pick up exactly where you left off, on any device. Your progress, streak and downloads come with you.",
+      "welcomeBack": "Welcome back!"
     },
     "signup": {
       "link": "Create an account",
@@ -826,13 +843,13 @@
       "submit": "Create account",
       "submitting": "Creating your account…",
       "haveAccount": "Already have an account?",
-      "terms": "This is a demo: nothing is sent anywhere and no real account is created.",
+      "terms": "We only store your first name and email. You can download or delete your data any time in Settings.",
       "pitch": "Start learning in under a minute.",
       "pitchBody": "Free courses with certificates you can share on WhatsApp and LinkedIn. No card needed."
     },
     "demo": {
       "title": "Demo account",
-      "body": "Any email and password work. You'll log in as Amina, a learner with courses in progress.",
+      "body": "This is a demo deployment. Use the demo learner, Amina, to see courses in progress.",
       "fill": "Fill in demo details"
     },
     "fields": {
@@ -863,6 +880,32 @@
       "courses_other": "{{count}} courses",
       "free": "Free to start",
       "offline": "Works offline"
+    },
+    "forgot": {
+      "link": "Forgot password?",
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we'll send you a link to choose a new password.",
+      "submit": "Send reset link",
+      "back": "Back to log in",
+      "sentTitle": "Check your email",
+      "sentBody": "If an account uses that email, a reset link is on its way. It works for 30 minutes."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "subtitle": "This logs you out on every other device.",
+      "submit": "Save new password",
+      "newLink": "Need a new link?"
+    },
+    "server": {
+      "offline": "You're offline. Connect to the internet to log in or create an account.",
+      "rateLimited": "Too many attempts. Wait a few minutes and try again.",
+      "invalid_credentials": "That email and password do not match.",
+      "email_taken": "An account with this email already exists. Log in instead.",
+      "reset_invalid": "This reset link has expired or was already used. Ask for a new one.",
+      "passwordCommon": "That password is too common. Choose something harder to guess.",
+      "passwordDigits": "Use letters as well as numbers in your password.",
+      "invalid": "Check the details and try again.",
+      "generic": "Something went wrong on our side. Try again in a moment."
     }
   },
   "onboarding": {
@@ -967,7 +1010,9 @@
       "title": "Save more for later",
       "body": "When you're on Wi-Fi, download a whole week at once. Audio-only versions are about 10× smaller.",
       "note": "Needs a connection"
-    }
+    },
+    "failed": "The download didn't finish. Check your connection and try again.",
+    "wifiOnly": "Downloads are set to Wi-Fi only. Connect to Wi-Fi or change this in Settings."
   },
   "lesson": {
     "close": "Close lesson",
@@ -985,7 +1030,10 @@
       "switchAudio": "Listen with audio only · {{size}} MB",
       "switchVideo": "Watch the video instead · {{size}} MB",
       "saving": "Audio only saves {{size}} MB on this lesson.",
-      "videoLabel": "Video lesson · {{minutes}} · {{size}} MB"
+      "videoLabel": "Video lesson · {{minutes}} · {{size}} MB",
+      "pending": "Video coming soon · {{minutes}}. The transcript below covers the whole lesson.",
+      "liteHeld": "Lite mode: video not loaded · {{minutes}} · {{size}} MB",
+      "loadVideo": "Load video · {{size}} MB"
     },
     "quiz": {
       "questionLabel": "Question {{number}} of {{total}}",
@@ -1030,7 +1078,38 @@
     "preview": {
       "notice": "You're previewing the first lesson of {{course}} for free. Enrol to save your progress and unlock every lesson.",
       "hint": "Enjoying it? Enrol to keep going."
-    }
+    },
+    "loading": "Opening the lesson…",
+    "locked": {
+      "title": "Enrol to open this lesson",
+      "body": "If you just enrolled offline, this opens as soon as your enrolment syncs."
+    },
+    "loadError": {
+      "title": "This lesson didn't load",
+      "body": "Something went wrong on our side. Try again in a moment."
+    },
+    "savedOnDevice": "Opened from this device",
+    "capabilities": {
+      "offline": "Works offline",
+      "simulator": "Simulator works offline",
+      "internet": "Needs internet: {{what}}",
+      "hardware": "Real hardware (optional): {{what}}",
+      "label": "What this lesson needs"
+    },
+    "tabs": {
+      "label": "Lesson sections",
+      "overview": "Overview",
+      "wiring": "Wiring",
+      "code": "Code",
+      "specs": "Specs",
+      "practice": "Practice"
+    },
+    "exercise": {
+      "title": "Try it yourself",
+      "hint": "Show a hint",
+      "solution": "Show a solution"
+    },
+    "safety": "Safety:"
   },
   "progressPage": {
     "summaryLabel": "Your progress",
@@ -1238,7 +1317,11 @@
     "earned": "Earned {{date}}",
     "momentum": "Keep the momentum",
     "nextUp": "Next up: {{course}}",
-    "nextMeta": "Builds on what you just learned · {{weeks}}"
+    "nextMeta": "Builds on what you just learned · {{weeks}}",
+    "pending": {
+      "title": "Waiting to sync",
+      "body": "You finished the course on this device. Your certificate gets its verified number as soon as you're online; then you can share and download it."
+    }
   },
   "assistant": {
     "title": "Ask Lumen",
@@ -1344,7 +1427,12 @@
     "close": "Close Ask Lumen",
     "courseMeta": "{{weeks}} · ★ {{rating}}",
     "courseMetaCert": "{{weeks}} · ★ {{rating}} · Certificate",
-    "preferPerson": "Prefer a person?"
+    "preferPerson": "Prefer a person?",
+    "source": {
+      "ai": "AI answer from Lumen's course records",
+      "aiGeneral": "AI general explanation, not from your course records: check important details",
+      "local": "On-device helper (works offline). Full AI answers need internet."
+    }
   },
   "help": {
     "title": "Help centre",
@@ -1424,7 +1512,16 @@
     "help": "Help centre",
     "styleguide": "Design system",
     "notFound": "Page not found",
-    "downloads": "Downloads"
+    "downloads": "Downloads",
+    "labs": "Practice labs",
+    "studio": "Learning Studio",
+    "worlds": "Learning Worlds",
+    "teach": "Teach It Back",
+    "paths": "Learning paths",
+    "memory": "Learning profile",
+    "groups": "Study groups",
+    "admin": "Admin",
+    "verify": "Verify certificate"
   },
   "dev": {
     "short": "Dev",
@@ -1473,7 +1570,8 @@
       "styleguide": "Design system",
       "notFound": "404 page",
       "paymentFailed": "Payment failed"
-    }
+    },
+    "demoUnavailable": "Log in as the demo learner first (demo deployments only)."
   },
   "header": {
     "searchPlaceholder": "Search courses"
@@ -1484,7 +1582,8 @@
     "business": "Business",
     "communication": "Writing",
     "career": "Career",
-    "finance": "Money"
+    "finance": "Money",
+    "engineering": "Engineering"
   },
   "language": {
     "label": "Language",
@@ -1495,5 +1594,562 @@
     "interfaceNote": "This changes the app's buttons and menus. Lessons stay in the language they were made in.",
     "available": "Available in {{languages}}",
     "filter": "Language"
+  },
+  "sync": {
+    "upToDate": "Everything is saved to your account",
+    "syncing": "Saving your progress…",
+    "pending_one": "{{count}} change waiting to save",
+    "pending_other": "{{count}} changes waiting to save",
+    "offline_one": "Offline: {{count}} change saved on this device",
+    "offline_other": "Offline: {{count}} changes saved on this device",
+    "error": "Couldn't reach Lumen. We'll keep trying.",
+    "expired": "Log in again to save your offline progress",
+    "last": "Last saved {{date}}, {{time}}",
+    "now": "Sync now"
+  },
+  "privacy": {
+    "title": "Privacy and your data",
+    "needsInternet": "This needs an internet connection.",
+    "personalise": {
+      "label": "Personalise AI help",
+      "hint": "Let the tutor use your progress and practice history. Off: it only sees what you type."
+    },
+    "memory": {
+      "label": "Your learning profile",
+      "hint": "See and clear what Lumen has learned about how you learn"
+    },
+    "export": "Download my data",
+    "delete": {
+      "button": "Delete account",
+      "title": "Delete your account?",
+      "body": "This permanently deletes your progress, notes, certificates, conversations and learning profile. It cannot be undone.",
+      "typeLabel": "Type DELETE to confirm",
+      "confirm": "Delete forever",
+      "done": "Your account was deleted."
+    }
+  },
+  "sim": {
+    "title": "Simulator (works offline)",
+    "run": "Run",
+    "stop": "Stop",
+    "reset": "Reset code",
+    "codeLabel": "Sketch code (you can edit it)",
+    "errorLine": "Line {{line}}: {{message}}",
+    "board": "Virtual board",
+    "ledPin": "LED · pin {{pin}}",
+    "on": "On, {{percent}}% brightness",
+    "off": "Off",
+    "rgb": "RGB LED",
+    "rgbValue": "Colour: red {{r}}, green {{g}}, blue {{b}}",
+    "buttonPin": "Button · pin {{pin}}",
+    "hold": "Press and hold",
+    "pot": "Knob",
+    "distance": "Distance",
+    "cm": "cm",
+    "sliderLabel": "{{label}}: {{value}} {{unit}}",
+    "hz": "{{hz}} Hz",
+    "silent": "Silent",
+    "buzzer": "Buzzer",
+    "servo": "Servo · {{angle}}°",
+    "lcd": "16×2 LCD",
+    "serial": "Serial Monitor",
+    "serialEmpty": "Nothing printed yet. Press Run.",
+    "note": "The simulator runs on your device and needs no internet. Real boards can differ in timing and electrical details: test on hardware before relying on a circuit."
+  },
+  "verify": {
+    "checking": "Checking the certificate…",
+    "valid": "Verified Lumen certificate",
+    "recipient": "Awarded to",
+    "issued": "Issued",
+    "number": "Certificate number",
+    "about": "What is Lumen?",
+    "missing": {
+      "title": "No certificate with this number",
+      "body": "We couldn't find certificate {{id}}. Check the number, or ask the holder for their link."
+    },
+    "offline": {
+      "title": "Can't check right now",
+      "body": "Verifying a certificate needs an internet connection."
+    }
+  },
+  "studio": {
+    "title": "Live Learning Studio",
+    "subtitle": "Work through a maths problem one step per row. Lumen checks every step on your device and circles the first one that goes wrong.",
+    "pick": "Choose a problem",
+    "task": {
+      "solve": "Solve {{expr}}",
+      "simplify": "Simplify {{expr}}"
+    },
+    "offlineNote": "Checking works offline.",
+    "modeLabel": "How you write your working",
+    "modes": {
+      "type": "Type steps",
+      "write": "Handwrite on the board"
+    },
+    "rows": "Your working, one step per row",
+    "rowLabel": "Step {{n}}",
+    "stepOk": "Step correct",
+    "stepWrong": "Step has a mistake",
+    "addRow": "Add a row",
+    "tools": "Board tools",
+    "pen": "Pen",
+    "eraser": "Eraser",
+    "clear": "Clear board",
+    "boardLabel": "Chalkboard: write one step per ruled row",
+    "read": "Read my handwriting",
+    "readNote": "Sends one picture of the board to the AI when you press this. Nothing is sent while you write.",
+    "aiOff": "Handwriting reading isn't switched on for this site. Type your steps to check them.",
+    "readOffline": "Reading handwriting needs internet. Offline, type your steps: checking still works.",
+    "readDone": "We read your board. Check each row is what you meant, then press Check my working.",
+    "readFailed": "We couldn't read the board. Try writing larger, or type your steps.",
+    "writeThenRead": "Write your steps, then press Read my handwriting to check them.",
+    "check": "Check my working",
+    "hint": "Hint",
+    "aiHint": "Ask AI for a hint",
+    "aiFallback": "The AI hint didn't load, so here is Lumen's built-in hint.",
+    "hintLocal": "Hint {{level}} of 3",
+    "hintAi": "AI hint {{level}} of 3",
+    "result": {
+      "solved": "Every step is right and the problem is finished.",
+      "answer": "Answer: x = {{answer}}",
+      "firstError": "Row {{n}} is the first step that goes wrong",
+      "unfinished": "Every step so far is right. Keep going to the final answer.",
+      "empty": "Write at least one step, then check."
+    },
+    "hints": {
+      "none": "Everything checks out. Try the next problem.",
+      "unfinished": {
+        "solve": "Get x on its own: the last line should read x = a number.",
+        "simplify": "Expand any brackets and collect like terms until nothing more can be combined."
+      },
+      "level1": "Look closely at row {{n}}. Is it really the same as the row above it?",
+      "level3": "Row {{n}} is where it changes. {{check}}",
+      "substitute": "Put the answer from row 1 into row {{n}}: both sides should still be equal.",
+      "tryNumber": "Try x = 2 in the row above and in this row: you should get the same number.",
+      "kind": {
+        "syntax": "This row can't be read as maths. Check for a missing number or sign.",
+        "not_equation": "In a solving problem every row needs an = sign.",
+        "sign_error": "A sign changed by mistake. When a term moves to the other side, + becomes − and − becomes +.",
+        "one_side_only": "Something was multiplied or divided on one side only. Whatever you do to one side, do to the other.",
+        "not_equivalent": "This row isn't equal to the one before it. Redo the step slowly.",
+        "unsupported": "The studio checks linear equations. Keep x to the first power."
+      }
+    },
+    "privacy": "Your working stays on this device and in your account. It is only sent to the AI when you press an AI button."
+  },
+  "labs": {
+    "title": "Practice labs",
+    "subtitle": "Hands-on ways to learn: some work fully offline, some need the internet for AI help.",
+    "open": "Open",
+    "comingSoon": "Coming soon",
+    "offline": "Works offline",
+    "needsInternet": "Needs internet",
+    "studio": {
+      "title": "Live Learning Studio",
+      "body": "Solve maths step by step. Every step is checked on your device."
+    },
+    "worlds": {
+      "title": "Learning Worlds",
+      "body": "Make real decisions in a simulated job. First world: power a rural clinic with solar."
+    },
+    "teach": {
+      "title": "Teach It Back",
+      "body": "Explain a topic to an AI student. It finds the gaps in your understanding."
+    },
+    "paths": {
+      "title": "Learning paths",
+      "body": "Tell Lumen your goal and get a step-by-step plan from real Lumen courses."
+    },
+    "memory": {
+      "title": "Your learning profile",
+      "body": "See what Lumen has learned about your strengths and the mistakes you repeat."
+    },
+    "groups": {
+      "title": "Study groups",
+      "body": "Learn with classmates, share notes and keep each other going."
+    },
+    "arduino": {
+      "title": "Arduino simulator",
+      "body": "Write sketches and watch a virtual board react, in the Arduino course."
+    },
+    "learnMore": "Learn more",
+    "cloud": {
+      "offlineTitle": "You're offline",
+      "offlineBody": "This feature uses AI on Lumen's servers, so it needs the internet. Everything you've downloaded still works.",
+      "noAiTitle": "AI help isn't switched on yet",
+      "noAiBody": "Lumen's AI service isn't configured on this server, so this feature can't answer right now.",
+      "failed": "Something went wrong. Please try again.",
+      "limit": "You've reached today's AI limit. It resets tomorrow."
+    }
+  },
+  "teach": {
+    "title": "Teach It Back",
+    "subtitle": "Explain a topic in your own words to an AI student. Teaching is one of the best ways to find what you really understand.",
+    "concept": "Topic you'll teach",
+    "conceptHint": "For example: Ohm's law, or what a function is",
+    "course": "Related course (optional)",
+    "noCourse": "No course",
+    "explain": "Explain it to the student",
+    "reply": "Your reply",
+    "send": "Send",
+    "newTopic": "New topic",
+    "conversation": "Conversation",
+    "studentLabel": "AI student",
+    "assessment": "How well you explained it",
+    "understanding": "Understanding shown: {{n}}%",
+    "correct": "What you got right",
+    "gaps": "What to look at again",
+    "aiNote": "This assessment is written by AI and can be wrong. It's saved to your learning profile."
+  },
+  "paths": {
+    "title": "Learning paths",
+    "subtitle": "Tell Lumen what you want to achieve. You'll get an ordered plan built from real Lumen courses.",
+    "goal": "Your goal",
+    "goalHint": "For example: I want to build a solar-powered sensor with Arduino",
+    "create": "Build my path",
+    "offline": "Building a path needs the internet. Saved paths will show when you're back online.",
+    "rulesNote": "AI isn't switched on, so Lumen will match your goal to courses by keyword.",
+    "sourceAi": "Planned with AI, matched to real Lumen courses",
+    "sourceRules": "Matched to Lumen courses by keyword",
+    "supplement": "Supplement: not a Lumen course",
+    "delete": "Delete",
+    "none": "You haven't built a path yet.",
+    "status": {
+      "todo": "Not started",
+      "inProgress": "In progress",
+      "done": "Completed"
+    },
+    "step": "{{n}}."
+  },
+  "memory": {
+    "title": "Your learning profile",
+    "subtitle": "What Lumen has learned from your quizzes, lessons and practice. Only you can see this.",
+    "privacyTitle": "You're in control",
+    "privacyBody": "Lumen uses this summary to tailor AI help. It never includes your notes, name or email.",
+    "personalisationOff": "AI personalisation is off, so AI help doesn't use this profile.",
+    "settingsLink": "Change in settings",
+    "offlineTitle": "Connect to see your profile",
+    "offlineBody": "Your learning profile is stored on Lumen's servers. Your practice offline is saved and will be added when you reconnect.",
+    "emptyTitle": "Nothing here yet",
+    "emptyBody": "Take a quiz, finish a lesson or practise in the Studio and your profile will start to fill in.",
+    "mastery": "Skills",
+    "patterns": "Patterns Lumen noticed",
+    "evidence_one": "Based on {{count}} piece of evidence",
+    "evidence_other": "Based on {{count}} pieces of evidence",
+    "times_one": "{{count}} time",
+    "times_other": "{{count}} times",
+    "kind": {
+      "misconception": "Mistake noticed",
+      "strength": "Strength"
+    },
+    "skill": {
+      "world": "Solar clinic: {{skill}}"
+    },
+    "clear": "Clear my learning profile",
+    "confirmClear": "This deletes your skills and patterns. Your courses and progress stay.",
+    "clearYes": "Yes, clear it",
+    "percent": "{{n}}%"
+  },
+  "groups": {
+    "title": "Study groups",
+    "body": "Study groups are coming soon. You'll be able to learn with classmates, share notes and keep each other going.",
+    "back": "Back to practice labs"
+  },
+  "worlds": {
+    "title": "Learning Worlds",
+    "subtitle": "Make real decisions in a simulated job. Every result is calculated on your phone, so this works offline.",
+    "check": "Check",
+    "next": "Next stage",
+    "restart": "Start again",
+    "less": "Less {{what}}",
+    "more": "More {{what}}",
+    "moreTitle": "More worlds",
+    "supervisor": {
+      "ask": "Ask the AI supervisor",
+      "aiLabel": "AI supervisor (can be wrong)",
+      "errorLabel": "Supervisor unavailable",
+      "failed": "The supervisor couldn't answer just now. Your checks above still work.",
+      "offline": "The AI supervisor needs the internet. The checks above work offline.",
+      "unavailable": "The AI supervisor isn't available on this server yet."
+    },
+    "solar": {
+      "title": "Power a rural clinic",
+      "brief": "You're the engineer for a small health clinic with no grid power. The vaccine fridge must never switch off. Design a solar and battery system within a budget.",
+      "loadsCaption": "Devices in the clinic",
+      "col": {
+        "device": "Device",
+        "watts": "Watts",
+        "hours": "When it's on"
+      },
+      "loads": {
+        "fridge": "Vaccine fridge",
+        "lights": "LED lights (4)",
+        "laptop": "Records laptop",
+        "phones": "Phone charging"
+      },
+      "hoursRange": "{{from}}:00–{{to}}:00 ({{n}} h)",
+      "facts": "Each panel is {{panel}} W. The site gets {{sun}} peak sun hours a day. Only {{eff}}% of panel output reaches the battery after wiring and heat losses. Only {{usable}}% of a battery's capacity should be used.",
+      "stage": {
+        "load": "1. Daily energy",
+        "panels": "2. Solar panels",
+        "battery": "3. Battery",
+        "cloudy": "4. Cloudy day",
+        "done": "Done"
+      },
+      "load": {
+        "task": "How many watt-hours (Wh) does the clinic use in one day? Multiply each device's watts by its hours, then add them up.",
+        "label": "Daily energy (Wh)",
+        "ok": "Correct: {{wh}} Wh a day.",
+        "wrong": "Not quite. For each device, multiply watts by hours on, then add the four results.",
+        "watts": "That looks like the total power in watts. Energy is watts × hours: multiply each device by how long it runs."
+      },
+      "panels": {
+        "task": "How many panels do you need so one sunny day makes at least the daily energy?",
+        "ok": "Good: {{wh}} Wh a day covers the {{load}} Wh load.",
+        "short": "Not enough: {{wh}} Wh a day is less than the {{load}} Wh the clinic uses. Remember: watts × sun hours × efficiency."
+      },
+      "panelsLabel": "Panels",
+      "battery": {
+        "task": "From 18:00 to 07:00 there's no sun. How big must the battery be to carry the clinic through the night?",
+        "ok": "Good: the night needs {{night}} Wh and your battery can safely give {{usable}} Wh.",
+        "short": "Too small: the night needs {{night}} Wh but your battery can only safely give {{usable}} Wh. Only part of a battery is usable."
+      },
+      "batteryLabel": "Battery (Wh)",
+      "cloudy": {
+        "task": "Tomorrow is cloudy: only 35% of normal sun. Adjust your design so the fridge never loses power over two days, and stay within {{budget}}.",
+        "submit": "Run the two-day test",
+        "ok": "The fridge stayed on for both days, for {{cost}}. Well designed.",
+        "down": "The fridge lost power for {{hours}} hours. Add panels or battery.",
+        "budget": "The fridge stays on, but {{cost}} is over the {{budget}} budget. Find a cheaper design."
+      },
+      "chartLabel": "Battery charge over two days. The fridge lost power for {{hours}} hours.",
+      "day1": "Day 1: sunny",
+      "day2": "Day 2: cloudy",
+      "hoursN": "{{n}} h",
+      "stat": {
+        "generation": "Sunny-day solar",
+        "usable": "Usable battery",
+        "fridgeDown": "Fridge off",
+        "cost": "Cost"
+      },
+      "done": {
+        "title": "Clinic powered",
+        "body": "Your design: {{panels}} panels and a {{battery}} Wh battery for {{cost}}. This result is saved to your learning profile."
+      },
+      "wh": "{{n}} Wh"
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "subtitle": "Manage courses, lessons and learners. Every change is checked on the server.",
+    "forbiddenTitle": "Admins only",
+    "forbiddenBody": "Your account doesn't have admin access.",
+    "offlineTitle": "Admin needs the internet",
+    "offlineBody": "Connect to manage courses and learners.",
+    "tabs": {
+      "courses": "Courses",
+      "users": "Learners",
+      "lessons": "Lesson editor",
+      "ai": "AI usage"
+    },
+    "col": {
+      "course": "Course",
+      "price": "Fee",
+      "enrolments": "Enrolments",
+      "status": "Status"
+    },
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "refresh": "Refresh",
+    "searchUsers": "Search by email",
+    "search": "Search",
+    "role": {
+      "admin": "Admin"
+    },
+    "disabled": "Disabled",
+    "makeAdmin": "Make admin",
+    "makeLearner": "Remove admin",
+    "disable": "Disable",
+    "enable": "Enable",
+    "lesson": "Lesson",
+    "pickLesson": "Choose a lesson",
+    "mediaUrl": "Video URL (https)",
+    "mediaHint": "Leave empty if the video isn't hosted yet. Learners then see the transcript.",
+    "content": "Lesson package JSON (version {{v}})",
+    "save": "Save lesson",
+    "saved": "Saved. Version {{v}}: downloaded copies will refresh.",
+    "noUsage": "No AI requests in the last 7 days.",
+    "usageCaption": "AI requests in the last 7 days",
+    "usage": {
+      "feature": "Feature",
+      "provider": "Provider",
+      "outcome": "Outcome",
+      "requests": "Requests",
+      "tokens": "Tokens",
+      "cost": "Cost",
+      "p95": "p95 latency"
+    },
+    "userLine": "{{email}} · joined {{date}}",
+    "ms": "{{n}} ms"
+  },
+  "notes": {
+    "title": "My notes",
+    "label": "Add a note",
+    "editLabel": "Edit note",
+    "hint": "Saved on this phone at once, and to your account when you're online. Only you can see your notes.",
+    "save": "Save note",
+    "edit": "Edit",
+    "delete": "Delete",
+    "onDevice": "Saved on this device, waiting to sync",
+    "synced": "Synced · {{date}}",
+    "savedOnline": "Saved.",
+    "savedOffline": "Saved on this device. It will sync when you're back online."
+  },
+  "bench": {
+    "stageLabel": "3D workbench for {{title}}",
+    "hint": "Drag or WASD to pan · Q / E to rotate · Scroll to zoom",
+    "hintTouch": "Drag to pan · buttons to rotate and zoom",
+    "interactHint": "Click parts to use them: hold a button, drag a knob.",
+    "view": {
+      "toolbar": "View controls",
+      "left": "Turn left (Q)",
+      "right": "Turn right (E)",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Reset view",
+      "flow": "Show current flow",
+      "schematic": "Show schematic",
+      "labels": "Show labels"
+    },
+    "schematic": "Schematic",
+    "closeSchematic": "Close schematic",
+    "inputs": "Inputs",
+    "outputs": "Board outputs",
+    "ledState": "LED pin {{pin}}: {{state}}",
+    "lcdState": "LCD: {{text}}",
+    "lcdOff": "LCD: off",
+    "flowNote": "Current flow is shown while the sketch runs: dots move along wires that carry current.",
+    "codeNote": "Edit and run this sketch in “Try it yourself” below the workbench.",
+    "info": "Lesson guide",
+    "try": {
+      "title": "Try it yourself",
+      "run": "Run",
+      "stop": "Stop",
+      "reset": "Reset code",
+      "copy": "Copy code",
+      "copied": "Copied",
+      "expand": "Expand editor",
+      "collapse": "Shrink editor",
+      "codeLabel": "Sketch code (you can edit it)",
+      "serial": "Serial monitor",
+      "clear": "Clear",
+      "empty": "Nothing printed yet.",
+      "ready": "Ready. Press Run to start the sketch.",
+      "running": "Running · {{seconds}} s of sketch time",
+      "stopped": "Stopped",
+      "failed": "Stopped: fix the error and run again",
+      "offline": "Runs on your device. No internet needed."
+    },
+    "lessons": {
+      "title": "Lessons",
+      "progress": "{{done}} of {{total}} done",
+      "number": "Lesson {{number}}",
+      "done": "Completed",
+      "current": "You are here",
+      "label": "Lessons in this course"
+    },
+    "callouts": {
+      "usb": {
+        "title": "USB port",
+        "body": "Power and new sketches arrive here from your computer."
+      },
+      "mcu": {
+        "title": "Microcontroller",
+        "body": "The chip that runs your sketch: setup() once, then loop() forever."
+      },
+      "digital": {
+        "title": "Digital pins 0–13",
+        "body": "Each pin is ON (5 V) or OFF (0 V). Pins marked ~ can also fade."
+      },
+      "jack": {
+        "title": "Power jack",
+        "body": "7–12 V from a battery or adapter when USB is not plugged in."
+      },
+      "power": {
+        "title": "Power pins",
+        "body": "5V, 3.3V and GND feed the parts on your breadboard."
+      },
+      "analog": {
+        "title": "Analog pins A0–A5",
+        "body": "Read a voltage as a number from 0 to 1023."
+      },
+      "reset": {
+        "title": "Reset button",
+        "body": "Restarts your sketch from the top."
+      },
+      "builtin": {
+        "title": "Built-in LED",
+        "body": "Marked L. Wired to pin 13 on the board itself."
+      },
+      "pin": {
+        "title": "Pin {{pin}}",
+        "body": "Your sketch controls this pin. The wire carries it to the breadboard."
+      },
+      "gnd": {
+        "title": "GND rail",
+        "body": "Every circuit returns here. Black wires are ground."
+      },
+      "led": {
+        "title": "LED on pin {{pin}}",
+        "body": "Long leg (+) towards the pin, short leg (−) to GND."
+      },
+      "resistor": {
+        "title": "{{ohms}} resistor",
+        "body": "Limits the current so the part is not damaged."
+      },
+      "rgb": {
+        "title": "RGB LED",
+        "body": "Three LEDs in one: red on {{r}}, green on {{g}}, blue on {{b}}."
+      },
+      "button": {
+        "title": "Button on pin {{pin}}",
+        "body": "Click and hold it: the pin reads LOW while pressed."
+      },
+      "pot": {
+        "title": "Knob on {{pin}}",
+        "body": "Drag it sideways to turn it. The middle leg goes to {{pin}}."
+      },
+      "ldr": {
+        "title": "Light sensor on {{pin}}",
+        "body": "Brighter light gives a higher reading. Change it with the slider."
+      },
+      "tmp36": {
+        "title": "Temperature sensor on {{pin}}",
+        "body": "Flat side facing you: 5 V, signal, GND."
+      },
+      "soil": {
+        "title": "Soil moisture probe on {{pin}}",
+        "body": "Gives a reading that changes with how wet the soil is."
+      },
+      "ultrasonic": {
+        "title": "Distance sensor",
+        "body": "Trig on pin {{trig}}, Echo on pin {{echo}}. Drag the orange block to move the object."
+      },
+      "lcd": {
+        "title": "16×2 LCD",
+        "body": "I2C display: SDA to A4, SCL to A5."
+      },
+      "buzzer": {
+        "title": "Buzzer on pin {{pin}}",
+        "body": "tone() makes it sound. It glows while playing."
+      },
+      "servo": {
+        "title": "Servo on pin {{pin}}",
+        "body": "Turns its arm to the angle you write, 0–180°."
+      }
+    }
   }
 }

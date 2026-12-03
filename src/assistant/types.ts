@@ -32,6 +32,10 @@ export interface ChatMessage {
   i18n?: LocalizedText;
   cards?: AssistantCard[];
   suggestions?: PromptId[];
+  /** Where the answer came from: the AI service (online) or the on-device helper (offline / AI off). */
+  source?: 'ai' | 'local';
+  /** AI answers: false when it is a general explanation rather than facts from Lumen's records. */
+  grounded?: boolean;
 }
 
 export interface AssistantContext {

@@ -1,13 +1,46 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
 import react from '@vitejs/plugin-react';
+import { serviceWorker } from './scripts/vite-sw-plugin';
+import { loadLocalEnv } from './server/loadEnv';
+
+/**
+ * Runs the API (server/app.ts) inside the Vite dev server, so one `npm run dev` serves the
+ * app and /api on the same origin. Server code is loaded through Vite's SSR loader and
+ * reloads on change. In production the same app runs as a Vercel Function (api/).
+ */
+function devApi(): Plugin {
+  return {
+    name: 'lumen-dev-api',
+    apply: 'serve',
+    configureServer(server: ViteDevServer) {
+      loadLocalEnv(server.config.root);
+      server.middlewares.use(async (req, res, next) => {
+        if (!req.url?.startsWith('/api/')) return next();
+        try {
+          const { getRequestListener } = await import('@hono/node-server');
+          const mod = (await server.ssrLoadModule('/server/app.ts')) as typeof import('./server/app');
+          const listener = getRequestListener(mod.createApp().fetch);
+          await listener(req, res);
+        } catch (err) {
+          server.ssrFixStacktrace(err as Error);
+          next(err);
+        }
+      });
+    },
+  };
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), devApi(), serviceWorker()],
   build: {
     target: 'es2020',
     cssCodeSplit: true,
   },
   server: {
     host: true, // lets you open the dev server from a phone on the same Wi-Fi
+  },
+  ssr: {
+    // PGlite ships WASM + data files that must load from node_modules, not be bundled.
+    external: ['@electric-sql/pglite', '@neondatabase/serverless', 'ws'],
   },
 });

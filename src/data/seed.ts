@@ -16,7 +16,8 @@ export interface Enrolment {
 }
 
 export interface Certificate {
-  id: string; // e.g. LMN-2026-48213
+  /** e.g. LMN-2026-48213. "PENDING-<courseId>" while an offline completion waits to sync. */
+  id: string;
   courseId: string;
   issuedAt: string;
 }
@@ -43,7 +44,10 @@ export const downloadKey = (courseId: string, lessonKey: string) => `${courseId}
 export interface Account {
   name: string;
   email: string;
+  role?: 'learner' | 'admin';
 }
+
+export const isPendingCertificate = (id: string) => id.startsWith('PENDING-');
 
 /** Everything about the signed-in learner. Persisted to localStorage. */
 export interface LearnerState {
@@ -66,8 +70,14 @@ export interface LearnerState {
   /** Badge signals. */
   nightOwl: boolean;
   perfectQuizzes: number;
-  /** Where the last session ended, for the mocked cross-device line. */
+  /** Where the last session ended (cross-device "continue" line). */
   lastDevice: 'laptop' | 'phone';
+  /** Best quiz score (0–100) per "courseId:lessonKey". */
+  quizScores?: Record<string, number>;
+  /** Whether the AI may use learning history (privacy control). */
+  aiPersonalisation?: boolean;
+  /** When the server copy was last pulled (ISO), for "Last synced". */
+  syncedAt?: string;
 }
 
 export const SIGNED_OUT: LearnerState = {

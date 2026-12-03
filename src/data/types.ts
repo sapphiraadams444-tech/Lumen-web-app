@@ -6,7 +6,7 @@ import type { ContentLanguage } from '../i18n/languages';
  * Everything else the UI says (category names, levels, labels) goes through t().
  */
 
-export type CategoryId = 'tech-data' | 'design' | 'business' | 'communication' | 'career' | 'finance';
+export type CategoryId = 'tech-data' | 'design' | 'business' | 'communication' | 'career' | 'finance' | 'engineering';
 export type Level = 'beginner' | 'intermediate' | 'advanced';
 export type LessonType = 'video' | 'reading' | 'quiz';
 
@@ -18,6 +18,8 @@ export interface Lesson {
   /** Download size for offline use, in MB (video lessons also list an audio-only size). */
   sizeMb: number;
   audioSizeMb?: number;
+  /** A video lesson whose video file is not uploaded yet: the transcript stands in for it. */
+  mediaPending?: boolean;
 }
 
 export interface Module {

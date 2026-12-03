@@ -1,0 +1,81 @@
+import { Hono } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
+import { csrf } from 'hono/csrf';
+import { secureHeaders } from 'hono/secure-headers';
+import { HTTPException } from 'hono/http-exception';
+import { sql } from 'drizzle-orm';
+import { db } from './db/client';
+import { env } from './env';
+import { aiConfigured } from './ai';
+import { HttpError } from './lib/errors';
+import { log } from './lib/log';
+import { loadUser, type AppEnv } from './lib/session';
+import { auth } from './routes/auth';
+import { learning } from './routes/learning';
+import { ai } from './routes/ai';
+import { admin } from './routes/admin';
+import { ensureDatabase } from './db/bootstrap';
+import { captureException } from './lib/monitoring';
+
+/** The whole API as one Hono app: mounted by api/[[...route]].ts on Vercel and by the Vite dev server locally. */
+export function createApp() {
+  const app = new Hono<AppEnv>().basePath('/api');
+
+  app.use(async (c, next) => {
+    const requestId = c.req.header('x-vercel-id') ?? crypto.randomUUID();
+    c.set('requestId', requestId);
+    const started = Date.now();
+    await next();
+    c.header('x-request-id', requestId);
+    log.info('http', { method: c.req.method, path: c.req.path, status: c.res.status, ms: Date.now() - started, requestId, userId: c.get('user')?.id });
+  });
+  app.use(secureHeaders());
+  // Mutations must come from this site (Origin check) on top of SameSite=Lax cookies.
+  app.use(csrf());
+  app.use(bodyLimit({ maxSize: 2 * 1024 * 1024, onError: () => { throw new HttpError(413, 'too_large', 'Request is too large.'); } }));
+  app.use(async (_c, next) => {
+    await ensureDatabase();
+    await next();
+  });
+  app.use(loadUser);
+  app.use(async (c, next) => {
+    await next();
+    // API responses are personal unless a route says otherwise.
+    if (!c.res.headers.has('Cache-Control')) c.header('Cache-Control', 'no-store');
+  });
+
+  app.get('/health', async (c) => {
+    const d = await db();
+    const started = Date.now();
+    await d.execute(sql`select 1`);
+    return c.json({
+      ok: true,
+      database: { driver: env().DATABASE_URL ? 'neon' : 'pglite', latencyMs: Date.now() - started },
+      ai: aiConfigured(),
+      payments: env().PAYMENTS_MODE,
+      email: !!env().RESEND_API_KEY,
+      time: new Date().toISOString(),
+    });
+  });
+
+  app.route('/auth', auth);
+  app.route('/', learning);
+  app.route('/ai', ai);
+  app.route('/admin', admin);
+
+  app.notFound((c) => c.json({ error: { code: 'not_found', message: 'No such endpoint.' } }, 404));
+  app.onError((err, c) => {
+    if (err instanceof HttpError) {
+      if (err.status === 429) {
+        const retry = (err.details as { retryAfterSeconds?: number } | undefined)?.retryAfterSeconds;
+        if (retry) c.header('Retry-After', String(retry));
+      }
+      return c.json({ error: { code: err.code, message: err.message, details: err.details } }, err.status);
+    }
+    if (err instanceof HTTPException) return err.getResponse();
+    log.error('http.unhandled', { path: c.req.path, error: err.message.slice(0, 400), cause: String((err as { cause?: unknown }).cause ?? '').slice(0, 300), stack: err.stack?.split('\n').slice(0, 4).join(' | '), requestId: c.get('requestId') });
+    captureException(err, { path: c.req.path, requestId: c.get('requestId') });
+    return c.json({ error: { code: 'server_error', message: 'Something went wrong on our side. Your work is saved on this device.' } }, 500);
+  });
+  return app;
+}

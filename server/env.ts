@@ -1,0 +1,67 @@
+import { z } from 'zod';
+
+/**
+ * Server configuration, validated once at start-up. Secrets are read here only and never
+ * sent to the browser (the client bundle cannot import server/).
+ */
+const schema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  /** Neon connection string. Unset in development → embedded PGlite in .data/pglite. */
+  DATABASE_URL: z.string().url().optional(),
+  PGLITE_DIR: z.string().default('.data/pglite'),
+  /** Public origin, used in password-reset and certificate links. */
+  APP_URL: z.string().url().default('http://localhost:5173'),
+
+  OPENAI_API_KEY: z.string().min(1).optional(),
+  OPENAI_MODEL: z.string().default('gpt-4o-mini'),
+  OPENAI_VISION_MODEL: z.string().default('gpt-4o-mini'),
+  GEMINI_API_KEY: z.string().min(1).optional(),
+  GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
+  /** OpenRouter: one key for many models, including free ones (good for development). */
+  OPENROUTER_API_KEY: z.string().min(1).optional(),
+  OPENROUTER_MODEL: z.string().default('google/gemma-4-26b-a4b-it:free'),
+  OPENROUTER_VISION_MODEL: z.string().default('google/gemma-4-26b-a4b-it:free'),
+  /** Comma list, first is preferred. Providers without a key are skipped. */
+  AI_PROVIDER_ORDER: z.string().default('openai,gemini,openrouter'),
+  AI_TIMEOUT_MS: z.coerce.number().int().positive().default(20000),
+  AI_DAILY_REQUESTS_PER_USER: z.coerce.number().int().positive().default(60),
+  AI_DAILY_TOKENS_PER_USER: z.coerce.number().int().positive().default(60000),
+
+  /** 'test' simulates successful payments (never allowed in production). 'disabled' refuses paid enrolment. */
+  PAYMENTS_MODE: z.enum(['test', 'disabled']).default('test'),
+
+  /** Optional: Resend API key for password-reset email. Without it, reset links are logged (dev only). */
+  RESEND_API_KEY: z.string().optional(),
+  EMAIL_FROM: z.string().default('Lumen <no-reply@lumen.local>'),
+
+  SENTRY_DSN: z.string().url().optional(),
+  /** Seed the "Amina" demo learner. */
+  SEED_DEMO: z.enum(['true', 'false']).default('true'),
+  /** First admin account created by `npm run db:seed` (password from ADMIN_PASSWORD). */
+  ADMIN_EMAIL: z.string().email().optional(),
+  ADMIN_PASSWORD: z.string().min(12).optional(),
+});
+
+export type Env = z.infer<typeof schema>;
+
+let cached: Env | undefined;
+export function env(): Env {
+  if (cached) return cached;
+  const parsed = schema.safeParse(process.env);
+  if (!parsed.success) {
+    throw new Error(`Invalid server environment: ${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
+  }
+  const e = parsed.data;
+  if (e.NODE_ENV === 'production' && !e.DATABASE_URL) throw new Error('DATABASE_URL is required in production');
+  if (e.NODE_ENV === 'production' && e.PAYMENTS_MODE === 'test' && process.env.ALLOW_TEST_PAYMENTS_IN_PRODUCTION !== 'true') {
+    // Never simulate payments on a real deployment by accident.
+    e.PAYMENTS_MODE = 'disabled';
+  }
+  cached = e;
+  return e;
+}
+
+/** Tests reset configuration between cases. */
+export function resetEnvCache() {
+  cached = undefined;
+}

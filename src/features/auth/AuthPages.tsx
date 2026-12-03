@@ -9,12 +9,30 @@ import { Logo } from '../../components/layout/Logo';
 import { LiteModePill } from '../../components/layout/LiteModeToggle';
 import { LanguageSwitcher } from '../../components/layout/LanguageSwitcher';
 import { useToast } from '../../components/ui/Toast';
+import { Banner } from '../../components/ui/Banner';
 import { useLearner } from '../../state/learner';
 import { safeNext } from '../../components/layout/guards';
+import { api, ApiError, isNetworkError } from '../../lib/api';
+import { useServerConfig } from '../../lib/config';
 import { validateEmail, validateName, validatePassword, type AuthErrorKey } from './validation';
 
-const MOCK_LATENCY = 700;
-const DEMO = { email: 'amina.yusuf@example.com', password: 'lumen-demo' };
+/** Server error → message key under auth.server.*. Never echoes raw server text. */
+type AuthServerKey = 'offline' | 'rateLimited' | 'invalid_credentials' | 'email_taken' | 'reset_invalid' | 'passwordCommon' | 'passwordDigits' | 'invalid' | 'generic';
+
+export function authErrorKey(e: unknown): AuthServerKey {
+  if (isNetworkError(e)) return 'offline';
+  if (e instanceof ApiError) {
+    if (e.status === 429) return 'rateLimited';
+    if (e.code === 'invalid_credentials' || e.code === 'email_taken' || e.code === 'reset_invalid') return e.code;
+    if (e.status === 422) {
+      const issues = JSON.stringify(e.details ?? '');
+      if (issues.includes('password_too_common')) return 'passwordCommon';
+      if (issues.includes('password_only_digits')) return 'passwordDigits';
+      return 'invalid';
+    }
+  }
+  return 'generic';
+}
 
 /**
  * Split auth layout (references: Login, Signup). The indigo panel follows one focal visual →
@@ -140,7 +158,9 @@ export function LoginPage() {
   const [params] = useSearchParams();
   const { logIn } = useLearner();
   const toast = useToast();
+  const config = useServerConfig();
   const [busy, setBusy] = useState(false);
+  const [serverError, setServerError] = useState<AuthServerKey | null>(null);
   const form = useAuthForm(['email', 'password'], {
     name: () => null,
     email: validateEmail,
@@ -152,11 +172,16 @@ export function LoginPage() {
     e.preventDefault();
     if (!form.check()) return;
     setBusy(true);
-    window.setTimeout(() => {
-      logIn();
-      toast.show({ tone: 'success', message: t('auth.login.welcome', { name: 'Amina' }) });
-      navigate(safeNext(params.get('next')), { replace: true });
-    }, MOCK_LATENCY);
+    setServerError(null);
+    logIn(form.values.email.trim(), form.values.password)
+      .then(() => {
+        toast.show({ tone: 'success', message: t('auth.login.welcomeBack') });
+        navigate(safeNext(params.get('next')), { replace: true });
+      })
+      .catch((err: unknown) => {
+        setServerError(authErrorKey(err));
+        setBusy(false);
+      });
   };
 
   return (
@@ -176,6 +201,8 @@ export function LoginPage() {
       }
     >
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
+        {serverError && <Banner tone="danger" live="alert" title={t(`auth.server.${serverError}`)} />}
+        {config.demo && (
         <div className="flex items-start gap-3 rounded-lg bg-accent-soft/60 p-4">
           <Info aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
           <div className="min-w-0 flex-1 text-sm">
@@ -185,12 +212,13 @@ export function LoginPage() {
               variant="tertiary"
               size="sm"
               className="-ml-4 mt-1"
-              onClick={() => form.setValues({ name: '', email: DEMO.email, password: DEMO.password })}
+              onClick={() => config.demo && form.setValues({ name: '', email: config.demo.email, password: config.demo.password })}
             >
               {t('auth.demo.fill')}
             </Button>
           </div>
         </div>
+        )}
         <Input
           id={fieldId('email')}
           label={t('auth.fields.email')}
@@ -209,6 +237,9 @@ export function LoginPage() {
           error={err('password')}
           autoComplete="current-password"
         />
+        <Link to="/forgot-password" className="-mt-2 self-end text-sm font-bold text-accent underline-offset-4 hover:underline">
+          {t('auth.forgot.link')}
+        </Link>
         <Button type="submit" variant="primary" size="lg" fullWidth loading={busy}>
           {busy ? t('auth.login.submitting') : t('auth.login.submit')}
         </Button>
@@ -222,6 +253,7 @@ export function SignupPage() {
   const navigate = useNavigate();
   const { signUp } = useLearner();
   const [busy, setBusy] = useState(false);
+  const [serverError, setServerError] = useState<AuthServerKey | null>(null);
   const form = useAuthForm(['name', 'email', 'password'], {
     name: validateName,
     email: validateEmail,
@@ -233,10 +265,13 @@ export function SignupPage() {
     e.preventDefault();
     if (!form.check()) return;
     setBusy(true);
-    window.setTimeout(() => {
-      signUp({ name: form.values.name.trim().split(/\s+/)[0], email: form.values.email.trim() });
-      navigate('/onboarding', { replace: true });
-    }, MOCK_LATENCY);
+    setServerError(null);
+    signUp({ name: form.values.name.trim().split(/\s+/)[0], email: form.values.email.trim(), password: form.values.password })
+      .then(() => navigate('/onboarding', { replace: true }))
+      .catch((err: unknown) => {
+        setServerError(authErrorKey(err));
+        setBusy(false);
+      });
   };
 
   return (
@@ -256,6 +291,7 @@ export function SignupPage() {
       }
     >
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
+        {serverError && <Banner tone="danger" live="alert" title={t(`auth.server.${serverError}`)} />}
         <Input
           id={fieldId('name')}
           label={t('auth.fields.name')}
@@ -288,6 +324,123 @@ export function SignupPage() {
         <p className="text-xs text-ink-muted">{t('auth.signup.terms')}</p>
         <Button type="submit" variant="primary" size="lg" fullWidth loading={busy}>
           {busy ? t('auth.signup.submitting') : t('auth.signup.submit')}
+        </Button>
+      </form>
+    </AuthShell>
+  );
+}
+
+/** Password recovery, step 1: the same answer whether or not the email has an account. */
+export function ForgotPasswordPage() {
+  const { t } = useTranslation();
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [serverError, setServerError] = useState<AuthServerKey | null>(null);
+  const form = useAuthForm(['email'], { name: () => null, email: validateEmail, password: () => null });
+  const err = form.errors.email ? t(`auth.errors.${form.errors.email}`) : undefined;
+
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!form.check()) return;
+    setBusy(true);
+    setServerError(null);
+    api('/auth/forgot', { method: 'POST', body: { email: form.values.email.trim() } })
+      .then(() => setSent(true))
+      .catch((x: unknown) => setServerError(authErrorKey(x)))
+      .finally(() => setBusy(false));
+  };
+
+  return (
+    <AuthShell
+      variant="login"
+      pitch={t('auth.login.pitch')}
+      pitchBody={t('auth.login.pitchBody')}
+      title={t('auth.forgot.title')}
+      subtitle={t('auth.forgot.subtitle')}
+      footer={
+        <Link to="/login" className="font-bold text-accent underline-offset-4 hover:underline">
+          {t('auth.forgot.back')}
+        </Link>
+      }
+    >
+      {sent ? (
+        <Banner tone="success" title={t('auth.forgot.sentTitle')}>
+          {t('auth.forgot.sentBody')}
+        </Banner>
+      ) : (
+        <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
+          {serverError && <Banner tone="danger" live="alert" title={t(`auth.server.${serverError}`)} />}
+          <Input
+            id={fieldId('email')}
+            label={t('auth.fields.email')}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            leadingIcon={Mail}
+            value={form.values.email}
+            onChange={(e) => form.set('email')(e.target.value)}
+            error={err}
+          />
+          <Button type="submit" variant="primary" size="lg" fullWidth loading={busy}>
+            {t('auth.forgot.submit')}
+          </Button>
+        </form>
+      )}
+    </AuthShell>
+  );
+}
+
+/** Password recovery, step 2: the link from the email. Signs in on success. */
+export function ResetPasswordPage() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const { refresh } = useLearner();
+  const token = params.get('token') ?? '';
+  const [busy, setBusy] = useState(false);
+  const [serverError, setServerError] = useState<AuthServerKey | null>(token.length < 20 ? 'reset_invalid' : null);
+  const form = useAuthForm(['password'], { name: () => null, email: () => null, password: (v) => validatePassword(v, { minLength: 8 }) });
+  const err = form.errors.password ? t(`auth.errors.${form.errors.password}`, { min: 8 }) : undefined;
+
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!form.check()) return;
+    setBusy(true);
+    setServerError(null);
+    api('/auth/reset', { method: 'POST', body: { token, password: form.values.password } })
+      .then(() => refresh())
+      .then(() => navigate('/home', { replace: true }))
+      .catch((x: unknown) => {
+        setServerError(authErrorKey(x));
+        setBusy(false);
+      });
+  };
+
+  return (
+    <AuthShell
+      variant="login"
+      pitch={t('auth.login.pitch')}
+      pitchBody={t('auth.login.pitchBody')}
+      title={t('auth.reset.title')}
+      subtitle={t('auth.reset.subtitle')}
+      footer={
+        <Link to="/forgot-password" className="font-bold text-accent underline-offset-4 hover:underline">
+          {t('auth.reset.newLink')}
+        </Link>
+      }
+    >
+      <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
+        {serverError && <Banner tone="danger" live="alert" title={t(`auth.server.${serverError}`)} />}
+        <PasswordInput
+          id={fieldId('password')}
+          value={form.values.password}
+          onChange={form.set('password')}
+          error={err}
+          hint={t('auth.fields.passwordHint', { min: 8 })}
+          autoComplete="new-password"
+        />
+        <Button type="submit" variant="primary" size="lg" fullWidth loading={busy}>
+          {t('auth.reset.submit')}
         </Button>
       </form>
     </AuthShell>

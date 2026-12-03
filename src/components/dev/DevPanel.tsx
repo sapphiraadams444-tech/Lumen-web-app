@@ -105,8 +105,10 @@ export function DevPanel() {
             <Button
               size="sm"
               onClick={() => {
-                learner.resetDemo();
-                done(t('dev.done.amina'));
+                learner
+                  .resetDemo()
+                  .then(() => done(t('dev.done.amina')))
+                  .catch(() => toast.show({ tone: 'danger', message: t('dev.demoUnavailable') }));
               }}
             >
               {t('dev.amina')}
@@ -114,9 +116,16 @@ export function DevPanel() {
             <Button
               size="sm"
               onClick={() => {
-                learner.signUp({ name: 'Tunde', email: 'tunde@example.com' });
-                learner.completeOnboarding({ interests: ['tech-data', 'career'], weeklyGoalHours: 3 });
-                done(t('dev.done.newLearner'));
+                // A real throwaway account on this server (dev panel only).
+                const tag = Math.random().toString(36).slice(2, 10);
+                learner
+                  .logOut()
+                  .then(() => learner.signUp({ name: 'Tunde', email: `tunde.${tag}@example.com`, password: `dev-${tag}-${tag}` }))
+                  .then(() => {
+                    learner.completeOnboarding({ interests: ['tech-data', 'career'], weeklyGoalHours: 3 });
+                    done(t('dev.done.newLearner'));
+                  })
+                  .catch(() => toast.show({ tone: 'danger', message: t('auth.server.generic') }));
               }}
             >
               {t('dev.newLearner')}
@@ -137,9 +146,10 @@ export function DevPanel() {
               size="sm"
               variant="danger"
               onClick={() => {
-                learner.logOut();
-                setOpen(false);
-                navigate('/');
+                void learner.logOut().then(() => {
+                  setOpen(false);
+                  navigate('/');
+                });
               }}
             >
               {t('dev.landing')}

@@ -214,6 +214,11 @@ export function AssistantPanel() {
                 {m.text ?? (m.i18n ? resolve(m.i18n) : '')}
               </p>
             )}
+            {m.role === 'assistant' && m.source && (
+              <p className="text-xs text-ink-muted">
+                {m.source === 'ai' ? (m.grounded === false ? t('assistant.source.aiGeneral') : t('assistant.source.ai')) : t('assistant.source.local')}
+              </p>
+            )}
             {m.cards?.map((card, i) => (
               <div key={i} className="w-full">
                 <ReplyCard card={card} />

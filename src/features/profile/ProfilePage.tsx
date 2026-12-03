@@ -15,6 +15,9 @@ import {
   UserRound,
   Wifi,
   type IconComponent,
+  Flask,
+  Brain,
+  Wrench,
 } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Avatar } from '../../components/ui/Avatar';
@@ -33,6 +36,9 @@ import { useSettings } from '../../state/settings';
 import { courseProgress } from '../../lib/progress';
 import { getCourse } from '../../data/courses';
 import { cn } from '../../lib/cn';
+import { useServerConfig } from '../../lib/config';
+import { PrivacyControls, SyncStatusRow } from './PrivacyGroup';
+import { ShieldCheck } from '../../components/ui/icons';
 
 /**
  * A settings group (reference: the settings layout the learner shared): icon + title over a
@@ -91,6 +97,8 @@ export default function ProfilePage() {
   const { settings, update, reset: resetSettings } = useSettings();
   const [confirmReset, setConfirmReset] = useState(false);
   const { language } = useLanguage();
+  const config = useServerConfig();
+  const isDemoAccount = Boolean(config.demo && state.account?.email === config.demo.email);
   const name = state.account?.name ?? '';
 
   const enrolments = Object.values(state.enrolments);
@@ -101,8 +109,7 @@ export default function ProfilePage() {
   const downloads = Object.values(state.downloads);
   const downloadMb = downloads.reduce((n, d) => n + d.sizeMb, 0);
   const logOutNow = () => {
-    logOut();
-    navigate('/', { replace: true });
+    void logOut().then(() => navigate('/', { replace: true }));
   };
 
   return (
@@ -174,6 +181,9 @@ export default function ProfilePage() {
                 ))}
               </div>
             </fieldset>
+            <LinkRow to="/labs" icon={Flask} label={t('nav.labs')} hint={t('labs.subtitle')} />
+            <LinkRow to="/learning-profile" icon={Brain} label={t('labs.memory.title')} hint={t('labs.memory.body')} />
+            {state.account?.role === 'admin' && <LinkRow to="/admin" icon={Wrench} label={t('admin.title')} hint={t('admin.subtitle')} />}
           </Group>
 
           <Group id="notifications" icon={Bell} title={t('settings.sections.notifications')}>
@@ -211,6 +221,7 @@ export default function ProfilePage() {
               checked={settings.wifiOnlyDownloads}
               onChange={(v) => update({ wifiOnlyDownloads: v })}
             />
+            <SyncStatusRow />
             <LinkRow
               to="/downloads"
               icon={Download}
@@ -229,10 +240,15 @@ export default function ProfilePage() {
             />
           </Group>
 
+          <Group id="privacy" icon={ShieldCheck} title={t('privacy.title')}>
+            <PrivacyControls />
+          </Group>
+
           <Group id="help" icon={LifeBuoy} title={t('settings.sections.help')}>
             <LinkRow to="/help" icon={LifeBuoy} label={t('nav.help')} hint={t('settings.help.hint')} />
           </Group>
 
+          {isDemoAccount && (
           <Group id="demo" icon={RotateCcw} title={t('profile.demoTitle')}>
             <p className="text-sm text-ink-muted">{t('profile.resetHint')}</p>
             <div className="pt-2">
@@ -241,6 +257,7 @@ export default function ProfilePage() {
               </Button>
             </div>
           </Group>
+          )}
         </div>
       </div>
 
@@ -256,11 +273,14 @@ export default function ProfilePage() {
             <Button
               variant="primary"
               onClick={() => {
-                resetDemo();
-                resetSettings();
                 setConfirmReset(false);
-                toast.show({ tone: 'success', message: t('profile.resetConfirm.done') });
-                navigate('/home');
+                resetDemo()
+                  .then(() => {
+                    resetSettings();
+                    toast.show({ tone: 'success', message: t('profile.resetConfirm.done') });
+                    navigate('/home');
+                  })
+                  .catch(() => toast.show({ tone: 'danger', message: t('privacy.needsInternet') }));
               }}
             >
               {t('profile.resetConfirm.confirm')}

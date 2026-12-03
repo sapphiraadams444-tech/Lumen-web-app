@@ -1,0 +1,69 @@
+import { env } from '../../env';
+import { ProviderError, type AiProvider } from '../types';
+
+/**
+ * OpenRouter: one key for many models (including free ones), over its OpenAI-compatible
+ * Chat Completions endpoint. The key is read on the server only (OPENROUTER_API_KEY).
+ */
+export const openrouter: AiProvider = {
+  id: 'openrouter',
+  configured: () => !!env().OPENROUTER_API_KEY,
+  model: (kind) => (kind === 'vision' ? env().OPENROUTER_VISION_MODEL : env().OPENROUTER_MODEL),
+  async call(req) {
+    const last = req.messages.length - 1;
+    const messages = [
+      { role: 'system', content: req.system },
+      ...req.messages.map((m, i) =>
+        i === last && req.image
+          ? {
+              role: m.role,
+              content: [
+                { type: 'text', text: m.content },
+                { type: 'image_url', image_url: { url: `data:${req.image.mimeType};base64,${req.image.data}` } },
+              ],
+            }
+          : m,
+      ),
+    ];
+    let res: Response;
+    try {
+      res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        signal: req.signal,
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${env().OPENROUTER_API_KEY}`,
+          // Optional attribution headers OpenRouter uses for its app listing.
+          'HTTP-Referer': env().APP_URL,
+          'X-Title': 'Lumen',
+        },
+        body: JSON.stringify({
+          model: req.model,
+          messages,
+          max_tokens: req.maxTokens,
+          temperature: req.temperature,
+          // Many free models reject response_format; JSON is requested in the prompt instead and
+          // validated against the feature's schema by the AI layer (bad JSON → next provider).
+          // Reasoning stays internal: Lumen only uses the final answer.
+          reasoning: { exclude: true },
+        }),
+      });
+    } catch (err) {
+      throw new ProviderError(`openrouter network: ${(err as Error).name}`, 0, (err as Error).name !== 'AbortError');
+    }
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      throw new ProviderError(`openrouter ${res.status}: ${body.slice(0, 200)}`, res.status, res.status === 429 || res.status >= 500);
+    }
+    const data = (await res.json()) as {
+      choices?: Array<{ message?: { content?: string | null } }>;
+      usage?: { prompt_tokens?: number; completion_tokens?: number };
+      error?: { message?: string; code?: number };
+    };
+    // OpenRouter can return 200 with an error object when the upstream model fails.
+    if (data.error) throw new ProviderError(`openrouter upstream: ${data.error.message ?? 'error'}`.slice(0, 200), data.error.code ?? 502, true);
+    const text = data.choices?.[0]?.message?.content?.trim();
+    if (!text) throw new ProviderError('openrouter empty response', 502, true);
+    return { text, inputTokens: data.usage?.prompt_tokens ?? 0, outputTokens: data.usage?.completion_tokens ?? 0 };
+  },
+};

@@ -51,6 +51,8 @@ export function formatRating(value: number, locale: string): string {
 
 /** 4.2 MB style sizes are built in locale strings; this formats the number part. */
 export function formatDecimal(value: number, locale: string): string {
+  // Small measured sizes (a 3 KB lesson) must never read as "0 MB".
+  if (value > 0 && value < 0.1) return numberFormat(locale, { maximumFractionDigits: 2 }).format(Math.max(0.01, value));
   return numberFormat(locale, { maximumFractionDigits: 1 }).format(value);
 }
 

@@ -28,4 +28,10 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // Server and test code run in Node; tests read loosely-typed JSON responses.
+    files: ['server/**/*.ts', 'api/**/*.ts', 'scripts/**/*.ts', 'tests/**/*.ts'],
+    languageOptions: { globals: globals.node },
+  },
+  { files: ['tests/**/*.ts'], rules: { '@typescript-eslint/no-explicit-any': 'off' } },
 );

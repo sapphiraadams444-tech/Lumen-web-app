@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import {
   ArrowRight,
@@ -32,7 +32,9 @@ import { getCourse, lessonCount } from '../../data/courses';
 import type { Course } from '../../data/types';
 import type { PaymentMethod } from '../../data/seed';
 import { splitInstalments, useFormat } from '../../i18n/format';
-import { useLearner } from '../../state/learner';
+import { newId, useLearner } from '../../state/learner';
+import { ApiError, isNetworkError } from '../../lib/api';
+import { useServerConfig } from '../../lib/config';
 import { useDownloads } from '../../state/downloads';
 import { useDev } from '../../state/dev';
 import { useOnline } from '../../state/network';
@@ -44,9 +46,8 @@ import { usePublishHeight } from '../../hooks/usePublishHeight';
 
 type Step = 'confirm' | 'pay' | 'success';
 const DEMO_CARD = { number: '4242 4242 4242 4242', expiry: '12/28', cvc: '123' };
-/** Entering this card number shows the "payment failed" state. */
+/** Test mode: this card number asks the test payment provider for a decline. Card details never leave the device. */
 const FAILING_CARD = '4000000000000002';
-const MOCK_LATENCY = 1200;
 const PAY_FORM = 'pay-form';
 const MONTH_MS = 30 * 86_400_000;
 
@@ -178,15 +179,14 @@ function ConfirmStep({ course }: { course: Course }) {
       navigate(`/enrol/${course.id}/pay`);
       return;
     }
+    // Free enrolment is saved on the device at once and synced when there is a connection.
     setBusy(true);
-    window.setTimeout(() => {
-      enrol(course.id, 'free');
-      navigate(`/enrol/${course.id}/success`, { replace: true });
-    }, 600);
+    enrol(course.id, 'free');
+    navigate(`/enrol/${course.id}/success`, { replace: true });
   };
 
   const primary = (className?: string) => (
-    <Button variant="primary" size="lg" onClick={onPrimary} loading={busy} disabled={!online} iconEnd={ArrowRight} className={className}>
+    <Button variant="primary" size="lg" onClick={onPrimary} loading={busy} disabled={!online && !free} iconEnd={ArrowRight} className={className}>
       {free ? t('enrol.confirm.enrolFree') : t('enrol.confirm.toPayment')}
     </Button>
   );
@@ -323,8 +323,13 @@ function PayStep({ course }: { course: Course }) {
   const { t } = useTranslation();
   const f = useFormat();
   const navigate = useNavigate();
-  const { state, enrol } = useLearner();
+  const { state, enrolPaid } = useLearner();
   const { flags } = useDev();
+  const config = useServerConfig();
+  const paymentsOff = config.payments === 'disabled';
+  // One key per payment attempt: a retry after a dropped connection can never charge twice.
+  const attemptKey = useRef<string | null>(null);
+  const [problem, setProblem] = useState<'unavailable' | 'network' | null>(null);
   const online = useOnline();
   const groupId = useId();
   // Instalments first and selected by default: the cheapest way to start today (reference: EnrolPay).
@@ -357,17 +362,22 @@ function PayStep({ course }: { course: Course }) {
       }
     }
     setBusy(true);
-    window.setTimeout(() => {
-      setBusy(false);
-      const fails = flags.forceError || (method !== 'transfer' && card.number.replace(/\D/g, '') === FAILING_CARD);
-      if (fails) {
+    setProblem(null);
+    attemptKey.current ??= newId();
+    const decline = flags.forceError || (method !== 'transfer' && card.number.replace(/\D/g, '') === FAILING_CARD);
+    enrolPaid(course.id, method, attemptKey.current, decline ? 'decline' : undefined)
+      .then(() => {
+        attemptKey.current = null;
+        navigate(`/enrol/${course.id}/success`, { replace: true });
+      })
+      .catch((err: unknown) => {
+        setBusy(false);
+        if (isNetworkError(err)) return setProblem('network'); // same key on retry
+        attemptKey.current = null;
+        if (err instanceof ApiError && err.code === 'payments_unavailable') return setProblem('unavailable');
         setFailed(true);
         document.getElementById('payment-error')?.focus();
-        return;
-      }
-      enrol(course.id, method);
-      navigate(`/enrol/${course.id}/success`, { replace: true });
-    }, MOCK_LATENCY);
+      });
   };
 
   // The button says exactly what is charged today.
@@ -389,7 +399,7 @@ function PayStep({ course }: { course: Course }) {
       variant="primary"
       size="lg"
       loading={busy}
-      disabled={!online}
+      disabled={!online || paymentsOff}
       icon={failed ? RefreshCw : undefined}
       iconEnd={failed || busy ? undefined : ArrowRight}
       className={className}
@@ -449,6 +459,22 @@ function PayStep({ course }: { course: Course }) {
       }
     >
       <h1 className="text-2xl">{t('enrol.pay.methodTitle')}</h1>
+
+      {(paymentsOff || problem === 'unavailable') && (
+        <Banner tone="warning" title={t('enrol.pay.unavailable.title')}>
+          {t('enrol.pay.unavailable.body')}
+        </Banner>
+      )}
+      {!paymentsOff && config.payments === 'test' && (
+        <Banner tone="info" title={t('enrol.pay.testMode.title')}>
+          {t('enrol.pay.testMode.body')}
+        </Banner>
+      )}
+      {problem === 'network' && (
+        <Banner tone="warning" live="alert" title={t('enrol.pay.network.title')}>
+          {t('enrol.pay.network.body')}
+        </Banner>
+      )}
 
       {failed && (
         <div id="payment-error" tabIndex={-1} className="focus:outline-none">

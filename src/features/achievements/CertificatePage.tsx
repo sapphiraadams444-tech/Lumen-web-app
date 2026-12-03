@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, Navigate, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Award, Copy, FileDown, ImageDown, Linkedin, Share2, Whatsapp } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { Button, ButtonLink, buttonClasses } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
+import { Banner } from '../../components/ui/Banner';
+import { isPendingCertificate } from '../../data/seed';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { useToast } from '../../components/ui/Toast';
 import { PageHeader } from '../../components/layout/PageHeader';
@@ -29,6 +31,11 @@ export default function CertificatePage() {
   const cert = state.certificates.find((c) => c.id === certId);
   const c = useCertificate(cert);
   const [busy, setBusy] = useState(false);
+  // An offline completion showed a provisional certificate; once synced, it has its real number.
+  if (!cert && isPendingCertificate(certId)) {
+    const real = state.certificates.find((x) => `PENDING-${x.courseId}` === certId);
+    if (real) return <Navigate to={`/certificates/${real.id}`} replace />;
+  }
 
   if (!cert || !c) {
     return (
@@ -82,6 +89,7 @@ export default function CertificatePage() {
   };
 
   const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  const pending = isPendingCertificate(cert.id);
 
   return (
     <div className="flex flex-col gap-6">
@@ -107,6 +115,13 @@ export default function CertificatePage() {
         </div>
 
         <aside className="flex flex-col gap-4 print:hidden">
+          {pending && (
+            <Banner tone="info" title={t('certificate.pending.title')}>
+              {t('certificate.pending.body')}
+            </Banner>
+          )}
+          {!pending && (
+          <>
           <section aria-labelledby="share-title" className="flex flex-col gap-3 rounded-xl bg-surface p-5 md:p-6">
             <h2 id="share-title" className="text-xl">
               {t('certificate.shareTitle')}
@@ -144,6 +159,8 @@ export default function CertificatePage() {
             </div>
             <p className="text-sm text-ink-muted">{t('certificate.pdfHint')}</p>
           </section>
+          </>
+          )}
 
           {next && nextTint && (
             <Link to={`/courses/${next.id}`} className="group flex flex-col gap-1 rounded-xl p-5" style={{ background: nextTint.bg }}>

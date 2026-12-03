@@ -11,6 +11,8 @@ const pages = {
   LandingPage: () => import('./features/landing/LandingPage'),
   LoginPage: () => import('./features/auth/AuthPages').then((m) => ({ default: m.LoginPage })),
   SignupPage: () => import('./features/auth/AuthPages').then((m) => ({ default: m.SignupPage })),
+  ForgotPasswordPage: () => import('./features/auth/AuthPages').then((m) => ({ default: m.ForgotPasswordPage })),
+  ResetPasswordPage: () => import('./features/auth/AuthPages').then((m) => ({ default: m.ResetPasswordPage })),
   OnboardingPage: () => import('./features/onboarding/OnboardingPage'),
   HomePage: () => import('./features/home/HomePage'),
   ExplorePage: () => import('./features/explore/ExplorePage'),
@@ -26,10 +28,21 @@ const pages = {
   AchievementsPage: () => import('./features/achievements/AchievementsPage'),
   CertificatePage: () => import('./features/achievements/CertificatePage'),
   HelpPage: () => import('./features/help/HelpPage'),
+  VerifyPage: () => import('./features/achievements/VerifyPage'),
+  LabsPage: () => import('./features/labs/LabsPages').then((m) => ({ default: m.LabsPage })),
+  TeachBackPage: () => import('./features/labs/LabsPages').then((m) => ({ default: m.TeachBackPage })),
+  PathsPage: () => import('./features/labs/LabsPages').then((m) => ({ default: m.PathsPage })),
+  LearningProfilePage: () => import('./features/labs/LabsPages').then((m) => ({ default: m.LearningProfilePage })),
+  StudyGroupsPage: () => import('./features/labs/LabsPages').then((m) => ({ default: m.StudyGroupsPage })),
+  StudioPage: () => import('./features/studio/StudioPage'),
+  WorldsPage: () => import('./features/worlds/WorldsPage'),
+  AdminPage: () => import('./features/admin/AdminPage'),
 };
 const LandingPage = lazy(pages.LandingPage);
 const LoginPage = lazy(pages.LoginPage);
 const SignupPage = lazy(pages.SignupPage);
+const ForgotPasswordPage = lazy(pages.ForgotPasswordPage);
+const ResetPasswordPage = lazy(pages.ResetPasswordPage);
 const OnboardingPage = lazy(pages.OnboardingPage);
 const HomePage = lazy(pages.HomePage);
 const ExplorePage = lazy(pages.ExplorePage);
@@ -45,6 +58,15 @@ const StyleguidePage = lazy(pages.StyleguidePage);
 const AchievementsPage = lazy(pages.AchievementsPage);
 const CertificatePage = lazy(pages.CertificatePage);
 const HelpPage = lazy(pages.HelpPage);
+const VerifyPage = lazy(pages.VerifyPage);
+const LabsPage = lazy(pages.LabsPage);
+const TeachBackPage = lazy(pages.TeachBackPage);
+const PathsPage = lazy(pages.PathsPage);
+const LearningProfilePage = lazy(pages.LearningProfilePage);
+const StudyGroupsPage = lazy(pages.StudyGroupsPage);
+const StudioPage = lazy(pages.StudioPage);
+const WorldsPage = lazy(pages.WorldsPage);
+const AdminPage = lazy(pages.AdminPage);
 
 /** URL → page chunk, so main.tsx can start downloading it in parallel with the app bundle. */
 function pageFor(path: string): keyof typeof pages | undefined {
@@ -54,6 +76,8 @@ function pageFor(path: string): keyof typeof pages | undefined {
   const byFirst: Record<string, keyof typeof pages> = {
     login: 'LoginPage',
     signup: 'SignupPage',
+    'forgot-password': 'ForgotPasswordPage',
+    'reset-password': 'ResetPasswordPage',
     onboarding: 'OnboardingPage',
     home: 'HomePage',
     explore: 'ExplorePage',
@@ -66,7 +90,16 @@ function pageFor(path: string): keyof typeof pages | undefined {
     profile: 'ProfilePage',
     settings: 'ProfilePage',
     help: 'HelpPage',
+    verify: 'VerifyPage',
     styleguide: 'StyleguidePage',
+    labs: 'LabsPage',
+    'teach-back': 'TeachBackPage',
+    paths: 'PathsPage',
+    'learning-profile': 'LearningProfilePage',
+    'study-groups': 'StudyGroupsPage',
+    studio: 'StudioPage',
+    worlds: 'WorldsPage',
+    admin: 'AdminPage',
   };
   return byFirst[first];
 }
@@ -88,8 +121,13 @@ export const router = createBrowserRouter([
           { index: true, element: <LandingPage />, handle: { title: 'landing' } },
           { path: 'login', element: <LoginPage />, handle: { title: 'login' } },
           { path: 'signup', element: <SignupPage />, handle: { title: 'signup' } },
+          { path: 'forgot-password', element: <ForgotPasswordPage />, handle: { title: 'login' } },
         ],
       },
+      // Public: anyone with the link can check a certificate.
+      { path: 'verify/:certId', element: <VerifyPage />, handle: { title: 'certificate' } },
+      // Reachable signed in or out: the emailed link signs the learner in.
+      { path: 'reset-password', element: <ResetPasswordPage />, handle: { title: 'login' } },
       {
         element: <RequireOnboarding />,
         children: [
@@ -135,6 +173,14 @@ export const router = createBrowserRouter([
           { path: 'profile', element: <ProfilePage />, handle: { title: 'profile' } },
           { path: 'settings', element: <ProfilePage />, handle: { title: 'profile' } },
           { path: 'help', element: <HelpPage />, handle: { title: 'help' } },
+          { path: 'labs', element: <LabsPage />, handle: { title: 'labs' } },
+          { path: 'studio', element: <StudioPage />, handle: { title: 'studio' } },
+          { path: 'worlds', element: <WorldsPage />, handle: { title: 'worlds' } },
+          { path: 'teach-back', element: <TeachBackPage />, handle: { title: 'teach' } },
+          { path: 'paths', element: <PathsPage />, handle: { title: 'paths' } },
+          { path: 'learning-profile', element: <LearningProfilePage />, handle: { title: 'memory' } },
+          { path: 'study-groups', element: <StudyGroupsPage />, handle: { title: 'groups' } },
+          { path: 'admin', element: <AdminPage />, handle: { title: 'admin' } },
           { path: 'courses', element: <Navigate to="/explore" replace /> },
         ],
       },

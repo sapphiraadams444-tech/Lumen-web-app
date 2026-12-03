@@ -122,11 +122,11 @@
     min-height: 44px;
     min-width: 44px;
   }
-  /* Adire dot texture for indigo hero tiles: kept faint so it never competes with the content (decoration; removed in Lite mode). */
+  /* Adire dot texture for indigo hero tiles: clearly visible, still behind the content (decoration; removed in Lite mode). */
   .adire {
     background-image:
-      radial-gradient(rgba(255, 255, 255, 0.07) 2.2px, transparent 2.8px),
-      radial-gradient(rgba(255, 255, 255, 0.035) 6px, transparent 6.5px);
+      radial-gradient(rgba(255, 255, 255, 0.15) 2.2px, transparent 2.8px),
+      radial-gradient(rgba(255, 255, 255, 0.07) 6px, transparent 6.5px);
     background-size:
       22px 22px,
       66px 66px;

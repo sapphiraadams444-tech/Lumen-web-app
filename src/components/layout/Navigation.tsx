@@ -1,11 +1,11 @@
 import { NavLink, useMatch } from 'react-router';
-import { Settings } from '../ui/icons';
+import { LifeBuoy, Settings } from '../ui/icons';
 import type { IconComponent } from '../ui/icons';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/cn';
 import { usePublishHeight } from '../../hooks/usePublishHeight';
 import { useLearner } from '../../state/learner';
-import { BOTTOM_ITEMS, SIDE_ITEMS } from './nav.config';
+import { BOTTOM_ITEMS, HELP_PATH, SIDE_ITEMS } from './nav.config';
 import { Logo, LogoMark } from './Logo';
 import { Avatar } from '../ui/Avatar';
 
@@ -58,7 +58,7 @@ export function BottomNav() {
 
 const sideItem = 'flex min-h-12 items-center gap-3 rounded-md px-3.5 text-base transition-colors duration-fast';
 const sideState = ({ isActive }: { isActive: boolean }) =>
-  cn(sideItem, isActive ? 'bg-accent font-bold text-ink-inverse' : 'font-normal text-sidebar-text hover:bg-sidebar-hover hover:text-ink-inverse');
+  cn(sideItem, isActive ? 'bg-accent font-bold text-ink-inverse' : 'font-semibold text-sidebar-text hover:bg-sidebar-hover hover:text-ink-inverse');
 
 function SideLink({ to, label, icon: Icon, end }: { to: string; label: string; icon: IconComponent; end?: boolean }) {
   return (
@@ -97,6 +97,9 @@ export function Sidebar() {
 
       <ul className="flex flex-col gap-1">
         <li>
+          <SideLink to={HELP_PATH} label={t('nav.advisor')} icon={LifeBuoy} />
+        </li>
+        <li>
           <SideLink to="/settings" label={t('nav.settings')} icon={Settings} end />
         </li>
       </ul>
@@ -107,7 +110,7 @@ export function Sidebar() {
           aria-label={t('nav.profileCard', { name })}
           className={({ isActive }) =>
             cn(
-              'mt-2 flex min-h-12 items-center gap-3 border-t border-sidebar-line px-3 pt-3.5 text-sm font-normal text-ink-inverse hover:underline',
+              'mt-2 flex min-h-12 items-center gap-3 border-t border-sidebar-line px-3 pt-3.5 text-sm font-semibold text-ink-inverse hover:underline',
               isActive && 'font-bold underline underline-offset-4',
             )
           }
@@ -153,6 +156,9 @@ export function NavRail() {
 
       <div className="flex-1" />
 
+      <NavLink to={HELP_PATH} aria-label={t('nav.advisor')} title={t('nav.advisor')} className={railState}>
+        {({ isActive }) => <LifeBuoy aria-hidden className="h-6 w-6" filled={isActive} />}
+      </NavLink>
       <NavLink to="/settings" aria-label={t('nav.settings')} title={t('nav.settings')} className={railState} end>
         {({ isActive }) => <Settings aria-hidden className="h-6 w-6" filled={isActive} />}
       </NavLink>

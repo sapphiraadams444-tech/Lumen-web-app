@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Award, Check, CheckCircle2, CloudOff, Eye, ListChecks, RotateCcw, X } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
@@ -15,17 +15,22 @@ import { DownloadButton } from '../../components/course/DownloadButton';
 import { NotFound } from '../errors/pages';
 import { getCourse } from '../../data/courses';
 import type { Course } from '../../data/types';
-import { quizFor } from '../../data/lessonContent';
-import { downloadKey } from '../../data/seed';
-import { useLearner } from '../../state/learner';
+import { useLessonPackage } from '../../offline/lessons';
+import { idb } from '../../offline/idb';
+import { StructuredLesson } from './StructuredLesson';
+import { newId, useLearner } from '../../state/learner';
 import { useSettings } from '../../state/settings';
 import { useOnline } from '../../state/network';
 import { readJSON, writeJSON } from '../../state/storage';
 import { allLessons, courseProgress, lessonKey, type LessonRef } from '../../lib/progress';
+import { LessonNotes } from './LessonNotes';
 import { lessonPath } from '../../lib/recommend';
 import { QuizLesson, ReadingLesson, VideoLesson } from './LessonContent';
 import { usePublishHeight } from '../../hooks/usePublishHeight';
 import { LessonOutline } from './LessonOutline';
+
+/** The 3D Arduino workbench (three.js) loads only when an Arduino lesson opens. */
+const ArduinoWorkbench = lazy(() => import('../arduino/workbench/ArduinoWorkbench'));
 
 /** Lessons whose Lite-mode data saving has been counted this session. */
 const SAVED_KEY = 'data-saved-lessons';
@@ -71,9 +76,7 @@ function LessonHeader({ course, ref_, total, lessonsDone, closeTo, onOutline }: 
             <span className="md:hidden">{t('lesson.headerMobile', { course: course.title, position })}</span>
             <span className="hidden md:inline">{t('lesson.headerDesktop', { course: course.title, week: ref_.module.week, module: ref_.module.title })}</span>
           </p>
-          <p className="hidden font-bold md:block">
-            {ref_.lesson.type === 'quiz' ? t('lesson.positionQuiz', { position, type: t('course.lessonType.quiz') }) : position}
-          </p>
+          <p className="hidden font-bold md:block">{ref_.lesson.type === 'quiz' ? t('lesson.positionQuiz', { position, type: t('course.lessonType.quiz') }) : position}</p>
           {mobileSegments}
         </div>
         {desktopSegments}
@@ -101,7 +104,7 @@ export default function LessonPage() {
   const toast = useToast();
   const online = useOnline();
   const { settings } = useSettings();
-  const { state, openLesson, completeLesson, addDataSaved, recordPerfectQuiz } = useLearner();
+  const { state, openLesson, completeLesson, addDataSaved, recordQuiz, queueOp } = useLearner();
 
   const course = getCourse(courseId);
   const lessons = useMemo(() => (course ? allLessons(course) : []), [course]);
@@ -109,7 +112,25 @@ export default function LessonPage() {
   const ref = lessons[index];
   const enrolment = course ? state.enrolments[course.id] : undefined;
   const key = ref?.key ?? '';
-  const download = course ? state.downloads[downloadKey(course.id, key)] : undefined;
+  // The lesson body: device copy first, refreshed from the server; re-fetched after each sync
+  // (a free enrolment made offline unlocks lessons once it reaches the server).
+  const load = useLessonPackage(courseId, key, online, state.syncedAt);
+  const pkg = load.status === 'ready' ? load.pkg : null;
+
+  // Simulator edits are kept on the device and synced as a simulator session.
+  const simKey = `sim:${courseId}:${key}`;
+  const [savedSim, setSavedSim] = useState<{ for: string; id: string; code?: string } | null>(null);
+  useEffect(() => {
+    let live = true;
+    idb
+      .get<{ key: string; id: string; code: string }>('kv', simKey)
+      .then((row) => live && setSavedSim({ for: simKey, id: row?.id ?? newId(), code: row?.code }))
+      .catch(() => live && setSavedSim({ for: simKey, id: newId() }));
+    return () => {
+      live = false;
+    };
+  }, [simKey]);
+  const sim = savedSim?.for === simKey ? savedSim : null;
 
   // Quiz state belongs to one lesson: moving to another lesson starts fresh automatically.
   type Quiz = { forKey: string; answers: Record<string, number>; checked: boolean; missing: string[] };
@@ -130,17 +151,17 @@ export default function LessonPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [courseId, moduleId, lessonId]);
 
-  const audioFirst = settings.liteMode || (!!download?.audioOnly && !online);
-
-  // Count Lite-mode savings once per lesson per session (feeds the dashboard counter).
+  // Lite mode: a hosted video that is not loaded is data saved (its measured file size).
+  // Counted once per lesson per session; lessons without a video file save nothing.
+  const hasVideo = ref?.lesson.type === 'video' && Boolean(pkg?.mediaUrl);
   useEffect(() => {
-    if (!ref || ref.lesson.type !== 'video' || !settings.liteMode || ref.lesson.audioSizeMb === undefined) return;
+    if (!ref || !hasVideo || !settings.liteMode || !enrolment) return;
     const seen = readJSON<string[]>(SAVED_KEY, [], 'session');
     const id = `${courseId}:${ref.key}`;
     if (seen.includes(id)) return;
     writeJSON(SAVED_KEY, [...seen, id], 'session');
-    addDataSaved(ref.lesson.sizeMb - ref.lesson.audioSizeMb);
-  }, [ref, settings.liteMode, courseId, addDataSaved]);
+    addDataSaved(ref.lesson.sizeMb);
+  }, [ref, hasVideo, settings.liteMode, courseId, addDataSaved, enrolment]);
 
   if (!course || !ref) return <NotFound />;
   const preview = !enrolment;
@@ -152,7 +173,7 @@ export default function LessonPage() {
   const isDone = completed.includes(ref.key);
   const prev = lessons[index - 1];
   const next = lessons[index + 1];
-  const questions = ref.lesson.type === 'quiz' ? quizFor(course, ref.module, ref.lesson) : [];
+  const questions = pkg?.quiz ?? [];
   const unanswered = questions.filter((q) => answers[q.id] === undefined).length;
   const score = questions.filter((q) => answers[q.id] === q.answer).length;
   const weekLeft = ref.module.lessons.filter((l) => !completed.includes(lessonKey(ref.module.id, l.id)) && l.id !== ref.lesson.id).length;
@@ -169,8 +190,8 @@ export default function LessonPage() {
     />
   );
 
-  // Offline and not downloaded: say so calmly and point to what does work.
-  if (!online && !download) {
+  // Offline and not on this device: say so calmly and point to what does work.
+  if (load.status === 'offline-missing') {
     return (
       <>
         {header}
@@ -185,6 +206,29 @@ export default function LessonPage() {
             action={
               <ButtonLink to="/downloads" variant="primary">
                 {t('offline.action')}
+              </ButtonLink>
+            }
+          />
+        </main>
+      </>
+    );
+  }
+
+  if (load.status === 'locked' || load.status === 'error') {
+    return (
+      <>
+        {header}
+        <OfflineBanner />
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-prose px-4 py-8 focus:outline-none">
+          <EmptyState
+            framed
+            icon={load.status === 'locked' ? ListChecks : CloudOff}
+            headingLevel="h1"
+            title={load.status === 'locked' ? t('lesson.locked.title') : t('lesson.loadError.title')}
+            body={load.status === 'locked' ? t('lesson.locked.body') : t('lesson.loadError.body')}
+            action={
+              <ButtonLink to={`/learning/${course.id}`} variant="primary">
+                {t('lesson.outline.title')}
               </ButtonLink>
             }
           />
@@ -219,7 +263,7 @@ export default function LessonPage() {
       return;
     }
     patchQuiz({ missing: [], checked: true });
-    if (questions.every((q) => answers[q.id] === q.answer)) recordPerfectQuiz();
+    if (!preview) recordQuiz(course.id, ref.key, questions.filter((q) => answers[q.id] === q.answer).length, questions.length);
   };
 
   let primary: { label: string; onClick: () => void; icon?: typeof Check; iconEnd?: typeof ArrowRight };
@@ -254,71 +298,119 @@ export default function LessonPage() {
     </div>
   );
   const download_ = preview ? null : <DownloadButton courseId={course.id} lessonKey={ref.key} />;
+  const onRun =
+    preview || !sim
+      ? undefined
+      : (code: string) => {
+          void idb.put('kv', { key: simKey, id: sim.id, code }).catch(() => undefined);
+          queueOp({ type: 'sim_save', sessionId: sim.id, kind: 'arduino', refKey: `${course.id}:${ref.key}`, state: { code }, status: 'ran' });
+        };
+  // Arduino lessons with a circuit (or the board tour) open on the 3D workbench.
+  const bench =
+    ref.lesson.type !== 'quiz' && Boolean(pkg?.sections?.some((s) => s.blocks.some((b) => b.type === 'simulator' || (b.type === 'diagram' && b.diagram === 'uno-board'))));
+  const loading = (
+    <p role="status" className="rounded-xl bg-surface p-5 text-ink-muted">
+      {t('lesson.loading')}
+    </p>
+  );
 
   return (
     <>
       {header}
       <OfflineBanner />
-      <div className="mx-auto grid w-full max-w-content grid-cols-1 gap-6 px-4 pb-40 pt-5 md:px-5 xl:grid-cols-[20rem_minmax(0,1fr)]">
-        {/* Wide screens: the whole course beside the lesson, so the learner never loses their place. */}
-        {!preview && (
-          <aside className="hidden xl:block">
-            <div className="sticky top-28">
-              <LessonOutline course={course} completed={completed} currentKey={ref.key} />
-            </div>
-          </aside>
-        )}
-        <main id="main" tabIndex={-1} className="flex w-full min-w-0 max-w-3xl flex-col gap-5 focus:outline-none xl:col-start-2">
-          {preview && (
-            <p className="flex items-start gap-3 rounded-lg bg-accent-soft/60 p-4 text-sm text-ink-secondary">
-              <Eye aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
-              <span>{t('lesson.preview.notice', { course: course.title })}</span>
-            </p>
-          )}
-          {ref.lesson.type === 'video' ? (
-            <>
-              <VideoLesson
-                key={ref.key}
-                course={course}
-                lesson={ref.lesson}
-                audioFirst={audioFirst}
-                audioLocked={!online && !!download?.audioOnly}
-                actions={download_}
-              >
-                {titleBlock}
-              </VideoLesson>
-            </>
-          ) : (
-            <>
+      {bench && pkg?.sections ? (
+        <div className="mx-auto w-full max-w-[1500px] px-4 pb-40 pt-5 md:px-5">
+          <main id="main" tabIndex={-1} className="flex w-full min-w-0 flex-col gap-5 focus:outline-none">
+            {preview && (
+              <p className="flex items-start gap-3 rounded-lg bg-accent-soft/60 p-4 text-sm text-ink-secondary">
+                <Eye aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                <span>{t('lesson.preview.notice', { course: course.title })}</span>
+              </p>
+            )}
+            <div className="flex flex-wrap items-end justify-between gap-4">
               {titleBlock}
               {download_}
-              {ref.lesson.type === 'reading' && <ReadingLesson course={course} module={ref.module} lesson={ref.lesson} />}
-              {ref.lesson.type === 'quiz' && (
-                <QuizLesson
-                  questions={questions}
-                  answers={answers}
-                  checked={checked || isDone}
-                  missing={missing}
-                  onAnswer={(id, option) => patchQuiz({ answers: { ...answers, [id]: option }, missing: missing.filter((x) => x !== id) })}
+            </div>
+            {sim ? (
+              <Suspense fallback={loading}>
+                <ArduinoWorkbench
+                  key={ref.key}
+                  title={ref.lesson.title}
+                  sections={pkg.sections}
+                  caps={pkg.capabilities}
+                  savedCode={sim.code}
+                  onRun={onRun}
+                  strip={preview ? undefined : { course, completed, currentKey: ref.key }}
                 />
-              )}
-            </>
+              </Suspense>
+            ) : (
+              loading
+            )}
+            {!preview && (
+              <div className="w-full max-w-3xl">
+                <LessonNotes key={ref.key} courseId={course.id} lessonKey={ref.key} />
+              </div>
+            )}
+          </main>
+        </div>
+      ) : (
+        <div className="mx-auto grid w-full max-w-content grid-cols-1 gap-6 px-4 pb-40 pt-5 md:px-5 xl:grid-cols-[20rem_minmax(0,1fr)]">
+          {/* Wide screens: the whole course beside the lesson, so the learner never loses their place. */}
+          {!preview && (
+            <aside className="hidden xl:block">
+              <div className="sticky top-28">
+                <LessonOutline course={course} completed={completed} currentKey={ref.key} />
+              </div>
+            </aside>
           )}
-        </main>
-      </div>
+          <main id="main" tabIndex={-1} className="flex w-full min-w-0 max-w-3xl flex-col gap-5 focus:outline-none xl:col-start-2">
+            {preview && (
+              <p className="flex items-start gap-3 rounded-lg bg-accent-soft/60 p-4 text-sm text-ink-secondary">
+                <Eye aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                <span>{t('lesson.preview.notice', { course: course.title })}</span>
+              </p>
+            )}
+            {!pkg ? (
+              <>
+                {titleBlock}
+                <p role="status" className="rounded-xl bg-surface p-5 text-ink-muted">
+                  {t('lesson.loading')}
+                </p>
+              </>
+            ) : ref.lesson.type === 'video' && !pkg.sections ? (
+              <>
+                <VideoLesson key={ref.key} lesson={ref.lesson} transcript={pkg.transcript ?? []} mediaUrl={pkg.mediaUrl} liteMode={settings.liteMode} actions={download_}>
+                  {titleBlock}
+                </VideoLesson>
+              </>
+            ) : (
+              <>
+                {titleBlock}
+                {download_}
+                {pkg.sections && <StructuredLesson key={ref.key} sections={pkg.sections} caps={pkg.capabilities} savedCode={sim?.code} onRun={onRun} />}
+                {!pkg.sections && pkg.reading && <ReadingLesson content={pkg.reading} />}
+                {ref.lesson.type === 'quiz' && questions.length > 0 && (
+                  <QuizLesson
+                    questions={questions}
+                    answers={answers}
+                    checked={checked || isDone}
+                    missing={missing}
+                    onAnswer={(id, option) => patchQuiz({ answers: { ...answers, [id]: option }, missing: missing.filter((x) => x !== id) })}
+                  />
+                )}
+              </>
+            )}
+            {pkg && !preview && <LessonNotes key={ref.key} courseId={course.id} lessonKey={ref.key} />}
+          </main>
+        </div>
+      )}
 
       {/* One next step, always in the same place. */}
       <div ref={barRef} className="fixed inset-x-0 bottom-0 z-nav border-t border-line bg-surface pb-safe">
         <div className="mx-auto grid max-w-content grid-cols-1 gap-6 px-4 md:px-5 xl:grid-cols-[20rem_minmax(0,1fr)]">
           <div className="flex w-full max-w-3xl items-center gap-3 py-3 xl:col-start-2">
             {prev && !preview ? (
-              <ButtonLink
-                to={lessonPath(course.id, prev)}
-                variant="tertiary"
-                icon={ArrowLeft}
-                className="-ml-3 px-3"
-                aria-label={t('lesson.actions.previousAria')}
-              >
+              <ButtonLink to={lessonPath(course.id, prev)} variant="tertiary" icon={ArrowLeft} className="-ml-3 px-3" aria-label={t('lesson.actions.previousAria')}>
                 <span className="max-md:sr-only">{t('lesson.actions.previous')}</span>
               </ButtonLink>
             ) : (

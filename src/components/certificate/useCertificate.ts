@@ -39,6 +39,7 @@ export function useCertificate(cert: Certificate | undefined): { course: Course;
   };
 }
 
+/** Public verification link: anyone can open it to confirm the certificate is real. */
 export function certificateUrl(id: string): string {
-  return `${window.location.origin}/certificates/${id}`;
+  return `${window.location.origin}/verify/${id}`;
 }
