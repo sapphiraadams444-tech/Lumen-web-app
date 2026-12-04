@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { groupLines, type Stroke } from '../src/features/studio/ink';
-import { newPart, type BenchItem } from '../src/features/arduino/workbench/PartsTray';
+import { newPart, type BenchItem } from '../src/features/arduino/workbench/parts';
 
 /** A straight stroke from (x0, y0) to (x1, y1). */
 const line = (x0: number, y0: number, x1: number, y1: number): Stroke => Array.from({ length: 9 }, (_, i) => ({ x: x0 + ((x1 - x0) * i) / 8, y: y0 + ((y1 - y0) * i) / 8 }));
