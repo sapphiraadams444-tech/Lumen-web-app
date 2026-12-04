@@ -3,7 +3,9 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
   AlertTriangle,
+  CaretUp,
   Check,
+  ChevronDown,
   Circuitry,
   Copy,
   CornersIn,
@@ -31,8 +33,10 @@ import { useSettings } from '../../../state/settings';
 import { Block, CapabilityBadges, StructuredLesson } from '../../learn/StructuredLesson';
 import { LessonDiagram } from '../Diagrams';
 import { pinNumber, Runner, Sketch, SketchError, type BoardInputs } from '../interpreter';
-import { BenchScene, LED_HEX, type Callout } from './scene';
+import { BenchScene, LED_HEX, type Callout, type CameraView } from './scene';
 import { LessonThumb } from './LessonThumb';
+import { PartsTray, type BenchItem } from './PartsTray';
+import { useFullscreen } from '../../../lib/fullscreen';
 
 /** TMP36: 10 mV/°C with 0.5 V at 0 °C, read on a 5 V / 1024-step ADC. */
 const tmp36Raw = (celsius: number) => Math.round(((0.5 + celsius / 100) / 5) * 1024);
@@ -50,10 +54,38 @@ function initialInputs(parts: SimPart[]): BoardInputs {
   return inputs;
 }
 
-const initialDisplay = (parts: SimPart[]) =>
-  Object.fromEntries(
-    parts.flatMap((p, i) => (p.kind === 'sensor' ? [[i, p.initial ?? (p.min + p.max) / 2]] : p.kind === 'pot' ? [[i, 512]] : p.kind === 'ultrasonic' ? [[i, 100]] : [])),
-  ) as Record<number, number>;
+/** What a part's slider starts at: °C or the sensor's own unit, 0–1023 for a knob, cm for distance. */
+const startValue = (p: SimPart) => (p.kind === 'sensor' ? (p.initial ?? (p.min + p.max) / 2) : p.kind === 'pot' ? 512 : p.kind === 'ultrasonic' ? 100 : undefined);
+const fromLesson = (parts: SimPart[]): BenchItem[] => parts.map((part, i) => ({ uid: i + 1, part, plugged: true }));
+const initialDisplay = (items: BenchItem[]) =>
+  Object.fromEntries(items.flatMap((i) => (startValue(i.part) === undefined ? [] : [[i.uid, startValue(i.part)!]]))) as Record<number, number>;
+
+/**
+ * Point the sketch's inputs at the bench as it is now (mutated in place: the running sketch holds this object).
+ * An unplugged sensor or knob leaves its analog pin floating: it reads drifting noise, as a real board does.
+ * An unplugged distance sensor never answers (pulseIn times out); an unplugged button is never pressed.
+ * Returns the floating analog pins.
+ */
+function syncInputs(inputs: BoardInputs, items: BenchItem[], display: Record<number, number>): number[] {
+  for (const k of Object.keys(inputs.analog)) delete inputs.analog[Number(k)];
+  for (const k of Object.keys(inputs.distanceCm)) delete inputs.distanceCm[Number(k)];
+  const buttons = new Set<number>();
+  const floating = new Set<number>();
+  for (const { uid, part: p, plugged } of items) {
+    const v = display[uid] ?? startValue(p) ?? 0;
+    if (p.kind === 'pot' || p.kind === 'sensor') {
+      const a = pinNumber(p.pin);
+      if (!plugged) floating.add(a);
+      else inputs.analog[a] = p.kind === 'sensor' && p.model === 'tmp36' ? tmp36Raw(v) : Math.round(v);
+    }
+    if (p.kind === 'ultrasonic' && plugged) inputs.distanceCm[p.echo] = v;
+    if (p.kind === 'button' && plugged) buttons.add(p.pin);
+  }
+  for (const pin of [...inputs.pressed]) if (!buttons.has(pin)) inputs.pressed.delete(pin);
+  const out = [...floating].filter((a) => !(a in inputs.analog));
+  for (const a of out) inputs.analog[a] = 512;
+  return out;
+}
 
 /** Cream drafting-table backdrop with a fine blueprint grid. */
 const STAGE_STYLE: CSSProperties = {
@@ -121,7 +153,20 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
   }, [sections]);
   // A refreshed lesson package is a new object with the same parts: key the 3D scene on their content.
   const partsKey = JSON.stringify(simBlock?.parts ?? []);
-  const parts = useMemo(() => JSON.parse(partsKey) as SimPart[], [partsKey]);
+  const lessonParts = useMemo(() => JSON.parse(partsKey) as SimPart[], [partsKey]);
+  // The learner's bench: starts as the lesson's parts; they can rewire, unplug, remove and add parts.
+  const [bench, setBench] = useState(() => ({ key: partsKey, items: fromLesson(lessonParts) }));
+  const [display, setDisplay] = useState<Record<number, number>>(() => initialDisplay(bench.items));
+  if (bench.key !== partsKey) {
+    const items = fromLesson(lessonParts);
+    setBench({ key: partsKey, items });
+    setDisplay(initialDisplay(items));
+  }
+  const items = bench.key === partsKey ? bench.items : fromLesson(lessonParts);
+  const benchKey = JSON.stringify(items.map((i) => [i.part, i.plugged]));
+  const parts = useMemo(() => (JSON.parse(benchKey) as Array<[SimPart, boolean]>).map(([p]) => p), [benchKey]);
+  const unplugged = useMemo(() => new Set((JSON.parse(benchKey) as Array<[SimPart, boolean]>).flatMap(([, on], i) => (on ? [] : [i]))), [benchKey]);
+  const benchChanged = benchKey !== JSON.stringify(lessonParts.map((p) => [p, true]));
   const sketch = simBlock?.sketch ?? '';
   const diagram = useMemo(() => {
     for (const s of sections) for (const b of s.blocks) if (b.type === 'diagram') return b;
@@ -136,7 +181,6 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
   const [serial, setSerial] = useState<string[]>([]);
   const [seconds, setSeconds] = useState<number | null>(null);
   const [pressed, setPressed] = useState<number[]>([]);
-  const [display, setDisplay] = useState<Record<number, number>>(() => initialDisplay(parts));
   const [outputs, setOutputs] = useState<string>('');
   const [lcd, setLcd] = useState<string | null>(null);
   const [labels, setLabels] = useState(true);
@@ -145,11 +189,20 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
   const [expanded, setExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
   const [callouts, setCallouts] = useState<Callout[]>([]);
+  const [full, setFull] = useFullscreen();
 
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasHost = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<BenchScene | null>(null);
-  const inputs = useRef<BoardInputs>(initialInputs(parts));
+  const inputs = useRef<BoardInputs>(initialInputs(lessonParts));
+  /** Analog pins left floating by unplugged parts (they read noise). */
+  const floating = useRef<number[]>([]);
+  /** The camera, kept when the bench is rebuilt after a change to its parts. */
+  const lastView = useRef<{ key: string; view: CameraView } | null>(null);
+  const itemsRef = useRef(items);
+  useEffect(() => {
+    itemsRef.current = items;
+  });
   const runner = useRef<Runner | null>(null);
   const runningRef = useRef(false);
   const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
@@ -181,7 +234,12 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
         parts,
         inputs: inputs.current,
         lite: settings.liteMode,
-        onInput: (part, value) => setDisplay((d) => ({ ...d, [part]: value })),
+        unplugged,
+        view: lastView.current?.key === partsKey ? lastView.current.view : undefined,
+        onInput: (part, value) => {
+          const uid = itemsRef.current[part]?.uid;
+          if (uid !== undefined) setDisplay((d) => ({ ...d, [uid]: value }));
+        },
         onPress: () => setPressed([...inputs.current.pressed]),
       });
     } catch {
@@ -201,6 +259,8 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
     let printed = -1;
     let sinceUi = 0;
     scene.tick = (dt) => {
+      // Floating inputs drift: an unplugged sensor's pin picks up noise.
+      for (const a of floating.current) inputs.current.analog[a] = Math.round(Math.min(900, Math.max(120, (inputs.current.analog[a] ?? 512) + (Math.random() - 0.5) * 80)));
       const r = runner.current;
       if (runningRef.current && r) {
         try {
@@ -221,18 +281,37 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
       if (sinceUi > 250) {
         sinceUi = 0;
         if (r && runningRef.current) setSeconds(Math.floor(r.sketch.time / 1e6));
-        setOutputs(outputSignature(parts, b));
+        setOutputs(outputSignature(parts, b, unplugged));
         setLcd(b?.lcd ? b.lcd.lines.join(NL) : null);
       }
     };
     scene.afterRender = () => layoutCallouts(scene, stageRef.current, labelsRef.current, { cards: cardRefs.current, lines: lineRefs.current, dots: dotRefs.current });
     return () => {
+      lastView.current = { key: partsKey, view: scene.getView() };
       scene.dispose();
       sceneRef.current = null;
     };
-    // The scene belongs to this lesson's parts; Lite mode rebuilds it with cheaper rendering.
+    // The scene belongs to the bench's parts; Lite mode rebuilds it with cheaper rendering.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [parts, settings.liteMode]);
+  }, [parts, unplugged, settings.liteMode]);
+
+  /** The learner changed the bench: rebuild it and point the sketch's inputs at the new parts. */
+  const changeBench = (next: BenchItem[], added?: BenchItem) => {
+    const nextDisplay = { ...display };
+    if (added && startValue(added.part) !== undefined) nextDisplay[added.uid] = startValue(added.part)!;
+    floating.current = syncInputs(inputs.current, next, nextDisplay);
+    setPressed([...inputs.current.pressed]);
+    setDisplay(nextDisplay);
+    setBench({ key: partsKey, items: next });
+  };
+  const resetBench = () => {
+    const next = fromLesson(lessonParts);
+    const nextDisplay = initialDisplay(next);
+    floating.current = syncInputs(inputs.current, next, nextDisplay);
+    setPressed([...inputs.current.pressed]);
+    setDisplay(nextDisplay);
+    setBench({ key: partsKey, items: next });
+  };
 
   useEffect(() => {
     flowRef.current = flow;
@@ -277,6 +356,7 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
   };
 
   const press = (pin: number, down: boolean) => {
+    if (down && !items.some((i) => i.plugged && i.part.kind === 'button' && i.part.pin === pin)) return;
     if (down) inputs.current.pressed.add(pin);
     else inputs.current.pressed.delete(pin);
     setPressed([...inputs.current.pressed]);
@@ -298,10 +378,14 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
 
   const current = sections.find((s) => s.id === tab) ?? sections[0];
   const base = `${id}-bench-tabs`;
-  type ViewId = 'left' | 'right' | 'zoomOut' | 'zoomIn' | 'reset' | 'labels' | 'flow' | 'schematic';
+  type ViewId = 'left' | 'right' | 'tiltUp' | 'tiltDown' | 'zoomOut' | 'zoomIn' | 'reset' | 'labels' | 'flow' | 'schematic' | 'full';
+  /** Phones pinch to zoom and drag to tilt, so those buttons show from tablet width up. */
+  const wideOnly: ViewId[] = ['tiltUp', 'tiltDown', 'zoomOut', 'zoomIn'];
   const view: Array<{ id: ViewId; icon: IconComponent; pressed?: boolean }> = [
     { id: 'left', icon: RotateCcw },
     { id: 'right', icon: RotateCw },
+    { id: 'tiltUp', icon: CaretUp },
+    { id: 'tiltDown', icon: ChevronDown },
     { id: 'zoomOut', icon: ZoomOut },
     { id: 'zoomIn', icon: ZoomIn },
     { id: 'reset', icon: FrameCorners },
@@ -309,15 +393,19 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
   ];
   if (parts.length) view.push({ id: 'flow', icon: Lightning, pressed: flow });
   if (diagram) view.push({ id: 'schematic', icon: Circuitry, pressed: schematic });
+  view.push({ id: 'full', icon: full ? CornersIn : CornersOut, pressed: full });
   const onView = (v: ViewId) => {
     const sc = sceneRef.current;
     if (v === 'left') sc?.rotate(-1);
     else if (v === 'right') sc?.rotate(1);
+    else if (v === 'tiltUp') sc?.tilt(-1);
+    else if (v === 'tiltDown') sc?.tilt(1);
     else if (v === 'zoomOut') sc?.zoom(1.2);
     else if (v === 'zoomIn') sc?.zoom(0.83);
     else if (v === 'reset') sc?.resetView();
     else if (v === 'labels') setLabels((x) => !x);
     else if (v === 'flow') setFlow((x) => !x);
+    else if (v === 'full') setFull(!full);
     else setSchematic((x) => !x);
   };
 
@@ -328,8 +416,45 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
       <CapabilityBadges caps={caps} />
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_25rem]">
-        {/* The bench */}
-        <div className="flex min-w-0 flex-col gap-3">
+        {/* The bench (fills the screen in full-screen mode) */}
+        <div
+          className={cn('flex min-w-0 flex-col gap-3', full && 'fixed inset-0 z-overlay gap-0 bg-surface-canvas')}
+          role={full ? 'dialog' : undefined}
+          aria-modal={full || undefined}
+          aria-label={full ? title : undefined}
+        >
+          {full && (
+            <div className="flex items-center gap-2 border-b-2 border-ink bg-surface px-3 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+              <p className="mr-auto min-w-0 flex-1 truncate font-bold">{title}</p>
+              <p className="hidden font-mono text-xs text-ink-secondary sm:block">{status}</p>
+              {simBlock && serial.length > 0 && (
+                <p className="max-w-40 truncate rounded-md bg-[#1d2027] px-2 py-1 font-mono text-xs text-[#e8eaee]" title={t('bench.try.serial')}>
+                  {serial[serial.length - 1]}
+                </p>
+              )}
+              {simBlock &&
+                (running ? (
+                  <Button size="sm" icon={Stop} onClick={stop}>
+                    {t('bench.try.stop')}
+                  </Button>
+                ) : (
+                  <Button size="sm" variant="primary" icon={Play} onClick={start}>
+                    {t('bench.try.run')}
+                  </Button>
+                ))}
+              <button
+                type="button"
+                onClick={() => setFull(false)}
+                aria-label={t('bench.view.exitFull')}
+                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-bold text-accent hover:bg-surface-sunken"
+              >
+                <CornersIn aria-hidden className="h-5 w-5" />
+                <span aria-hidden className="hidden sm:inline">
+                  {t('bench.view.exitFull')}
+                </span>
+              </button>
+            </div>
+          )}
           <div
             ref={stageRef}
             tabIndex={0}
@@ -337,7 +462,10 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
             aria-label={t('bench.stageLabel', { title })}
             aria-describedby={`${id}-hint`}
             style={STAGE_STYLE}
-            className="relative h-[58vh] min-h-[380px] overflow-hidden rounded-xl border-2 border-ink focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-accent lg:h-[64vh] lg:max-h-[720px]"
+            className={cn(
+              'relative overflow-hidden border-ink focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-accent',
+              full ? 'min-h-0 flex-1 border-y-0 focus-visible:outline-offset-[-4px]' : 'h-[58vh] min-h-[380px] rounded-xl border-2 lg:h-[64vh] lg:max-h-[720px]',
+            )}
           >
             <div ref={canvasHost} className="absolute inset-0" />
 
@@ -403,7 +531,7 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
 
             {/* View controls */}
             <div
-              className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-full border-2 border-ink bg-surface p-1 shadow-hard"
+              className="absolute bottom-3 left-1/2 z-10 flex max-w-[calc(100%-1rem)] -translate-x-1/2 items-center gap-1 overflow-x-auto rounded-full border-2 border-ink bg-surface p-1 shadow-hard [scrollbar-width:none]"
               role="toolbar"
               aria-label={t('bench.view.toolbar')}
             >
@@ -412,11 +540,12 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
                   key={v.id}
                   type="button"
                   onClick={() => onView(v.id)}
-                  aria-label={t(`bench.view.${v.id}`)}
+                  aria-label={v.id === 'full' && full ? t('bench.view.exitFull') : t(`bench.view.${v.id}`)}
                   aria-pressed={v.pressed}
-                  title={t(`bench.view.${v.id}`)}
+                  title={v.id === 'full' && full ? t('bench.view.exitFull') : t(`bench.view.${v.id}`)}
                   className={cn(
-                    'inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-surface-sunken',
+                    'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-surface-sunken',
+                    wideOnly.includes(v.id) && 'hidden sm:inline-flex',
                     v.pressed && 'bg-ink text-ink-inverse hover:bg-ink',
                   )}
                 >
@@ -432,90 +561,101 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
             </p>
           </div>
 
-          {flow && <p className="text-sm text-ink-secondary">{t('bench.flowNote')}</p>}
+          <div className={cn('flex flex-col gap-3', full && 'max-h-[32vh] overflow-y-auto border-t-2 border-ink p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]')}>
+            {flow && <p className="text-sm text-ink-secondary">{t('bench.flowNote')}</p>}
 
-          {/* Inputs the learner controls (also clickable in 3D), and what the board is doing. */}
-          {parts.length > 0 && (
-            <div className="flex flex-wrap items-stretch gap-3">
-              {parts.map((p, i) => {
-                if (p.kind === 'button')
-                  return (
-                    <button
-                      key={i}
-                      type="button"
-                      aria-pressed={pressed.includes(p.pin)}
-                      onPointerDown={() => press(p.pin, true)}
-                      onPointerUp={() => press(p.pin, false)}
-                      onPointerLeave={() => pressed.includes(p.pin) && press(p.pin, false)}
-                      onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && press(p.pin, true)}
-                      onKeyUp={() => press(p.pin, false)}
-                      className={cn(
-                        'flex min-h-12 min-w-28 flex-col items-center justify-center rounded-lg border-2 px-3 py-2 text-sm font-bold',
-                        pressed.includes(p.pin) ? 'border-accent bg-accent-soft' : 'border-ink bg-surface',
-                      )}
-                    >
-                      {p.label ?? t('sim.buttonPin', { pin: p.pin })}
-                      <span className="text-xs font-normal text-ink-muted">{t('sim.hold')}</span>
-                    </button>
-                  );
-                if (p.kind === 'pot' || p.kind === 'sensor' || p.kind === 'ultrasonic') {
-                  const isSensor = p.kind === 'sensor';
-                  const min = isSensor ? p.min : p.kind === 'pot' ? 0 : 2;
-                  const max = isSensor ? p.max : p.kind === 'pot' ? 1023 : 400;
-                  const label = p.kind === 'pot' ? (p.label ?? t('sim.pot')) : p.kind === 'ultrasonic' ? (p.label ?? t('sim.distance')) : p.label;
-                  const unit = isSensor ? (p.unit ?? '') : p.kind === 'ultrasonic' ? t('sim.cm') : '';
-                  return (
-                    <label key={i} className="flex min-w-52 flex-1 flex-col gap-1 rounded-lg border-1.5 border-line bg-surface p-3 text-sm font-semibold">
-                      <span>{t('sim.sliderLabel', { label, value: display[i], unit })}</span>
-                      <input
-                        type="range"
-                        min={min}
-                        max={max}
-                        value={display[i] ?? min}
-                        onChange={(e) => {
-                          const v = Number(e.target.value);
-                          setDisplay((d) => ({ ...d, [i]: v }));
-                          if (p.kind === 'ultrasonic') inputs.current.distanceCm[p.echo] = v;
-                          else inputs.current.analog[pinNumber(p.pin)] = p.kind === 'sensor' && p.model === 'tmp36' ? tmp36Raw(v) : v;
-                        }}
-                        className="h-11 w-full accent-accent"
-                      />
-                    </label>
-                  );
-                }
-                return null;
-              })}
-              {outputChips.length > 0 && (
-                <ul className="flex flex-wrap items-center gap-2" aria-label={t('bench.outputs')}>
-                  {outputChips.map((line) => {
-                    const [kind, a, b] = line.split(SEP);
-                    const text =
-                      kind === 'led'
-                        ? t('bench.ledState', { pin: a, state: Number(b) > 0 ? t('sim.on', { percent: b }) : t('sim.off') })
-                        : kind === 'rgb'
-                          ? t('sim.rgbValue', { r: a.split(',')[0], g: a.split(',')[1], b: a.split(',')[2] })
-                          : kind === 'tone'
-                            ? Number(a) > 0
-                              ? t('sim.hz', { hz: a })
-                              : t('sim.silent')
-                            : kind === 'servo'
-                              ? t('sim.servo', { angle: a })
-                              : '';
-                    if (!text) return null;
+            {/* Inputs the learner controls (also clickable in 3D), and what the board is doing. */}
+            {parts.length > 0 && (
+              <div className="flex flex-wrap items-stretch gap-3">
+                {items.map(({ uid, part: p, plugged }) => {
+                  if (p.kind === 'button')
                     return (
-                      <li key={line} className="flex items-center gap-2 rounded-full border-1.5 border-line bg-surface px-3 py-1 text-sm font-semibold">
-                        {kind === 'led' && (
-                          <span aria-hidden className="h-3 w-3 rounded-full border border-ink/40" style={{ background: b !== '0' ? ledCss(a, parts) : 'transparent' }} />
+                      <button
+                        key={uid}
+                        type="button"
+                        disabled={!plugged}
+                        aria-pressed={pressed.includes(p.pin)}
+                        onPointerDown={() => press(p.pin, true)}
+                        onPointerUp={() => press(p.pin, false)}
+                        onPointerLeave={() => pressed.includes(p.pin) && press(p.pin, false)}
+                        onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && press(p.pin, true)}
+                        onKeyUp={() => press(p.pin, false)}
+                        className={cn(
+                          'flex min-h-12 min-w-28 flex-col items-center justify-center rounded-lg border-2 px-3 py-2 text-sm font-bold disabled:border-dashed disabled:opacity-60',
+                          pressed.includes(p.pin) ? 'border-accent bg-accent-soft' : 'border-ink bg-surface',
                         )}
-                        {text}
-                      </li>
+                      >
+                        {p.label ?? t('sim.buttonPin', { pin: p.pin })}
+                        <span className="text-xs font-normal text-ink-muted">{plugged ? t('sim.hold') : t('bench.parts.unplugged')}</span>
+                      </button>
                     );
-                  })}
-                </ul>
-              )}
-            </div>
-          )}
-          {parts.some((p) => p.kind === 'lcd') && <LcdReadout text={lcd} />}
+                  if (p.kind === 'pot' || p.kind === 'sensor' || p.kind === 'ultrasonic') {
+                    const isSensor = p.kind === 'sensor';
+                    const min = isSensor ? p.min : p.kind === 'pot' ? 0 : 2;
+                    const max = isSensor ? p.max : p.kind === 'pot' ? 1023 : 400;
+                    const label = p.kind === 'pot' ? (p.label ?? t('sim.pot')) : p.kind === 'ultrasonic' ? (p.label ?? t('sim.distance')) : p.label;
+                    const unit = isSensor ? (p.unit ?? '') : p.kind === 'ultrasonic' ? t('sim.cm') : '';
+                    return (
+                      <label
+                        key={uid}
+                        className={cn(
+                          'flex min-w-52 flex-1 flex-col gap-1 rounded-lg border-1.5 bg-surface p-3 text-sm font-semibold',
+                          plugged ? 'border-line' : 'border-dashed border-warning-strong',
+                        )}
+                      >
+                        <span>{plugged ? t('sim.sliderLabel', { label, value: display[uid], unit }) : t('bench.parts.floating', { label })}</span>
+                        <input
+                          type="range"
+                          min={min}
+                          max={max}
+                          disabled={!plugged}
+                          value={display[uid] ?? min}
+                          onChange={(e) => {
+                            const v = Number(e.target.value);
+                            setDisplay((d) => ({ ...d, [uid]: v }));
+                            if (p.kind === 'ultrasonic') inputs.current.distanceCm[p.echo] = v;
+                            else inputs.current.analog[pinNumber(p.pin)] = p.kind === 'sensor' && p.model === 'tmp36' ? tmp36Raw(v) : v;
+                          }}
+                          className="h-11 w-full accent-accent"
+                        />
+                      </label>
+                    );
+                  }
+                  return null;
+                })}
+                {outputChips.length > 0 && (
+                  <ul className="flex flex-wrap items-center gap-2" aria-label={t('bench.outputs')}>
+                    {outputChips.map((line) => {
+                      const [kind, a, b] = line.split(SEP);
+                      const text =
+                        kind === 'led'
+                          ? t('bench.ledState', { pin: a, state: Number(b) > 0 ? t('sim.on', { percent: b }) : t('sim.off') })
+                          : kind === 'rgb'
+                            ? t('sim.rgbValue', { r: a.split(',')[0], g: a.split(',')[1], b: a.split(',')[2] })
+                            : kind === 'tone'
+                              ? Number(a) > 0
+                                ? t('sim.hz', { hz: a })
+                                : t('sim.silent')
+                              : kind === 'servo'
+                                ? t('sim.servo', { angle: a })
+                                : '';
+                      if (!text) return null;
+                      return (
+                        <li key={line} className="flex items-center gap-2 rounded-full border-1.5 border-line bg-surface px-3 py-1 text-sm font-semibold">
+                          {kind === 'led' && (
+                            <span aria-hidden className="h-3 w-3 rounded-full border border-ink/40" style={{ background: b !== '0' ? ledCss(a, parts) : 'transparent' }} />
+                          )}
+                          {text}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            )}
+            {parts.some((p, i) => p.kind === 'lcd' && !unplugged.has(i)) && <LcdReadout text={lcd} />}
+            {simBlock && <PartsTray items={items} onChange={changeBench} changed={benchChanged} onReset={resetBench} />}
+          </div>
         </div>
 
         {/* The lesson guide */}
@@ -692,10 +832,11 @@ function ledCss(pin: string, parts: SimPart[]) {
 }
 
 /** One line per output part: "led|13|100", "rgb|255,0,0", "tone|440", "servo|90". */
-function outputSignature(parts: SimPart[], b: BenchScene['board']) {
+function outputSignature(parts: SimPart[], b: BenchScene['board'], unplugged: ReadonlySet<number>) {
   const level = (pin: number) => (b ? (b.pwm[pin] !== undefined ? b.pwm[pin] / 255 : (b.digital[pin] ?? 0)) : 0);
   const out: string[] = [];
-  for (const p of parts) {
+  for (const [i, p] of parts.entries()) {
+    if (unplugged.has(i)) continue;
     if (p.kind === 'led') out.push(`led|${p.pin}|${Math.round(level(p.pin) * 10) * 10}`);
     if (p.kind === 'rgb') out.push(`rgb|${p.pins.map((pin) => Math.round(level(pin) * 255)).join(',')}`);
     if (p.kind === 'buzzer') out.push(`tone|${b?.tone && b.tone.pin === p.pin ? b.tone.freq : 0}`);

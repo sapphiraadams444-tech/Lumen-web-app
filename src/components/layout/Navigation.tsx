@@ -1,17 +1,19 @@
-import { NavLink, useMatch } from 'react-router';
-import { LifeBuoy, Settings } from '../ui/icons';
+import { useState } from 'react';
+import { NavLink, useLocation, useMatch } from 'react-router';
+import { ChevronRight, LifeBuoy, Settings, SquaresFour } from '../ui/icons';
 import type { IconComponent } from '../ui/icons';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/cn';
 import { usePublishHeight } from '../../hooks/usePublishHeight';
 import { useLearner } from '../../state/learner';
-import { BOTTOM_ITEMS, HELP_PATH, SIDE_ITEMS } from './nav.config';
+import { BOTTOM_ITEMS, HELP_PATH, MORE_ITEMS, SIDE_ITEMS } from './nav.config';
+import { BottomSheet } from '../ui/Dialog';
 import { Logo, LogoMark } from './Logo';
 import { Avatar } from '../ui/Avatar';
 
 /*
  * Navigation by width, all driven by nav.config:
- *   < 768    BottomNav: white, five labelled tabs in thumb reach (Amina, Tunde).
+ *   < 768    BottomNav: white, four labelled tabs in thumb reach (Amina, Tunde) + More (a sheet with the rest).
  *   768–1023 NavRail: 72px dark icon rail floating in the page gutter.
  *   ≥ 1024   Sidebar: 236px dark tile with Downloads top level, Settings and the profile row.
  * Support lives in Ask Lumen (always one tap away) and Help, reached from Profile and Settings.
@@ -19,30 +21,34 @@ import { Avatar } from '../ui/Avatar';
  */
 
 /** Bottom nav: white bar, pale indigo pill behind the active icon. */
+const tabClass = (isActive: boolean) =>
+  cn(
+    'flex min-h-16 w-full flex-col items-center justify-start gap-1 px-1 pb-2 pt-2 text-center text-xs leading-4',
+    isActive ? 'font-bold text-accent' : 'font-normal text-ink-muted',
+  );
+const pill = (isActive: boolean) => cn('flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-fast', isActive && 'bg-accent-soft');
+
 export function BottomNav() {
   const { t } = useTranslation();
   const ref = usePublishHeight<HTMLElement>('--bottom-nav-h');
+  const { pathname } = useLocation();
+  // The sheet is open only on the page it was opened from, so following a link in it closes it.
+  const [moreOn, setMoreOn] = useState<string | null>(null);
+  const more = moreOn === pathname;
+  const setMore = (open: boolean) => setMoreOn(open ? pathname : null);
   // Course details on phones swaps the nav for its sticky fee + Enrol bar (reference: MobileCourse).
   const onCourse = useMatch('/courses/:courseId');
   if (onCourse) return null;
+  const inMore = MORE_ITEMS.some(({ to }) => pathname === to || pathname.startsWith(`${to}/`));
   return (
     <nav ref={ref} aria-label={t('nav.label')} className="fixed inset-x-0 bottom-0 z-nav border-t border-line bg-surface pb-safe md:hidden">
       <ul className="flex px-1">
         {BOTTOM_ITEMS.map(({ id, to, icon: Icon }) => (
           <li key={id} className="flex-auto">
-            <NavLink
-              to={to}
-              data-focus-inset
-              className={({ isActive }) =>
-                cn(
-                  'flex min-h-16 flex-col items-center justify-start gap-1 px-1 pb-2 pt-2 text-center text-xs leading-4',
-                  isActive ? 'font-bold text-accent' : 'font-normal text-ink-muted',
-                )
-              }
-            >
+            <NavLink to={to} data-focus-inset className={({ isActive }) => tabClass(isActive)}>
               {({ isActive }) => (
                 <>
-                  <span className={cn('flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-fast', isActive && 'bg-accent-soft')}>
+                  <span className={pill(isActive)}>
                     <Icon aria-hidden className="h-6 w-6" filled={isActive} />
                   </span>
                   <span className="max-w-full [overflow-wrap:normal]">{t(`nav.short.${id}`)}</span>
@@ -51,7 +57,50 @@ export function BottomNav() {
             </NavLink>
           </li>
         ))}
+        <li className="flex-auto">
+          <button
+            type="button"
+            data-focus-inset
+            aria-haspopup="dialog"
+            aria-expanded={more}
+            aria-current={inMore ? 'page' : undefined}
+            onClick={() => setMore(true)}
+            className={tabClass(inMore)}
+          >
+            <span className={pill(inMore)}>
+              <SquaresFour aria-hidden className="h-6 w-6" filled={inMore} />
+            </span>
+            <span className="max-w-full [overflow-wrap:normal]">{t('nav.short.more')}</span>
+          </button>
+        </li>
       </ul>
+      <BottomSheet open={more} onClose={() => setMore(false)} title={t('nav.moreTitle')}>
+        <ul className="-mx-2 flex flex-col pb-safe">
+          {MORE_ITEMS.map(({ labelKey, to, icon: Icon, end }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                end={end}
+                onClick={() => setMore(false)}
+                className={({ isActive }) =>
+                  cn(
+                    'flex min-h-14 items-center gap-4 rounded-md px-3 text-base',
+                    isActive ? 'bg-accent-soft font-bold text-accent' : 'font-semibold text-ink hover:bg-surface-sunken',
+                  )
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <Icon aria-hidden className="h-6 w-6 shrink-0" filled={isActive} />
+                    <span className="min-w-0 flex-1">{t(`nav.${labelKey}`)}</span>
+                    <ChevronRight aria-hidden className="h-5 w-5 shrink-0 text-ink-muted" />
+                  </>
+                )}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </BottomSheet>
     </nav>
   );
 }

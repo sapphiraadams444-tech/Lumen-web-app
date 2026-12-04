@@ -23,7 +23,7 @@ export function CategoryTiles() {
           <ArrowRight aria-hidden className="h-4 w-4" />
         </Link>
       </div>
-      <ul className="grid grid-cols-3 gap-2 md:gap-3 lg:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-3 md:gap-3 lg:grid-cols-6">
         {CATEGORIES.map(({ id: cat, icon: Icon, color }) => {
           const count = COURSES.filter((c) => c.category === cat).length;
           return (
@@ -34,9 +34,10 @@ export function CategoryTiles() {
                 style={{ background: color.bg, color: color.ink }}
               >
                 <Icon aria-hidden className="h-6 w-6 md:h-8 md:w-8" />
-                <span className="min-w-0 [overflow-wrap:normal]">
+                {/* Two columns under 360px and 13px names on phones, so even "Engineering" fits on one line; break-word is the last resort. */}
+                <span className="min-w-0 hyphens-auto [overflow-wrap:break-word]">
                   {/* Short names on phones ("Money"), full names from tablet up. */}
-                  <span className="block text-sm font-bold leading-5 md:hidden">{t(`categoriesShort.${cat}`)}</span>
+                  <span className="block text-[13px] font-bold leading-5 sm:text-sm md:hidden">{t(`categoriesShort.${cat}`)}</span>
                   <span className="hidden text-sm font-bold leading-5 md:block">{t(`categories.${cat}`)}</span>
                   <span className="hidden text-xs font-semibold md:block">{t('home.courseCount', { count })}</span>
                 </span>
@@ -84,10 +85,7 @@ export function ContinueStrip({ item }: { item: InProgress }) {
           <span className="sr-only">{t('continue.cta')}</span>
         </span>
       </Link>
-      <Link
-        to={to}
-        className="hidden items-center gap-4 rounded-xl bg-surface p-3 pr-6 transition-transform duration-base ease-lumen hover:-translate-y-0.5 md:flex"
-      >
+      <Link to={to} className="hidden items-center gap-4 rounded-xl bg-surface p-3 pr-6 transition-transform duration-base ease-lumen hover:-translate-y-0.5 md:flex">
         <CourseThumbnail category={course.category} iconSize="sm" className="h-16 w-16 shrink-0 rounded-lg" />
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="text-xs font-semibold text-ink-muted">{t('continue.eyebrow')}</span>

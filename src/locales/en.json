@@ -38,9 +38,11 @@
       "achievements": "Awards",
       "profile": "Profile",
       "downloads": "Downloads",
-      "labs": "Labs"
+      "labs": "Labs",
+      "more": "More"
     },
-    "labs": "Practice labs"
+    "labs": "Practice labs",
+    "moreTitle": "More"
   },
   "lite": {
     "label": "Lite mode",
@@ -1695,14 +1697,14 @@
     "pen": "Pen",
     "eraser": "Eraser",
     "clear": "Clear board",
-    "boardLabel": "Chalkboard: write one step per ruled row",
+    "boardLabel": "Chalkboard: write each step on its own line, anywhere on the board",
     "read": "Read my handwriting",
     "readNote": "Sends one picture of the board to the AI when you press this. Nothing is sent while you write.",
     "aiOff": "Handwriting reading isn't switched on for this site. Type your steps to check them.",
     "readOffline": "Reading handwriting needs internet. Offline, type your steps: checking still works.",
     "readDone": "We read your board. Check each row is what you meant, then press Check my working.",
     "readFailed": "We couldn't read the board. Try writing larger, or type your steps.",
-    "writeThenRead": "Write one step per row, then press Submit. You can correct any misread row afterwards.",
+    "writeThenRead": "Write one step per line, anywhere on the board, then press Submit. You can correct any misread line afterwards.",
     "check": "Check my working",
     "hint": "Hint",
     "aiHint": "Ask AI for a hint",
@@ -1751,6 +1753,18 @@
       "ready": "Handwriting pack ready. Your writing is read on this device, even offline.",
       "remove": "Remove",
       "failed": "The handwriting pack could not be downloaded or loaded. You can try again."
+    },
+    "board": {
+      "howTo": "Write anywhere, as on paper: each line of working is numbered in the order you start it, and that is the order it is read and checked. Several questions on one sheet are fine. One finger, mouse or pen writes; two fingers move and zoom.",
+      "hand": "Move the board",
+      "undo": "Undo",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "resetZoom": "Back to 100%",
+      "zoomLevel": "{{pct}}%",
+      "fit": "Show all my working",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Leave full screen"
     }
   },
   "labs": {
@@ -2026,8 +2040,8 @@
   },
   "bench": {
     "stageLabel": "3D workbench for {{title}}",
-    "hint": "Drag or WASD to pan · Q / E to rotate · Scroll to zoom",
-    "hintTouch": "Drag to pan · buttons to rotate and zoom",
+    "hint": "Drag to turn · Shift/right-drag or WASD to move · Scroll to zoom · R / F to tilt",
+    "hintTouch": "One finger turns the bench · two fingers zoom and move",
     "interactHint": "Click parts to use them: hold a button, drag a knob.",
     "view": {
       "toolbar": "View controls",
@@ -2038,7 +2052,11 @@
       "reset": "Reset view",
       "flow": "Show current flow",
       "schematic": "Show schematic",
-      "labels": "Show labels"
+      "labels": "Show labels",
+      "tiltUp": "Tilt up (R)",
+      "tiltDown": "Tilt down (F)",
+      "full": "Full screen",
+      "exitFull": "Leave full screen"
     },
     "schematic": "Schematic",
     "closeSchematic": "Close schematic",
@@ -2165,6 +2183,48 @@
       "servo": {
         "title": "Servo on pin {{pin}}",
         "body": "Turns its arm to the angle you write, 0–180°."
+      },
+      "unplugged": {
+        "title": "Unplugged",
+        "body": "This wire is out of the board, so the board cannot reach this part."
+      }
+    },
+    "parts": {
+      "title": "Your parts",
+      "note": "Change what is on the bench and watch what happens: pull a wire out, move a part to another pin, or add new parts. Your sketch keeps running against the new circuit.",
+      "reset": "Back to the lesson's parts",
+      "empty": "The bench is empty. Add a part below.",
+      "add": "Add a part",
+      "noRoom": "No room for this part: the breadboard or the pins it needs are taken, or there is already one.",
+      "pin": "Pin",
+      "colour": "Colour",
+      "trig": "Trig",
+      "echo": "Echo",
+      "lcdPins": "SDA A4 · SCL A5",
+      "plugged": "Plugged in",
+      "unplugged": "Unplugged",
+      "remove": "Remove {{part}}",
+      "celsius": "°C",
+      "floating": "{{label}}: unplugged, so the pin floats and reads random noise",
+      "kinds": {
+        "led": "LED",
+        "rgb": "RGB LED",
+        "button": "Push button",
+        "pot": "Knob (potentiometer)",
+        "light": "Light sensor",
+        "temp": "Temperature sensor",
+        "soil": "Soil moisture sensor",
+        "buzzer": "Buzzer",
+        "servo": "Servo motor",
+        "ultrasonic": "Distance sensor",
+        "lcd": "LCD screen"
+      },
+      "colours": {
+        "red": "Red",
+        "yellow": "Yellow",
+        "green": "Green",
+        "blue": "Blue",
+        "white": "White"
       }
     }
   }

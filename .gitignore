@@ -19,8 +19,6 @@ Thumbs.db
 # Local PGlite database (npm run dev)
 .data/
 
-# Handwriting model files (fetched by scripts/fetch-mfr-model.py)
-public/models/
 
 # Vercel prebuilt output (scripts/vercel-output.mjs) and CLI link
 .vercel/

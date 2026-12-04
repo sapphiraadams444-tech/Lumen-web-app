@@ -1,0 +1,30 @@
+{
+  "repo": "breezedeus/pix2text-mfr-1.5",
+  "revision": "1cef9f0bdcd6a4c63df7de1311fb0894593340cc",
+  "files": {
+    "config.json": {
+      "bytes": 1573,
+      "sha256": "fe4076f08f6ca75940f6af9268d51928b834979a69bc2145dacee62633a5d53d"
+    },
+    "decoder_model.int8.onnx": {
+      "bytes": 8507280,
+      "sha256": "f0b6d2035b64814bc74186f1084b3165f22e60d4b0d0f59fa8cc167331e1fd42"
+    },
+    "encoder_model.int8.onnx": {
+      "bytes": 23119577,
+      "sha256": "2d6b60f6cefd8554dd6f4e3c8b1142ec168ccb1790532f28f09e8e46ff7418d9"
+    },
+    "generation_config.json": {
+      "bytes": 211,
+      "sha256": "7363c031c6142d35a276815b0e285cc289dfb9f51d0b7c63de8f3ed65cc8d8ad"
+    },
+    "preprocessor_config.json": {
+      "bytes": 450,
+      "sha256": "36a945a7cc645688b9ef64dabae16979cf5f7c1c448569cc306694edc0598b9b"
+    },
+    "tokenizer.json": {
+      "bytes": 113168,
+      "sha256": "4ffbeb2143e6a38324bb6111b7a8109530d38a076a8439aa5777535f0a32758a"
+    }
+  }
+}

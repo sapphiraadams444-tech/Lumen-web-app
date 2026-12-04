@@ -49,7 +49,8 @@ export type CalloutKey =
   | 'ultrasonic'
   | 'lcd'
   | 'buzzer'
-  | 'servo';
+  | 'servo'
+  | 'unplugged';
 
 export interface Callout {
   id: string;
@@ -66,6 +67,11 @@ export interface ScreenPoint {
 
 export type SensorKind = 'ldr' | 'tmp36' | 'soil';
 export const sensorKind = (p: Extract<SimPart, { kind: 'sensor' }>): SensorKind => (p.model === 'tmp36' ? 'tmp36' : /soil|moist/i.test(p.label) ? 'soil' : 'ldr');
+
+/** Columns a part takes on the 30-column breadboard; parts beside the board take none. */
+export const benchColumns = (p: SimPart) =>
+  p.kind === 'led' || p.kind === 'button' || p.kind === 'pot' || p.kind === 'buzzer' ? 4 : p.kind === 'rgb' ? 6 : p.kind === 'sensor' ? (sensorKind(p) === 'soil' ? 0 : 5) : 0;
+export const BENCH_COLUMNS = 28;
 
 /** 'A0' → 'A0', 13 → 13: how a pin is written on the board. */
 const pinName = (pin: number | string) => (typeof pin === 'string' ? pin : pin);
@@ -94,6 +100,17 @@ interface Opts {
   onInput?: (part: number, value: number) => void;
   /** A button was pressed or released from the 3D view. */
   onPress?: (pin: number, down: boolean) => void;
+  /** Parts (by index) whose signal wire is pulled out of the board: they get no signal and send none. */
+  unplugged?: ReadonlySet<number>;
+  /** Camera to start from (keeps the learner's view when the bench is rebuilt after a change). */
+  view?: CameraView;
+}
+
+export interface CameraView {
+  theta: number;
+  phi: number;
+  radius: number;
+  target: [number, number, number];
 }
 
 // ---------- small builders ----------
@@ -200,7 +217,7 @@ export class BenchScene {
   private pickables: Pickable[] = [];
   private flows: Flow[] = [];
   private updaters: Array<(b: BoardState | null, t: number) => void> = [];
-  private drag: { mode: 'pan' | 'pot' | 'target'; x: number; y: number; pick?: Pickable; value: number } | null = null;
+  private drag: { mode: 'pan' | 'orbit' | 'pot' | 'target'; x: number; y: number; pick?: Pickable; value: number } | null = null;
   private heldButton: number | null = null;
   private keys = new Set<string>();
 
@@ -233,6 +250,14 @@ export class BenchScene {
       }
     });
     this.frameScene();
+    const v = opts.view;
+    if (v) {
+      this.goal.theta = this.view.theta = v.theta;
+      this.goal.phi = this.view.phi = v.phi;
+      this.goal.radius = this.view.radius = v.radius;
+      this.goal.target.set(...v.target);
+      this.target.set(...v.target);
+    }
 
     canvas.addEventListener('pointerdown', this.onDown);
     canvas.addEventListener('pointermove', this.onHover);
@@ -260,7 +285,15 @@ export class BenchScene {
     this.goal.theta += steps * (Math.PI / 8);
   }
   zoom(factor: number) {
-    this.goal.radius = THREE.MathUtils.clamp(this.goal.radius * factor, 7, 42);
+    this.goal.radius = THREE.MathUtils.clamp(this.goal.radius * factor, 4, 60);
+  }
+  /** Tilt between looking straight down and looking along the bench. */
+  tilt(steps: number) {
+    this.goal.phi = THREE.MathUtils.clamp(this.goal.phi + steps * 0.2, 0.08, 1.5);
+  }
+  getView(): CameraView {
+    const t = this.goal.target;
+    return { theta: this.goal.theta, phi: this.goal.phi, radius: this.goal.radius, target: [t.x, t.y, t.z] };
   }
   resetView() {
     this.goal.theta = this.home.theta;
@@ -287,6 +320,7 @@ export class BenchScene {
     document.removeEventListener('visibilitychange', this.onVisibility);
     window.removeEventListener('pointermove', this.onDragMove);
     window.removeEventListener('pointerup', this.onUp);
+    window.removeEventListener('pointercancel', this.onUp);
     this.container.removeEventListener('keydown', this.onKey);
     this.container.removeEventListener('keyup', this.onKeyUp);
     this.scene.traverse((o) => {
@@ -340,7 +374,7 @@ export class BenchScene {
     const fit = w / h < 1 ? 1.55 : w / h < 1.4 ? 1.18 : 1;
     this.home.radius = (this.opts.parts.length ? 27 : 15) * fit;
     if (!this.started) {
-      this.goal.radius = this.view.radius = this.home.radius;
+      if (!this.opts.view) this.goal.radius = this.view.radius = this.home.radius;
       this.started = true;
     }
     this.camera.updateProjectionMatrix();
@@ -384,8 +418,36 @@ export class BenchScene {
     this.renderer.domElement.style.cursor = this.pick(e) ? 'pointer' : 'grab';
   };
 
+  /** Pointers down on the stage (touch: one finger orbits, two pinch to zoom and move). */
+  private touches = new Map<number, { x: number; y: number }>();
+  private pinch: { dist: number; mid: { x: number; y: number }; radius: number } | null = null;
+  private twoPoints() {
+    const [a, b] = [...this.touches.values()];
+    return { dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
+  }
+  private releaseButton() {
+    if (this.heldButton === null) return;
+    this.opts.inputs.pressed.delete(this.heldButton);
+    this.opts.onPress?.(this.heldButton, false);
+    this.heldButton = null;
+  }
+
   private onDown = (e: PointerEvent) => {
     this.container.focus({ preventScroll: true });
+    if (!this.touches.size) {
+      window.addEventListener('pointermove', this.onDragMove);
+      window.addEventListener('pointerup', this.onUp);
+      window.addEventListener('pointercancel', this.onUp);
+    }
+    this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.touches.size === 2) {
+      // A second finger: stop what the first was doing and pinch instead.
+      this.releaseButton();
+      this.drag = null;
+      this.pinch = { ...this.twoPoints(), radius: this.goal.radius };
+      return;
+    }
+    if (this.touches.size > 2) return;
     const hit = e.button === 0 ? this.pick(e) : null;
     if (hit?.kind === 'button') {
       this.heldButton = hit.pin;
@@ -396,25 +458,33 @@ export class BenchScene {
     } else if (hit?.kind === 'target') {
       this.drag = { mode: 'target', x: e.clientX, y: e.clientY, pick: hit, value: this.opts.inputs.distanceCm[hit.pin] ?? 100 };
     } else {
-      this.drag = { mode: 'pan', x: e.clientX, y: e.clientY, value: 0 };
+      // Drag orbits freely; right/middle button or Shift + drag moves the view across the bench.
+      this.drag = { mode: e.button === 1 || e.button === 2 || e.shiftKey ? 'pan' : 'orbit', x: e.clientX, y: e.clientY, value: 0 };
       this.renderer.domElement.style.cursor = 'grabbing';
     }
-    window.addEventListener('pointermove', this.onDragMove);
-    window.addEventListener('pointerup', this.onUp);
   };
 
   private onDragMove = (e: PointerEvent) => {
+    if (!this.touches.has(e.pointerId)) return;
+    this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.pinch) {
+      if (this.touches.size < 2) return;
+      const { dist, mid } = this.twoPoints();
+      this.goal.radius = THREE.MathUtils.clamp((this.pinch.radius * this.pinch.dist) / dist, 4, 60);
+      this.panBy(-(mid.x - this.pinch.mid.x), -(mid.y - this.pinch.mid.y));
+      this.pinch.mid = mid;
+      return;
+    }
     const d = this.drag;
     if (!d) return;
     const dx = e.clientX - d.x;
     const dy = e.clientY - d.y;
-    if (d.mode === 'pan') {
+    if (d.mode === 'pan' || d.mode === 'orbit') {
       d.x = e.clientX;
       d.y = e.clientY;
-      // Right-button or two-finger style drag rotates; plain drag pans (like the hint says).
-      if (e.buttons & 2) {
+      if (d.mode === 'orbit') {
         this.goal.theta -= dx * 0.008;
-        this.goal.phi = THREE.MathUtils.clamp(this.goal.phi - dy * 0.006, 0.35, 1.35);
+        this.goal.phi = THREE.MathUtils.clamp(this.goal.phi - dy * 0.006, 0.08, 1.5);
       } else this.panBy(-dx, -dy);
     } else if (d.mode === 'pot' && d.pick) {
       const v = Math.round(THREE.MathUtils.clamp(d.value + dx * 4 - dy * 4, 0, 1023));
@@ -427,16 +497,20 @@ export class BenchScene {
     }
   };
 
-  private onUp = () => {
-    if (this.heldButton !== null) {
-      this.opts.inputs.pressed.delete(this.heldButton);
-      this.opts.onPress?.(this.heldButton, false);
-      this.heldButton = null;
+  private onUp = (e: PointerEvent) => {
+    this.touches.delete(e.pointerId);
+    if (this.touches.size < 2) this.pinch = null;
+    if (this.touches.size) {
+      // One finger left after a pinch: it does nothing until lifted (no jump into an orbit).
+      this.drag = null;
+      return;
     }
+    this.releaseButton();
     this.drag = null;
     this.renderer.domElement.style.cursor = 'grab';
     window.removeEventListener('pointermove', this.onDragMove);
     window.removeEventListener('pointerup', this.onUp);
+    window.removeEventListener('pointercancel', this.onUp);
   };
 
   private onWheel = (e: WheelEvent) => {
@@ -455,6 +529,8 @@ export class BenchScene {
     else if (k === '+' || k === '=') this.zoom(0.85);
     else if (k === '-') this.zoom(1.18);
     else if (k === '0') this.resetView();
+    else if (k === 'r') this.tilt(-1);
+    else if (k === 'f') this.tilt(1);
   };
 
   private onKeyUp = (e: KeyboardEvent) => {
@@ -479,8 +555,8 @@ export class BenchScene {
     const right = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0).setY(0).normalize();
     const fwd = new THREE.Vector3().crossVectors(UP, right).normalize();
     this.goal.target.addScaledVector(right, px * scale).addScaledVector(fwd, py * scale);
-    this.goal.target.x = THREE.MathUtils.clamp(this.goal.target.x, -12, 14);
-    this.goal.target.z = THREE.MathUtils.clamp(this.goal.target.z, -8, 10);
+    this.goal.target.x = THREE.MathUtils.clamp(this.goal.target.x, -18, 20);
+    this.goal.target.z = THREE.MathUtils.clamp(this.goal.target.z, -14, 16);
   }
 
   // ---------- building ----------
@@ -662,7 +738,13 @@ export class BenchScene {
     g.add(top);
   }
 
-  private wire(a: THREE.Vector3, b: THREE.Vector3, color: number, pin: Flow['pin'], reverse = false, lift = 1) {
+  /** Building an unplugged part: its signal wires hang loose and nothing flows through it. */
+  private loose = false;
+  private looseEnds: THREE.Vector3[] = [];
+
+  /** A wire from the board (a) to a part (b). `signal`: it carries the part's signal (pulled out when unplugged). */
+  private wire(a: THREE.Vector3, b: THREE.Vector3, color: number, pin: Flow['pin'], reverse = false, lift = 1, signal = typeof pin === 'number') {
+    if (this.loose && signal) return this.looseWire(b, color);
     const d = a.distanceTo(b);
     const mid = a.clone().lerp(b, 0.5);
     mid.y = Math.max(a.y, b.y) + lift + d * 0.1;
@@ -672,6 +754,30 @@ export class BenchScene {
     this.scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 72, 0.05, 8, false), mat));
     for (const end of [a, b]) this.scene.add(cyl(0.06, 0.22, metal, end.x, end.y + 0.06, end.z, 10));
     this.addFlow(curve, pin, reverse);
+  }
+
+  /** A wire pulled out of the board: still plugged into the part, its free end in the air. */
+  private looseWire(b: THREE.Vector3, color: number) {
+    const towards = new THREE.Vector3(BOARD_X - b.x, 0, -b.z * 0.3).normalize();
+    const end = b
+      .clone()
+      .addScaledVector(towards, 1.4)
+      .setY(b.y + 0.75);
+    const pts = [
+      b,
+      b.clone().setY(b.y + 0.45),
+      b
+        .clone()
+        .addScaledVector(towards, 0.7)
+        .setY(b.y + 1.3),
+      end,
+    ];
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+    this.scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.05, 8, false), std(color, { roughness: 0.45 })));
+    this.scene.add(cyl(0.06, 0.22, metal, b.x, b.y + 0.06, b.z, 10));
+    const tip = cyl(0.045, 0.26, metal, end.x, end.y - 0.12, end.z, 10);
+    this.scene.add(tip);
+    this.looseEnds.push(end);
   }
 
   /** A short, flat jumper on the breadboard (like pre-cut jumper wire). */
@@ -685,6 +791,7 @@ export class BenchScene {
   }
 
   private addFlow(curve: THREE.Curve<THREE.Vector3>, pin: Flow['pin'], reverse: boolean) {
+    if (this.loose) return; // no current through an unplugged part
     const dotMat = new THREE.MeshBasicMaterial({ color: 0xffe066, toneMapped: false });
     const n = Math.max(3, Math.round(curve.getLength() * 1.6));
     const dots: THREE.Mesh[] = [];
@@ -730,9 +837,7 @@ export class BenchScene {
   private buildParts() {
     const parts = this.opts.parts;
     if (!parts.length) return;
-    // Columns each part takes on the breadboard; parts off the board take none.
-    const width = (p: SimPart) =>
-      p.kind === 'led' || p.kind === 'button' || p.kind === 'pot' || p.kind === 'buzzer' ? 4 : p.kind === 'rgb' ? 6 : p.kind === 'sensor' ? (sensorKind(p) === 'soil' ? 0 : 5) : 0;
+    const width = benchColumns;
     const total = parts.reduce((s, p) => s + width(p), 0);
     let col = Math.max(2, Math.floor((30 - total) / 2));
     let wireN = 0;
@@ -748,7 +853,7 @@ export class BenchScene {
 
     let firstResistor = true;
     let firstPinCallout = true;
-    const pinCallout = (pin: number | string) => {
+    const firstPin = (pin: number | string) => {
       if (!firstPinCallout) return;
       firstPinCallout = false;
       const n = pinNumber(pin);
@@ -825,12 +930,38 @@ export class BenchScene {
     parts.forEach((p, idx) => {
       const s = col;
       col += width(p);
+      const off = this.opts.unplugged?.has(idx) ?? false;
+      this.loose = off;
+      this.looseEnds = [];
+      const pinCallout = (pin: number | string) => !off && firstPin(pin);
+      this.buildPart(p, idx, s, off, { resistor, led, nextColor, pinCallout, R220, R10K });
+      this.loose = false;
+      if (off && this.looseEnds.length) this.callouts.push({ id: `unplugged-${idx}`, key: 'unplugged', vars: {}, at: this.looseEnds[0] });
+    });
+  }
+
+  private buildPart(
+    p: SimPart,
+    idx: number,
+    s: number,
+    off: boolean,
+    h: {
+      resistor: (a: THREE.Vector3, b: THREE.Vector3, bands: number[], ohms: string, pin: Flow['pin']) => void;
+      led: (anode: THREE.Vector3, cathode: THREE.Vector3, color: number, levelOf: () => number, big?: boolean) => THREE.Vector3;
+      nextColor: () => number;
+      pinCallout: (pin: number | string) => void;
+      R220: number[];
+      R10K: number[];
+    },
+  ) {
+    const { resistor, led, nextColor, pinCallout, R220, R10K } = h;
+    {
       switch (p.kind) {
         case 'led': {
           const c = LED_HEX[p.color] ?? LED_HEX.red;
           this.wire(boardPin(p.pin), hole(s + 1, ROW.j), nextColor(), p.pin);
           resistor(hole(s + 1, ROW.g), hole(s + 1, ROW.d), R220, '220 Ω', p.pin);
-          const top = led(hole(s + 1, ROW.b), hole(s + 2, ROW.b), c, () => this.pinLevel(p.pin));
+          const top = led(hole(s + 1, ROW.b), hole(s + 2, ROW.b), c, () => (off ? 0 : this.pinLevel(p.pin)));
           this.jumper(hole(s + 2, ROW.a), hole(s + 2, GND_RAIL), 0x222326, p.pin, false);
           this.callouts.push({ id: `led-${idx}`, key: 'led', vars: { pin: p.pin }, at: top });
           pinCallout(p.pin);
@@ -845,7 +976,7 @@ export class BenchScene {
           const anodes = [hole(s + 1, ROW.b), hole(s + 3, ROW.b), hole(s + 4, ROW.b)];
           const cathode = hole(s + 2, ROW.b);
           const mix = () => {
-            const [r, g, b] = p.pins.map((pin) => this.pinLevel(pin));
+            const [r, g, b] = p.pins.map((pin) => (off ? 0 : this.pinLevel(pin)));
             return { r, g, b };
           };
           const colour = new THREE.Color();
@@ -890,7 +1021,7 @@ export class BenchScene {
           ])
             bg.add(box(0.05, 0.1, 0.05, leg, x * P, 0.02, z * 0.35));
           this.scene.add(bg);
-          this.pickables.push({ object: bg, kind: 'button', part: idx, pin: p.pin });
+          if (!off) this.pickables.push({ object: bg, kind: 'button', part: idx, pin: p.pin });
           this.updaters.push(() => {
             const down = this.opts.inputs.pressed.has(p.pin);
             cap.position.y = down ? 0.27 : 0.33;
@@ -915,7 +1046,7 @@ export class BenchScene {
           pg.add(knob);
           for (const x of [-1, 0, 1]) pg.add(box(0.05, 0.12, 0.05, leg, x * P, 0.03, 0.05));
           this.scene.add(pg);
-          this.pickables.push({ object: pg, kind: 'pot', part: idx, pin: a });
+          if (!off) this.pickables.push({ object: pg, kind: 'pot', part: idx, pin: a });
           this.updaters.push(() => {
             const v = this.opts.inputs.analog[a] ?? 512;
             knob.rotation.y = THREE.MathUtils.degToRad(135 - (270 * v) / 1023);
@@ -984,7 +1115,7 @@ export class BenchScene {
           bz.add(halo);
           this.scene.add(bz);
           this.updaters.push((b, t) => {
-            const on = !!b?.tone && b.tone.pin === p.pin;
+            const on = !off && !!b?.tone && b.tone.pin === p.pin;
             const k = on ? 1 + 0.04 * Math.sin(t * 40) : 1;
             shell.scale.set(k, 1, k);
             halo.material.opacity = on ? 0.6 + 0.3 * Math.sin(t * 12) : 0;
@@ -1007,7 +1138,7 @@ export class BenchScene {
           pinCallout(p.pin);
           break;
       }
-    });
+    }
   }
 
   private buildSoil(idx: number, a: number, pin: string, color: number) {
@@ -1058,7 +1189,8 @@ export class BenchScene {
     target.add(box(0.18, 1.5, 1.7, std(0xe07a4f, { roughness: 0.55 }), 0, 0.75, 0));
     target.add(box(0.5, 0.06, 1.2, std(0xb85e3a), 0.1, 0.03, 0));
     this.scene.add(target);
-    this.pickables.push({ object: target, kind: 'target', part: idx, pin: echo });
+    const off = this.loose;
+    if (!off) this.pickables.push({ object: target, kind: 'target', part: idx, pin: echo });
     const beamMat = new THREE.MeshBasicMaterial({ color: 0x5ab0ff, transparent: true, opacity: 0, depthWrite: false });
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.5, 1, 20, 1, true), beamMat);
     beam.rotation.z = -Math.PI / 2;
@@ -1071,7 +1203,7 @@ export class BenchScene {
       const len = tx - (x + 0.45);
       beam.scale.set(1, len, 1);
       beam.position.set(x + 0.45 + len / 2, BB_TOP + 0.62, z);
-      beamMat.opacity = this.running ? 0.08 + 0.06 * Math.sin(t * 8) : 0;
+      beamMat.opacity = this.running && !off ? 0.08 + 0.06 * Math.sin(t * 8) : 0;
     });
     this.callouts.push({ id: `ultra-${idx}`, key: 'ultrasonic', vars: { trig, echo }, at: new THREE.Vector3(x, BB_TOP + 1.15, z) });
   }
@@ -1097,8 +1229,9 @@ export class BenchScene {
     g.add(box(0.12, 1.1, 0.5, std(0x2b2c30), -1.6, 0.55, -0.1), box(0.12, 1.1, 0.5, std(0x2b2c30), 1.6, 0.55, -0.1));
     this.scene.add(g);
     let shown = '';
+    const off = this.loose;
     this.updaters.push((b) => {
-      const lcd = b?.lcd;
+      const lcd = off ? null : b?.lcd;
       const key = lcd ? `${lcd.backlight ? 1 : 0}|${lcd.lines[0]}|${lcd.lines[1]}` : 'off';
       if (key === shown) return;
       shown = key;
@@ -1108,8 +1241,8 @@ export class BenchScene {
     const back = (i: number) => new THREE.Vector3(BB_X - 0.2 - 1.9 + i * 0.35, 1.0, -4.55);
     this.wire(boardPin('gnd2'), back(0), 0x222326, 'gnd', true, 0.6);
     this.wire(boardPin('5v'), back(1), 0xd93b30, '5v', false, 0.7);
-    this.wire(boardPin(18), back(2), 0x2a9fd6, '5v', false, 0.8);
-    this.wire(boardPin(19), back(3), 0x7b5cd6, '5v', false, 0.9);
+    this.wire(boardPin(18), back(2), 0x2a9fd6, '5v', false, 0.8, true);
+    this.wire(boardPin(19), back(3), 0x7b5cd6, '5v', false, 0.9, true);
     this.callouts.push({ id: `lcd-${idx}`, key: 'lcd', vars: {}, at: new THREE.Vector3(BB_X - 0.2, 2.25, -4.0) });
   }
 
@@ -1127,8 +1260,9 @@ export class BenchScene {
     horn.add(box(1.15, 0.06, 0.18, std(0xf2f2ee, { roughness: 0.5 }), 0.45, 0.05, 0));
     g.add(horn);
     this.scene.add(g);
+    const off = this.loose;
     this.updaters.push((b) => {
-      const angle = b?.servo[pin] ?? 90;
+      const angle = off ? 90 : (b?.servo[pin] ?? 90);
       horn.rotation.y = THREE.MathUtils.degToRad(angle - 90);
     });
     const plug = (i: number) => new THREE.Vector3(x - 0.75, 0.45, z - 0.1 + i * 0.1);

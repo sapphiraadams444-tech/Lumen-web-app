@@ -1,7 +1,7 @@
 """Fetch the handwritten-maths model used by the Studio board and shrink it to int8.
 
 Model: Pix2Text MFR 1.5 (breezedeus/pix2text-mfr-1.5, MIT licence), pinned to one revision.
-Output: public/models/mfr/ (git-ignored). In production, upload that folder to R2 or any
+Output: public/models/mfr/ (committed; deploys with the site). To serve it from R2 or any other
 static host and point VITE_MFR_MODEL_URL at it.
 
 Usage:  python -I scripts/fetch-mfr-model.py        (needs: pip install onnx onnxruntime)

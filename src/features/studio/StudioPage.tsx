@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Chalkboard, Check, CloudCheck, Download, Eraser, Lightbulb, PencilSimple, Plus, Sparkles, Trash2, XCircle } from '../../components/ui/icons';
+import { Chalkboard, Check, CloudCheck, Download, Lightbulb, Plus, Sparkles, XCircle } from '../../components/ui/icons';
 import { Button } from '../../components/ui/Button';
 import { Chip } from '../../components/ui/Chip';
 import { Banner } from '../../components/ui/Banner';
@@ -12,34 +12,44 @@ import { useServerConfig } from '../../lib/config';
 import { api } from '../../lib/api';
 import { idb } from '../../offline/idb';
 import { cn } from '../../lib/cn';
+import { useFullscreen } from '../../lib/fullscreen';
 import { checkWorking, EXERCISES, type CheckResult, type Exercise, type StepStatus } from './checker';
-import { readBoard, type ReadRow, type Stroke } from './ink';
+import { groupLines, readLine, type Line, type ReadRow, type Stroke } from './ink';
+import { Board, type BoardHandle } from './Board';
 import { downloadPack, packInstalled, packSize, readRow, removePack, type RowRead } from './mfr/client';
 
 const ROWS = 8;
-const ROW_H = 72;
-/** Below this, the handwriting model was unsure of some symbol in the row. */
+/** Below this, the handwriting model was unsure of some symbol in the line. */
 const MODEL_SURE = 0.5;
 
 type Pack = { state: 'checking' | 'missing' | 'downloading' | 'ready' | 'error'; size?: number | null; done?: number; total?: number };
 const mb = (bytes: number) => Math.max(1, Math.round(bytes / 1e6));
-const rowOfStroke = (st: Stroke) => {
-  let lo = Infinity;
-  let hi = -Infinity;
-  for (const p of st) {
-    lo = Math.min(lo, p.y);
-    hi = Math.max(hi, p.y);
-  }
-  return Math.min(ROWS - 1, Math.max(0, Math.floor((lo + hi) / 2 / ROW_H)));
-};
+/** The quick recogniser judges sizes against the line's own height (lines are free-form, not ruled). */
+const lineHeight = (l: Line) => Math.max(56, l.box.maxY - l.box.minY);
+
+/** Stable ids for strokes, so a line's model reading is reused until its ink changes. */
+const strokeIds = new WeakMap<Stroke, number>();
+let nextStrokeId = 0;
+const lineKey = (l: Line) =>
+  l.strokes
+    .map((st) => {
+      let id = strokeIds.get(st);
+      if (id === undefined) strokeIds.set(st, (id = ++nextStrokeId));
+      return id;
+    })
+    .sort((a, z) => a - z)
+    .join(',');
 
 type Mode = 'type' | 'write';
-type Tool = 'pen' | 'eraser';
 
 interface Saved {
   key: string;
   sessionId: string;
   lines: string[];
+}
+interface SavedInk {
+  key: string;
+  strokes: Stroke[];
 }
 
 /** Local, rule-based hints (work offline). Level 1 nudges, 2 names the rule, 3 points at the step. */
@@ -60,26 +70,28 @@ export default function StudioPage() {
   const { queueOp } = useLearner();
   const [exercise, setExercise] = useState<Exercise>(EXERCISES[0]);
   const [mode, setMode] = useState<Mode>('type');
-  const [tool, setTool] = useState<Tool>('pen');
   const [lines, setLines] = useState<string[]>(() => Array(ROWS).fill(''));
   const [result, setResult] = useState<CheckResult | null>(null);
   const [hint, setHint] = useState<{ text: string; level: number; ai?: boolean } | null>(null);
   const [busy, setBusy] = useState<'read' | 'hint' | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [full, setFullscreen] = useFullscreen();
   const session = useRef<string>(newId());
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const drawing = useRef<Stroke | null>(null);
-  /** Every pen stroke on the board, so the board can be read and redrawn. */
+  const board = useRef<BoardHandle>(null);
+  /** Every pen stroke on the board, in board coordinates and in the order written. */
   const strokes = useRef<Stroke[]>([]);
+  /** The board's lines of working, in writing order, and what the quick recogniser reads in each. */
+  const [inkLines, setInkLines] = useState<Line[]>([]);
   const [reading, setReading] = useState<ReadRow[]>([]);
   const aiReady = online && config.ai;
 
   /* Handwriting pack: the on-device model that reads algebra and calculus as LaTeX. */
   const [pack, setPack] = useState<Pack>({ state: 'checking' });
-  const [modelRows, setModelRows] = useState<(RowRead | null)[]>([]);
-  const modelRef = useRef<(RowRead | null)[]>([]);
-  const dirty = useRef<Set<number>>(new Set());
+  /** Model readings by line key (the line's strokes); a line is read again only when its ink changes. */
+  const modelCache = useRef(new Map<string, RowRead>());
+  const [modelReads, setModelReads] = useState<ReadonlyMap<string, RowRead>>(new Map());
   const timer = useRef<number | undefined>(undefined);
+  const saveTimer = useRef<number | undefined>(undefined);
   const queue = useRef<Promise<void>>(Promise.resolve());
   const packReady = pack.state === 'ready';
 
@@ -97,42 +109,32 @@ export default function StudioPage() {
     };
   }, [online]);
 
-  const setModel = (next: (RowRead | null)[]) => {
-    modelRef.current = next;
-    setModelRows(next);
-  };
-  /** Read every changed row with the model, one at a time (newest board state wins). */
+  /** Read every line the model has not seen yet, one at a time (the newest board state wins). */
   const runModel = () => {
     window.clearTimeout(timer.current);
     queue.current = queue.current.then(async () => {
-      const rows = [...dirty.current];
-      dirty.current.clear();
-      for (const row of rows) {
-        const ink = strokes.current.filter((st) => rowOfStroke(st) === row);
-        const next = [...modelRef.current];
+      const current = groupLines(strokes.current);
+      const keys = new Set(current.map(lineKey));
+      for (const k of [...modelCache.current.keys()]) if (!keys.has(k)) modelCache.current.delete(k);
+      for (const l of current) {
+        const key = lineKey(l);
+        if (modelCache.current.has(key)) continue;
         try {
-          next[row] = ink.length ? await readRow(ink) : null;
+          modelCache.current.set(key, await readRow(l.strokes));
         } catch {
           setPack({ state: 'error' });
           return;
         }
-        setModel(Object.assign([...modelRef.current], { [row]: next[row] }));
+        setModelReads(new Map(modelCache.current));
       }
     });
     return queue.current;
-  };
-  const markDirty = (rows: number[]) => {
-    if (!packReady) return;
-    rows.forEach((r) => dirty.current.add(r));
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => void runModel(), 300);
   };
   const getPack = async () => {
     setPack({ state: 'downloading', done: 0, total: 1 });
     try {
       await downloadPack((done, total) => setPack({ state: 'downloading', done, total }));
       setPack({ state: 'ready' });
-      for (let r = 0; r < ROWS; r++) dirty.current.add(r);
       setTimeout(() => void runModel(), 0);
     } catch {
       setPack({ state: 'error' });
@@ -140,11 +142,34 @@ export default function StudioPage() {
   };
   const dropPack = async () => {
     await removePack();
-    setModel([]);
+    modelCache.current.clear();
+    setModelReads(new Map());
     setPack({ state: 'missing', size: await packSize() });
   };
 
-  // Load saved working for this exercise (kept on the device; synced as a studio session).
+  /** After any change to the ink: regroup the lines, read them on the device, and keep the ink on the device. */
+  const inkChanged = (persist = true) => {
+    const ls = groupLines(strokes.current);
+    setInkLines(ls);
+    setReading(ls.map((l) => readLine(l.strokes, lineHeight(l))));
+    setResult(null);
+    if (packReady) {
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => void runModel(), 300);
+    }
+    if (!persist) return;
+    const key = `studio-ink:${exercise.id}`;
+    window.clearTimeout(saveTimer.current);
+    saveTimer.current = window.setTimeout(() => void idb.put('kv', { key, strokes: strokes.current } satisfies SavedInk).catch(() => undefined), 500);
+  };
+
+  const getInk = () => strokes.current;
+  const setInk = (next: Stroke[], done: boolean) => {
+    strokes.current = next;
+    if (done) inkChanged();
+  };
+
+  // Load saved working for this exercise (kept on the device; typed rows also sync as a studio session).
   useEffect(() => {
     let live = true;
     idb
@@ -157,9 +182,21 @@ export default function StudioPage() {
         setHint(null);
       })
       .catch(() => undefined);
+    strokes.current = [];
+    inkChanged(false);
+    idb
+      .get<SavedInk>('kv', `studio-ink:${exercise.id}`)
+      .then((ink) => {
+        if (!live || !ink?.strokes?.length) return;
+        strokes.current = ink.strokes;
+        inkChanged(false);
+        requestAnimationFrame(() => board.current?.fit());
+      })
+      .catch(() => undefined);
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exercise.id]);
 
   const save = (next: string[], status: string) => {
@@ -218,131 +255,68 @@ export default function StudioPage() {
     }
   };
 
-  /* ── Chalkboard ── */
-  const ctx = () => canvas.current?.getContext('2d') ?? null;
-
-  const redraw = () => {
-    const c = canvas.current;
-    const g = ctx();
-    if (!c || !g) return;
-    g.clearRect(0, 0, c.clientWidth, c.clientHeight);
-    g.strokeStyle = '#F4F2ED';
-    g.lineWidth = 3.2;
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
-    for (const st of strokes.current) {
-      g.beginPath();
-      st.forEach((p, k) => (k ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
-      if (st.length === 1) g.lineTo(st[0].x + 0.1, st[0].y);
-      g.stroke();
-    }
-  };
-  /** Read the board on the device after every stroke: immediate, offline, no network. */
-  const reread = () => setReading(readBoard(strokes.current, ROWS, ROW_H));
-
-  useEffect(() => {
-    if (mode !== 'write') return;
-    const c = canvas.current;
-    if (!c) return;
-    const ratio = window.devicePixelRatio || 1;
-    c.width = c.clientWidth * ratio;
-    c.height = ROWS * ROW_H * ratio;
-    const g = c.getContext('2d')!;
-    g.scale(ratio, ratio);
-    redraw();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode]);
-
-  const point = (e: ReactPointerEvent<HTMLCanvasElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
-  };
-  /** The eraser removes whole strokes it touches, so the reading stays in step with the board. */
-  const eraseAt = (p: { x: number; y: number }) => {
-    const hit = (st: Stroke) => st.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 14);
-    const gone = strokes.current.filter(hit);
-    if (!gone.length) return;
-    strokes.current = strokes.current.filter((st) => !hit(st));
-    redraw();
-    reread();
-    markDirty(gone.map(rowOfStroke));
-  };
-  const down = (e: ReactPointerEvent<HTMLCanvasElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId);
-    const p = point(e);
-    if (tool === 'eraser') {
-      drawing.current = [p];
-      eraseAt(p);
-      return;
-    }
-    drawing.current = [p];
-    strokes.current.push(drawing.current);
-    setResult(null);
-  };
-  const move = (e: ReactPointerEvent<HTMLCanvasElement>) => {
-    const g = ctx();
-    const st = drawing.current;
-    if (!st || !g) return;
-    const p = point(e);
-    if (tool === 'eraser') return eraseAt(p);
-    const last = st[st.length - 1];
-    st.push(p);
-    g.strokeStyle = '#F4F2ED';
-    g.lineWidth = 3.2;
-    g.lineCap = 'round';
-    g.beginPath();
-    g.moveTo(last.x, last.y);
-    g.lineTo(p.x, p.y);
-    g.stroke();
-  };
-  const up = () => {
-    const st = drawing.current;
-    drawing.current = null;
-    if (st && tool === 'pen') {
-      reread();
-      markDirty([rowOfStroke(st)]);
-    }
-  };
-  const clearBoard = () => {
-    strokes.current = [];
-    redraw();
-    setReading([]);
-    dirty.current.clear();
-    setModel([]);
-    setResult(null);
-  };
-
-  /** One picture of the board for the AI: only on Submit, and only when the device reading is unsure. */
+  /**
+   * One picture of the board for the AI: only on Submit, and only when the device reading is unsure.
+   * The free-form lines are laid out one per ruled row, in writing order, so row n is line n.
+   */
   const readWithAi = async (): Promise<string[] | null> => {
-    const c = canvas.current;
-    if (!c) return null;
-    // Flatten onto the board colour as a small JPEG (a few tens of KB on 3G).
+    const ls = groupLines(strokes.current).slice(0, 30);
+    if (!ls.length) return null;
+    const RH = 80;
+    const W = 900;
     const out = document.createElement('canvas');
-    out.width = Math.min(900, c.clientWidth);
-    out.height = Math.round((out.width / c.clientWidth) * ROWS * ROW_H);
+    out.width = W;
+    out.height = ls.length * RH;
     const g = out.getContext('2d')!;
     g.fillStyle = '#1F2A24';
     g.fillRect(0, 0, out.width, out.height);
-    g.drawImage(c, 0, 0, out.width, out.height);
+    g.strokeStyle = 'rgba(255,255,255,0.15)';
+    g.lineWidth = 1;
+    for (let i = 1; i < ls.length; i++) {
+      g.beginPath();
+      g.moveTo(0, i * RH);
+      g.lineTo(W, i * RH);
+      g.stroke();
+    }
+    g.strokeStyle = '#F4F2ED';
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    ls.forEach((l, i) => {
+      const { minX, minY, maxX, maxY } = l.box;
+      const s = Math.min(1.4, (RH - 16) / Math.max(1, maxY - minY), (W - 32) / Math.max(1, maxX - minX));
+      g.save();
+      g.translate(16, i * RH + (RH - (maxY - minY) * s) / 2);
+      g.scale(s, s);
+      g.translate(-minX, -minY);
+      g.lineWidth = Math.max(2.4 / s, 3.2);
+      for (const st of l.strokes) {
+        g.beginPath();
+        st.forEach((p, k) => (k ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
+        if (st.length === 1) g.lineTo(st[0].x + 0.1, st[0].y);
+        g.stroke();
+      }
+      g.restore();
+    });
+    // A small JPEG (a few tens of KB on 3G).
     const image = out.toDataURL('image/jpeg', 0.7);
     const r = await api<{ lines: Array<{ row: number; expr: string }> }>('/ai/studio/recognise', { method: 'POST', body: { image }, timeoutMs: 45_000 });
-    const next = Array(ROWS).fill('') as string[];
-    for (const l of r.lines) if (l.row >= 1 && l.row <= ROWS) next[l.row - 1] = l.expr;
+    const next = Array(ls.length).fill('') as string[];
+    for (const l of r.lines) if (l.row >= 1 && l.row <= ls.length) next[l.row - 1] = l.expr;
     return next;
   };
 
-  /** Submit: check what the device read; ask the AI to read the picture only if that reading is unsure. */
+  /** Submit: check what the device read, line by line in writing order; ask the AI only if that reading is unsure. */
   const submit = async () => {
     setNotice(null);
-    const rows = readBoard(strokes.current, ROWS, ROW_H);
-    setReading(rows);
+    const ls = groupLines(strokes.current);
+    const rows = ls.map((l) => readLine(l.strokes, lineHeight(l)));
     let working = rows.map((r) => r.text);
     let unsureRow = rows.some((r) => r.unsure);
     if (packReady) {
       setBusy('read');
       await runModel();
       setBusy(null);
-      const model = modelRef.current;
+      const model = ls.map((l) => modelCache.current.get(lineKey(l)));
       working = rows.map((r, i) => model[i]?.text ?? r.text);
       unsureRow = rows.some((r, i) => r.text && (model[i]?.confidence ?? 0) < MODEL_SURE);
     }
@@ -363,6 +337,7 @@ export default function StudioPage() {
     } else if (unsure) setNotice(t('studio.readUnsureOffline'));
     setLines([...working, ...Array(ROWS).fill('')].slice(0, Math.max(ROWS, working.length)));
     check(working);
+    setFullscreen(false);
     setMode('type');
   };
 
@@ -374,6 +349,37 @@ export default function StudioPage() {
     lines.forEach((l, i) => l.trim() && map.set(i, k++));
     return map;
   })();
+
+  const task = t(`studio.task.${exercise.kind}`, { expr: exercise.prompt });
+  const hasInk = reading.some((r) => r.text);
+  /** What the device reads, line by line in writing order (model reading when the pack is installed). */
+  const readingList = (compact: boolean) =>
+    hasInk ? (
+      <ol className={cn('font-mono text-base', compact ? 'flex flex-wrap gap-x-5 gap-y-1' : 'flex flex-col gap-0.5')}>
+        {reading.map((r, i) => {
+          if (!r.text) return null;
+          const model = packReady && inkLines[i] ? modelReads.get(lineKey(inkLines[i])) : undefined;
+          return (
+            <li key={i} className="flex gap-2">
+              <span className="min-w-5 text-right font-sans text-sm font-bold text-accent-strong">{i + 1}</span>
+              {model ? (
+                <span className={cn(model.confidence < MODEL_SURE && 'rounded bg-warning-soft text-warning-strong')}>{model.text}</span>
+              ) : (
+                <span className={cn(packReady && 'text-ink-muted')}>
+                  {r.symbols.map((sym, k) => (
+                    <span key={k} className={cn(sym.confidence < 0.45 && 'rounded bg-warning-soft text-warning-strong')}>
+                      {sym.char}
+                    </span>
+                  ))}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    ) : (
+      <p className="text-sm text-ink-muted">{t('studio.liveEmpty')}</p>
+    );
 
   return (
     <div className="flex flex-col gap-6">
@@ -394,7 +400,7 @@ export default function StudioPage() {
 
       <div className="flex flex-col gap-4 rounded-xl bg-surface p-5 md:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <p className="font-display text-2xl font-extrabold">{t(`studio.task.${exercise.kind}`, { expr: exercise.prompt })}</p>
+          <p className="font-display text-2xl font-extrabold">{task}</p>
           <p className="text-sm text-ink-muted">{t('studio.offlineNote')}</p>
         </div>
 
@@ -477,68 +483,47 @@ export default function StudioPage() {
                 </Button>
               </div>
             ) : null}
-            <div className="flex flex-wrap gap-2" role="group" aria-label={t('studio.tools')}>
-              <Button size="sm" variant={tool === 'pen' ? 'primary' : 'secondary'} icon={PencilSimple} aria-pressed={tool === 'pen'} onClick={() => setTool('pen')}>
-                {t('studio.pen')}
-              </Button>
-              <Button size="sm" variant={tool === 'eraser' ? 'primary' : 'secondary'} icon={Eraser} aria-pressed={tool === 'eraser'} onClick={() => setTool('eraser')}>
-                {t('studio.eraser')}
-              </Button>
-              <Button size="sm" variant="tertiary" icon={Trash2} onClick={clearBoard}>
-                {t('studio.clear')}
-              </Button>
-            </div>
-            <div className="relative overflow-hidden rounded-lg" style={{ background: '#1F2A24' }}>
-              {/* Ruled rows: one step per row. */}
-              <div aria-hidden className="pointer-events-none absolute inset-0">
-                {Array.from({ length: ROWS }, (_, i) => (
-                  <div key={i} className="flex items-start border-b border-white/15 pl-2 pt-1 text-xs text-white/40" style={{ height: ROW_H }}>
-                    {i + 1}
-                  </div>
-                ))}
-              </div>
-              <canvas
-                ref={canvas}
-                aria-label={t('studio.boardLabel')}
-                className="relative block w-full touch-none"
-                style={{ height: ROWS * ROW_H, cursor: 'crosshair' }}
-                onPointerDown={down}
-                onPointerMove={move}
-                onPointerUp={up}
-                onPointerCancel={up}
+            <p className="text-sm text-ink-muted">{t('studio.board.howTo')}</p>
+            <div
+              className={cn(full ? 'fixed inset-0 z-overlay flex flex-col bg-surface-canvas' : 'flex flex-col gap-3')}
+              role={full ? 'dialog' : undefined}
+              aria-modal={full || undefined}
+              aria-label={full ? task : undefined}
+            >
+              {full && (
+                <div className="flex items-center gap-3 bg-surface px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] shadow-sm">
+                  <p className="min-w-0 flex-1 font-display text-lg font-extrabold leading-6 md:text-xl">{task}</p>
+                  <Button size="sm" variant="primary" icon={Check} loading={busy === 'read'} disabled={!hasInk} onClick={() => void submit()}>
+                    {t('studio.submit')}
+                  </Button>
+                </div>
+              )}
+              <Board
+                handle={board}
+                ink={getInk}
+                onInk={setInk}
+                lines={inkLines}
+                fullscreen={full}
+                onFullscreen={setFullscreen}
+                className={full ? 'min-h-0 flex-1 rounded-none' : 'h-[min(68vh,560px)] min-h-[360px]'}
               />
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button variant="primary" icon={Check} loading={busy === 'read'} disabled={!reading.some((r) => r.text)} onClick={() => void submit()}>
-                {t('studio.submit')}
-              </Button>
-              <p className="text-sm text-ink-muted">{aiReady ? t('studio.submitNote') : t('studio.submitNoteOffline')}</p>
-            </div>
-            <div aria-live="polite" className="flex flex-col gap-1 rounded-lg bg-surface-sunken p-3">
-              <p className="text-xs font-bold text-ink-muted">{t('studio.liveReading')}</p>
-              {reading.some((r) => r.text) ? (
-                <ol className="flex flex-col gap-0.5 font-mono text-base">
-                  {reading.map((r, i) =>
-                    r.text ? (
-                      <li key={i} className="flex gap-3">
-                        <span className="w-5 text-right text-ink-muted">{i + 1}</span>
-                        {packReady && modelRows[i] ? (
-                          <span className={cn((modelRows[i]?.confidence ?? 0) < MODEL_SURE && 'rounded bg-warning-soft text-warning-strong')}>{modelRows[i]?.text}</span>
-                        ) : (
-                          <span className={cn(packReady && 'text-ink-muted')}>
-                            {r.symbols.map((sym, k) => (
-                              <span key={k} className={cn(sym.confidence < 0.45 && 'rounded bg-warning-soft text-warning-strong')}>
-                                {sym.char}
-                              </span>
-                            ))}
-                          </span>
-                        )}
-                      </li>
-                    ) : null,
-                  )}
-                </ol>
+              {full ? (
+                <div aria-live="polite" className="max-h-28 overflow-y-auto bg-surface px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
+                  {readingList(true)}
+                </div>
               ) : (
-                <p className="text-sm text-ink-muted">{t('studio.liveEmpty')}</p>
+                <>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Button variant="primary" icon={Check} loading={busy === 'read'} disabled={!hasInk} onClick={() => void submit()}>
+                      {t('studio.submit')}
+                    </Button>
+                    <p className="text-sm text-ink-muted">{aiReady ? t('studio.submitNote') : t('studio.submitNoteOffline')}</p>
+                  </div>
+                  <div aria-live="polite" className="flex flex-col gap-1 rounded-lg bg-surface-sunken p-3">
+                    <p className="text-xs font-bold text-ink-muted">{t('studio.liveReading')}</p>
+                    {readingList(false)}
+                  </div>
+                </>
               )}
             </div>
           </div>

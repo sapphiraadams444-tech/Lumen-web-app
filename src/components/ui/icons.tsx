@@ -23,11 +23,30 @@ export type IconComponent = ((props: IconProps) => React.JSX.Element) & { displa
 export const BOLD: string[] = ['check'];
 export const FILL: string[] = [
   // active navigation
-  'house', 'compass', 'book-open', 'medal', 'user', 'download-simple', 'lifebuoy',
+  'house',
+  'compass',
+  'book-open',
+  'medal',
+  'user',
+  'download-simple',
+  'lifebuoy',
+  'flask',
+  'squares-four',
   // player and quiz results
-  'play', 'pause', 'check-circle',
+  'play',
+  'pause',
+  'check-circle',
   // ratings, assistant, celebrations, earned badges
-  'star', 'sparkle', 'confetti', 'trophy', 'graduation-cap', 'fire', 'moon', 'feather', 'download-simple', 'seal-check',
+  'star',
+  'sparkle',
+  'confetti',
+  'trophy',
+  'graduation-cap',
+  'fire',
+  'moon',
+  'feather',
+  'download-simple',
+  'seal-check',
 ];
 
 function icon(asset: string, name: string): IconComponent {
@@ -72,6 +91,7 @@ export const ChevronDown = icon('caret-down', 'ChevronDown');
 export const X = icon('x', 'X');
 export const Wrench = icon('wrench', 'Wrench');
 export const Settings = icon('gear-six', 'Settings');
+export const SquaresFour = icon('squares-four', 'SquaresFour');
 export const Hammer = icon('hammer', 'Hammer');
 export const Circuitry = icon('circuitry', 'Circuitry');
 export const Cpu = icon('cpu', 'Cpu');
@@ -179,3 +199,7 @@ export const CornersOut = icon('corners-out', 'CornersOut');
 export const CornersIn = icon('corners-in', 'CornersIn');
 export const Stop = icon('stop', 'Stop');
 export const Tag = icon('tag', 'Tag');
+export const Hand = icon('hand', 'Hand');
+export const Undo = icon('arrow-u-up-left', 'Undo');
+export const Minus = icon('minus', 'Minus');
+export const CaretUp = icon('caret-up', 'CaretUp');
