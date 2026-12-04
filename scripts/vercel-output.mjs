@@ -34,7 +34,7 @@ await build({
   sourcemap: 'linked',
   legalComments: 'none',
   // PGlite is only loaded when DATABASE_URL is unset (local dev); ws's native add-ons are optional.
-  external: ['@electric-sql/pglite', 'bufferutil', 'utf-8-validate'],
+  external: ['@electric-sql/pglite', 'drizzle-orm/pglite', 'drizzle-orm/pglite/*', 'bufferutil', 'utf-8-validate'],
   // Some bundled CommonJS dependencies call require() for Node built-ins.
   banner: { js: "import { createRequire as __lumenRequire } from 'node:module'; const require = __lumenRequire(import.meta.url);" },
   logLevel: 'warning',

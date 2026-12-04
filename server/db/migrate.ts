@@ -1,6 +1,5 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { migrate as migratePglite } from 'drizzle-orm/pglite/migrator';
 import { migrate as migrateNeon } from 'drizzle-orm/neon-serverless/migrator';
 import { env } from '../env';
 import { db } from './client';
@@ -12,5 +11,9 @@ export const MIGRATIONS_DIR = path.resolve(here, '../../drizzle');
 export async function runMigrations(folder = MIGRATIONS_DIR) {
   const d = await db();
   if (env().DATABASE_URL) await migrateNeon(d as never, { migrationsFolder: folder });
-  else await migratePglite(d, { migrationsFolder: folder });
+  else {
+    // Local PGlite only: loaded on demand so the production bundle never needs the PGlite package.
+    const { migrate: migratePglite } = await import('drizzle-orm/pglite/migrator');
+    await migratePglite(d, { migrationsFolder: folder });
+  }
 }
