@@ -5,6 +5,8 @@ import { ProviderError, type AiProvider } from '../types';
  * OpenRouter: one key for many models (including free ones), over its OpenAI-compatible
  * Chat Completions endpoint. The key is read on the server only (OPENROUTER_API_KEY).
  */
+const REASONING_ROOM = 2000;
+
 export const openrouter: AiProvider = {
   id: 'openrouter',
   configured: () => !!env().OPENROUTER_API_KEY,
@@ -40,9 +42,17 @@ export const openrouter: AiProvider = {
         body: JSON.stringify({
           model: req.model,
           // OpenRouter routes to the next model in this list if one is rate-limited or unavailable.
-          models: [req.model, ...env().OPENROUTER_FALLBACK_MODELS.split(',').map((m) => m.trim()).filter((m) => m && m !== req.model)],
+          models: [
+            req.model,
+            ...env()
+              .OPENROUTER_FALLBACK_MODELS.split(',')
+              .map((m) => m.trim())
+              .filter((m) => m && m !== req.model),
+          ],
           messages,
-          max_tokens: req.maxTokens,
+          // Reasoning models (e.g. the Nemotron fallback) spend tokens thinking before they answer,
+          // and OpenRouter counts those against max_tokens: leave room so the answer is not cut off.
+          max_tokens: req.maxTokens + REASONING_ROOM,
           temperature: req.temperature,
           // Many free models reject response_format; JSON is requested in the prompt instead and
           // validated against the feature's schema by the AI layer (bad JSON → next provider).
@@ -58,14 +68,15 @@ export const openrouter: AiProvider = {
       throw new ProviderError(`openrouter ${res.status}: ${body.slice(0, 200)}`, res.status, res.status === 429 || res.status >= 500);
     }
     const data = (await res.json()) as {
-      choices?: Array<{ message?: { content?: string | null } }>;
+      model?: string;
+      choices?: Array<{ message?: { content?: string | null }; finish_reason?: string | null }>;
       usage?: { prompt_tokens?: number; completion_tokens?: number };
       error?: { message?: string; code?: number };
     };
     // OpenRouter can return 200 with an error object when the upstream model fails.
     if (data.error) throw new ProviderError(`openrouter upstream: ${data.error.message ?? 'error'}`.slice(0, 200), data.error.code ?? 502, true);
     const text = data.choices?.[0]?.message?.content?.trim();
-    if (!text) throw new ProviderError('openrouter empty response', 502, true);
+    if (!text) throw new ProviderError(`openrouter empty response (${data.model ?? req.model}, finish: ${data.choices?.[0]?.finish_reason ?? 'none'})`, 502, true);
     return { text, inputTokens: data.usage?.prompt_tokens ?? 0, outputTokens: data.usage?.completion_tokens ?? 0 };
   },
 };
