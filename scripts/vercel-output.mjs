@@ -26,7 +26,7 @@ cpSync(path.join(root, 'dist'), path.join(out, 'static'), { recursive: true });
 
 await build({
   entryPoints: [path.join(root, 'server', 'vercel.ts')],
-  outfile: path.join(fn, 'index.mjs'),
+  outfile: path.join(fn, 'app.mjs'),
   bundle: true,
   platform: 'node',
   format: 'esm',
@@ -40,6 +40,38 @@ await build({
   logLevel: 'warning',
 });
 writeFileSync(path.join(fn, 'package.json'), JSON.stringify({ type: 'module' }));
+// A tiny entry that loads the app inside try/catch: if start-up fails, the response and the Vercel log
+// say why (error type and message only, never settings) instead of a bare FUNCTION_INVOCATION_FAILED.
+writeFileSync(
+  path.join(fn, 'index.mjs'),
+  `let app;
+const fail = (res, stage, err) => {
+  const e = err instanceof Error ? err : new Error(String(err));
+  console.error(JSON.stringify({ level: 'error', msg: 'function.' + stage + '_failed', name: e.name, code: e.code, error: String(e.message).slice(0, 500), stack: String(e.stack).split('\\n').slice(0, 6).join(' | ') }));
+  if (res.headersSent) return res.end();
+  res.statusCode = 500;
+  res.setHeader('content-type', 'application/json');
+  res.end(JSON.stringify({ error: { code: stage + '_failed', message: 'The server could not ' + (stage === 'startup' ? 'start' : 'answer') + '.', details: { name: e.name, code: e.code, message: String(e.message).slice(0, 300) } } }));
+};
+process.on('uncaughtException', (err) => console.error(JSON.stringify({ level: 'error', msg: 'process.uncaught', error: String(err && err.message).slice(0, 500) })));
+process.on('unhandledRejection', (err) => console.error(JSON.stringify({ level: 'error', msg: 'process.unhandled_rejection', error: String(err && err.message).slice(0, 500) })));
+export default async function handler(req, res) {
+  let handle;
+  try {
+    app ??= import('./app.mjs');
+    handle = (await app).default;
+  } catch (err) {
+    app = undefined;
+    return fail(res, 'startup', err);
+  }
+  try {
+    await handle(req, res);
+  } catch (err) {
+    fail(res, 'request', err);
+  }
+}
+`,
+);
 writeFileSync(
   path.join(fn, '.vc-config.json'),
   JSON.stringify({ runtime: 'nodejs22.x', handler: 'index.mjs', launcherType: 'Nodejs', shouldAddHelpers: false, maxDuration: 30 }, null, 2),
