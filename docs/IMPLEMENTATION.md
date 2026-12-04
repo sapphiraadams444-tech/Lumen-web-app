@@ -20,7 +20,7 @@ The design, components and navigation were kept. Changes to the frontend connect
 
 ## 2. Architecture
 
-1. **One repo, one API.** A Hono app (`server/`) runs as a single Vercel Function (`api/[[...route]].ts`) in production, inside the Vite dev server in development, and under `server/serve.ts` for local production testing.
+1. **One repo, one API.** A Hono app (`server/`) runs as a single Vercel Function in production (`server/vercel.ts`, bundled by `scripts/vercel-output.mjs` into Vercel's prebuilt output, with every `/api/*` path routed to it), inside the Vite dev server in development, and under `server/serve.ts` for local production testing.
 2. **Neon Postgres + Drizzle.** `DATABASE_URL` set → Neon serverless driver. Not set → embedded PGlite (Postgres in WASM) under `.data/`, migrated and seeded on first use. Same schema (36 tables) and migrations (`drizzle/`).
 3. **Local-first learner state.** Every learner change is applied on the device at once (`src/state/reducer.ts`), stored as an operation with a UUID in an IndexedDB outbox, and pushed to `POST /api/sync/push`. The server ignores op ids it has already applied (idempotent), recomputes progress, and is the only place certificates are issued. The device then pulls `GET /api/me/state` and re-applies anything still pending.
 4. **AI behind one orchestration layer** (`server/ai`): OpenAI and Gemini adapters, ordered fallback, timeouts, retries, JSON-schema validated output, prompt versions, per-user daily request and token limits, token/cost/latency logging (`ai_usage`), saved conversations. The assistant retrieves real courses from the database and the model can only choose among them. Without keys or network, the client uses the rule-based assistant and says so.

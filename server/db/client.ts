@@ -1,5 +1,5 @@
 import { drizzle as drizzleNeon } from 'drizzle-orm/neon-serverless';
-import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
+import type { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
 import { neonConfig, Pool } from '@neondatabase/serverless';
 import { env } from '../env';
 import * as schema from './schema';
@@ -27,14 +27,16 @@ async function create(): Promise<DB> {
     const pool = new Pool({ connectionString: e.DATABASE_URL, max: 5, idleTimeoutMillis: 10_000 });
     return drizzleNeon({ client: pool, schema }) as unknown as DB;
   }
+  // Loaded only here (local dev and tests), so the production bundle never needs PGlite.
   const { PGlite } = await import('@electric-sql/pglite');
+  const { drizzle } = await import('drizzle-orm/pglite');
   const dir = e.NODE_ENV === 'test' ? undefined : e.PGLITE_DIR;
   if (dir) {
     const { mkdirSync } = await import('node:fs');
     mkdirSync(dir, { recursive: true });
   }
   const client = new PGlite(dir);
-  return drizzlePglite({ client, schema });
+  return drizzle({ client, schema });
 }
 
 export function db(): Promise<DB> {

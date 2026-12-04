@@ -56,7 +56,9 @@ export async function api<T>(path: string, opts: Options = {}): Promise<T> {
   try {
     data = text ? JSON.parse(text) : null;
   } catch {
-    // A captive portal or proxy page instead of our API: treat as no connection.
+    // The server answered but not with our JSON. An error status (a host 404/500 page) is a server
+    // problem, not "you're offline"; a 200 HTML page is a captive portal or proxy: no real connection.
+    if (!res.ok) throw new ApiError(res.status, 'server_unavailable', res.statusText || 'Server error');
     throw new NetworkError('failed');
   }
   if (!res.ok) {

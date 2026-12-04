@@ -25,7 +25,7 @@ Demo learner (local and demo deployments only): `amina.yusuf@example.com` / `lum
 | Path | What |
 |---|---|
 | `server/` | API (Hono): routes, services, AI orchestration (`server/ai`), Drizzle schema and seed (`server/db`) |
-| `api/[[...route]].ts` | The API as one Vercel Function |
+| `server/vercel.ts` + `scripts/vercel-output.mjs` | The API as one bundled Vercel Function (prebuilt `.vercel/output`) |
 | `drizzle/` | SQL migrations (`npm run db:generate` after changing `server/db/schema.ts`) |
 | `src/state/learner.tsx` | Local-first learner state, outbox and sync |
 | `src/offline/` | IndexedDB, lesson packages, service worker registration |

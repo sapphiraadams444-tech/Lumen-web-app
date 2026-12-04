@@ -49,7 +49,13 @@ export type Env = z.infer<typeof schema>;
 let cached: Env | undefined;
 export function env(): Env {
   if (cached) return cached;
-  const parsed = schema.safeParse(process.env);
+  const raw: Record<string, string | undefined> = { ...process.env };
+  const live = raw.NODE_ENV === 'production' || raw.VERCEL_ENV === 'production';
+  // On Vercel, links in emails and certificates use the deployment's own address unless APP_URL is set.
+  if (!raw.APP_URL && raw.VERCEL_PROJECT_PRODUCTION_URL) raw.APP_URL = `https://${raw.VERCEL_PROJECT_PRODUCTION_URL}`;
+  // The demo learner's password is public (README): never create it on a live site unless asked for explicitly.
+  if (!raw.SEED_DEMO && live) raw.SEED_DEMO = 'false';
+  const parsed = schema.safeParse(raw);
   if (!parsed.success) {
     throw new Error(`Invalid server environment: ${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
   }

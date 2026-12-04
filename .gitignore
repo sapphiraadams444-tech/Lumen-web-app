@@ -21,3 +21,6 @@ Thumbs.db
 
 # Handwriting model files (fetched by scripts/fetch-mfr-model.py)
 public/models/
+
+# Vercel prebuilt output (scripts/vercel-output.mjs) and CLI link
+.vercel/

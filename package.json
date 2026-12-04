@@ -18,7 +18,7 @@
     "db:seed": "tsx server/scripts.ts seed",
     "db:reset-demo": "tsx server/scripts.ts reset-demo",
     "loadtest": "tsx scripts/loadtest.ts",
-    "vercel-build": "npm run db:migrate && npm run db:seed && npm run build",
+    "vercel-build": "npm run db:migrate && npm run db:seed && npm run build && node scripts/vercel-output.mjs",
     "models:fetch": "python -I scripts/fetch-mfr-model.py"
   },
   "dependencies": {
@@ -51,6 +51,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.7.0",
     "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
     "eslint": "^10.15.0",
     "eslint-plugin-i18next": "^6.1.5",
     "eslint-plugin-react-hooks": "^7.1.1",

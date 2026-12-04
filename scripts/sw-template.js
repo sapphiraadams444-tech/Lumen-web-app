@@ -28,7 +28,12 @@ self.addEventListener('activate', (event) => {
 async function cacheFirst(request) {
   const hit = await caches.match(request, { ignoreSearch: false });
   if (hit) return hit;
-  const res = await fetch(request);
+  let res;
+  try {
+    res = await fetch(request);
+  } catch {
+    return Response.error();
+  }
   if (res.ok && request.method === 'GET') {
     const cache = await caches.open(SHELL);
     cache.put(request, res.clone());
@@ -64,7 +69,13 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(appShell(event));
     return;
   }
-  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/icons/') || url.pathname === '/manifest.webmanifest' || url.pathname === '/favicon.svg') {
+  if (
+    url.pathname.startsWith('/assets/') ||
+    url.pathname.startsWith('/fonts/') ||
+    url.pathname.startsWith('/icons/') ||
+    url.pathname === '/manifest.webmanifest' ||
+    url.pathname === '/favicon.svg'
+  ) {
     event.respondWith(cacheFirst(req));
     return;
   }
@@ -73,7 +84,9 @@ self.addEventListener('fetch', (event) => {
     caches
       .open(MEDIA)
       .then((c) => c.match(req))
-      .then((hit) => hit || fetch(req)),
+      .then((hit) => hit || fetch(req))
+      // No signal and not downloaded: a clean network error for the page, not an uncaught rejection here.
+      .catch(() => Response.error()),
   );
 });
 
@@ -115,7 +128,10 @@ async function pushOutbox() {
   if (!email) return; // signed out: the work stays queued for when they log in
   const db = await idbOpen();
   // Only this learner's queued work is sent with this learner's session.
-  const queued = (await idbAll(db, 'outbox')).filter((q) => q.account === email).sort((a, b) => a.seq - b.seq).slice(0, 200);
+  const queued = (await idbAll(db, 'outbox'))
+    .filter((q) => q.account === email)
+    .sort((a, b) => a.seq - b.seq)
+    .slice(0, 200);
   if (!queued.length) return;
   const res = await fetch('/api/sync/push', {
     method: 'POST',
@@ -126,7 +142,11 @@ async function pushOutbox() {
   if (!res.ok) throw new Error(`sync ${res.status}`); // the browser retries later
   const { results } = await res.json();
   const retry = new Set(results.filter((r) => r.reason === 'server_error_retry').map((r) => r.id));
-  await idbDelete(db, 'outbox', queued.filter((q) => !retry.has(q.id)).map((q) => q.id));
+  await idbDelete(
+    db,
+    'outbox',
+    queued.filter((q) => !retry.has(q.id)).map((q) => q.id),
+  );
 }
 
 self.addEventListener('sync', (event) => {

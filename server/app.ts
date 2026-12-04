@@ -17,7 +17,7 @@ import { admin } from './routes/admin';
 import { ensureDatabase } from './db/bootstrap';
 import { captureException } from './lib/monitoring';
 
-/** The whole API as one Hono app: mounted by api/[[...route]].ts on Vercel and by the Vite dev server locally. */
+/** The whole API as one Hono app: mounted by server/vercel.ts on Vercel and by the Vite dev server locally. */
 export function createApp() {
   const app = new Hono<AppEnv>().basePath('/api');
 
