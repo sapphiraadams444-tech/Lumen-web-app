@@ -41,11 +41,7 @@ export function Tabs<T extends string>({ idBase, label, tabs, value, onChange, c
   };
 
   return (
-    <div
-      role="tablist"
-      aria-label={label}
-      className={cn('scrollbar-none -m-1 flex gap-2 overflow-x-auto p-1', className)}
-    >
+    <div role="tablist" aria-label={label} className={cn('-m-1 flex flex-wrap gap-2 p-1', className)}>
       {tabs.map((tab, i) => {
         const selected = tab.id === value;
         return (
@@ -69,14 +65,7 @@ export function Tabs<T extends string>({ idBase, label, tabs, value, onChange, c
           >
             <span className="whitespace-nowrap">{tab.label}</span>
             {tab.count !== undefined && (
-              <span
-                className={cn(
-                  'rounded-full px-2 text-xs font-bold',
-                  selected ? 'bg-surface text-accent-strong' : 'bg-line text-ink-muted',
-                )}
-              >
-                {tab.count}
-              </span>
+              <span className={cn('rounded-full px-2 text-xs font-bold', selected ? 'bg-surface text-accent-strong' : 'bg-line text-ink-muted')}>{tab.count}</span>
             )}
             {/* Selected state = fill + stroke + weight, never colour alone */}
           </button>

@@ -26,7 +26,7 @@ const tabClass = (isActive: boolean) =>
     'flex min-h-16 w-full flex-col items-center justify-start gap-1 px-1 pb-2 pt-2 text-center text-xs leading-4',
     isActive ? 'font-bold text-accent' : 'font-normal text-ink-muted',
   );
-const pill = (isActive: boolean) => cn('flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-fast', isActive && 'bg-accent-soft');
+const pill = (isActive: boolean) => cn('flex h-8 w-full max-w-14 items-center justify-center rounded-full transition-colors duration-fast', isActive && 'bg-accent-soft');
 
 export function BottomNav() {
   const { t } = useTranslation();
@@ -44,7 +44,7 @@ export function BottomNav() {
     <nav ref={ref} aria-label={t('nav.label')} className="fixed inset-x-0 bottom-0 z-nav border-t border-line bg-surface pb-safe md:hidden">
       <ul className="flex px-1">
         {BOTTOM_ITEMS.map(({ id, to, icon: Icon }) => (
-          <li key={id} className="flex-auto">
+          <li key={id} className="min-w-0 flex-1">
             <NavLink to={to} data-focus-inset className={({ isActive }) => tabClass(isActive)}>
               {({ isActive }) => (
                 <>
@@ -57,7 +57,7 @@ export function BottomNav() {
             </NavLink>
           </li>
         ))}
-        <li className="flex-auto">
+        <li className="min-w-0 flex-1">
           <button
             type="button"
             data-focus-inset

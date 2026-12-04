@@ -398,7 +398,7 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <div className="flex flex-col gap-4 rounded-xl bg-surface p-5 md:p-6">
+      <div className="flex min-w-0 flex-col gap-4 rounded-xl bg-surface p-4 sm:p-5 md:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <p className="font-display text-2xl font-extrabold">{task}</p>
           <p className="text-sm text-ink-muted">{t('studio.offlineNote')}</p>
@@ -423,7 +423,7 @@ export default function StudioPage() {
               const isFirstError = result !== null && idx !== undefined && idx === result.firstError;
               return (
                 <li key={i} className="flex items-center gap-3">
-                  <span aria-hidden className="w-6 text-right text-sm font-bold text-ink-muted">
+                  <span aria-hidden className="w-5 shrink-0 text-right text-sm font-bold text-ink-muted">
                     {i + 1}
                   </span>
                   <input
@@ -441,11 +441,11 @@ export default function StudioPage() {
                     autoCorrect="off"
                     spellCheck={false}
                     className={cn(
-                      'min-h-12 flex-1 rounded-lg border-1.5 bg-surface px-3 font-mono text-lg',
+                      'min-h-12 min-w-0 flex-1 rounded-lg border-1.5 bg-surface px-3 font-mono text-lg',
                       isFirstError ? 'border-danger ring-4 ring-danger/30' : st?.ok ? 'border-success' : 'border-line-outline',
                     )}
                   />
-                  <span className="w-6">
+                  <span className="w-5 shrink-0">
                     {st?.ok && <Check aria-label={t('studio.stepOk')} className="h-5 w-5 text-success" />}
                     {st && !st.ok && <XCircle aria-label={t('studio.stepWrong')} className="h-5 w-5 text-danger" />}
                   </span>

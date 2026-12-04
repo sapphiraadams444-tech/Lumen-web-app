@@ -345,7 +345,7 @@ export function Board({ ink, onInk, lines, fullscreen, onFullscreen, className, 
     return () => window.removeEventListener('keydown', key);
   });
 
-  const toolBtn = 'flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-40';
+  const toolBtn = 'flex h-10 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-40';
   const idle = 'text-white/85 hover:bg-white/10';
   const on = 'bg-white text-[#1F2A24]';
   const tools: Array<{ id: BoardTool; icon: typeof PencilSimple; label: string }> = [
@@ -374,11 +374,19 @@ export function Board({ ink, onInk, lines, fullscreen, onFullscreen, className, 
           className="pointer-events-auto mx-auto flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full bg-black/55 p-1 shadow-lg backdrop-blur [scrollbar-width:none]"
         >
           {tools.map(({ id, icon: Icon, label }) => (
-            <button key={id} type="button" className={cn(toolBtn, tool === id ? on : idle)} aria-pressed={tool === id} aria-label={label} title={label} onClick={() => setTool(id)}>
+            <button
+              key={id}
+              type="button"
+              className={cn(toolBtn, tool === id ? on : idle, id === 'hand' && 'hidden sm:flex')}
+              aria-pressed={tool === id}
+              aria-label={label}
+              title={label}
+              onClick={() => setTool(id)}
+            >
               <Icon aria-hidden className="h-5 w-5" />
             </button>
           ))}
-          <span aria-hidden className="mx-1 h-6 w-px shrink-0 bg-white/20" />
+          <span aria-hidden className="mx-1 hidden h-6 w-px shrink-0 bg-white/20 sm:block" />
           <button type="button" className={cn(toolBtn, idle)} disabled={!canUndo} aria-label={t('studio.board.undo')} title={t('studio.board.undo')} onClick={undo}>
             <Undo aria-hidden className="h-5 w-5" />
           </button>
@@ -393,7 +401,7 @@ export function Board({ ink, onInk, lines, fullscreen, onFullscreen, className, 
           </button>
           <button
             type="button"
-            className="h-10 min-w-12 shrink-0 rounded-full px-1 sm:h-11 sm:min-w-14 text-sm font-bold tabular-nums text-white/85 hover:bg-white/10"
+            className="hidden h-10 min-w-12 shrink-0 rounded-full px-1 sm:block sm:h-11 sm:min-w-14 text-sm font-bold tabular-nums text-white/85 hover:bg-white/10"
             aria-label={t('studio.board.resetZoom')}
             title={t('studio.board.resetZoom')}
             onClick={() => zoomCentre(1 / view.current.s)}
@@ -412,7 +420,7 @@ export function Board({ ink, onInk, lines, fullscreen, onFullscreen, className, 
           <button type="button" className={cn(toolBtn, idle)} aria-label={t('studio.board.fit')} title={t('studio.board.fit')} onClick={fit}>
             <FrameCorners aria-hidden className="h-5 w-5" />
           </button>
-          <span aria-hidden className="mx-1 h-6 w-px shrink-0 bg-white/20" />
+          <span aria-hidden className="mx-1 hidden h-6 w-px shrink-0 bg-white/20 sm:block" />
           <button type="button" className={cn(toolBtn, idle)} aria-label={t('studio.clear')} title={t('studio.clear')} onClick={clear}>
             <Trash2 aria-hidden className="h-5 w-5" />
           </button>

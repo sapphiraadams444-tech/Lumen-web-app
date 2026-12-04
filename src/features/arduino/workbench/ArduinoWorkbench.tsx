@@ -379,8 +379,8 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
   const current = sections.find((s) => s.id === tab) ?? sections[0];
   const base = `${id}-bench-tabs`;
   type ViewId = 'left' | 'right' | 'tiltUp' | 'tiltDown' | 'zoomOut' | 'zoomIn' | 'reset' | 'labels' | 'flow' | 'schematic' | 'full';
-  /** Phones pinch to zoom and drag to tilt, so those buttons show from tablet width up. */
-  const wideOnly: ViewId[] = ['tiltUp', 'tiltDown', 'zoomOut', 'zoomIn'];
+  /** Phones drag to turn and tilt and pinch to zoom, so those buttons show from tablet width up. */
+  const wideOnly: ViewId[] = ['left', 'right', 'tiltUp', 'tiltDown', 'zoomOut', 'zoomIn'];
   const view: Array<{ id: ViewId; icon: IconComponent; pressed?: boolean }> = [
     { id: 'left', icon: RotateCcw },
     { id: 'right', icon: RotateCw },
@@ -884,7 +884,7 @@ function LessonStrip({ course, completed, currentKey }: StripProps) {
           const isCurrent = l.key === currentKey;
           const isDone = completed.includes(lessonKey(l.module.id, l.lesson.id));
           return (
-            <li key={l.key} className="snap-start">
+            <li key={l.key} className="relative snap-start">
               <Link
                 to={lessonPath(course.id, l)}
                 aria-current={isCurrent ? 'page' : undefined}

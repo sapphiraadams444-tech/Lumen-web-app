@@ -1676,7 +1676,7 @@
   },
   "studio": {
     "title": "Live Learning Studio",
-    "subtitle": "Work through a maths problem one step per row. Lumen checks every step on your device and circles the first one that goes wrong.",
+    "subtitle": "Work through a maths problem one step per line. Lumen checks every step on your device and circles the first one that goes wrong.",
     "pick": "Choose a problem",
     "task": {
       "solve": "Solve {{expr}}",
@@ -1685,8 +1685,8 @@
     "offlineNote": "Checking works offline.",
     "modeLabel": "How you write your working",
     "modes": {
-      "type": "Type steps",
-      "write": "Handwrite on the board"
+      "type": "Type",
+      "write": "Handwrite"
     },
     "rows": "Your working, one step per row",
     "rowLabel": "Step {{n}}",
