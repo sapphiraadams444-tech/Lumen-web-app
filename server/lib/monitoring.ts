@@ -6,7 +6,13 @@ import { log } from './log';
  * function small). Enabled only when SENTRY_DSN is set. Never sends request bodies or cookies.
  */
 export function captureException(err: Error, context: Record<string, unknown> = {}) {
-  const dsn = env().SENTRY_DSN;
+  // Never throw from the error path (e.g. when the configuration itself is what failed).
+  let dsn: string | undefined;
+  try {
+    dsn = env().SENTRY_DSN;
+  } catch {
+    return;
+  }
   if (!dsn) return;
   try {
     const u = new URL(dsn);

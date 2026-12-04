@@ -46,6 +46,17 @@ const schema = z.object({
 
 export type Env = z.infer<typeof schema>;
 
+/** The server's settings are missing or invalid: an operator problem, reported as 503 with the setting names only. */
+export class ConfigError extends Error {
+  constructor(
+    message: string,
+    public settings: string[],
+  ) {
+    super(message);
+    this.name = 'ConfigError';
+  }
+}
+
 let cached: Env | undefined;
 export function env(): Env {
   if (cached) return cached;
@@ -57,10 +68,13 @@ export function env(): Env {
   if (!raw.SEED_DEMO && live) raw.SEED_DEMO = 'false';
   const parsed = schema.safeParse(raw);
   if (!parsed.success) {
-    throw new Error(`Invalid server environment: ${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
+    throw new ConfigError(
+      `Invalid server environment: ${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`,
+      parsed.error.issues.map((i) => i.path.join('.')),
+    );
   }
   const e = parsed.data;
-  if (e.NODE_ENV === 'production' && !e.DATABASE_URL) throw new Error('DATABASE_URL is required in production');
+  if (e.NODE_ENV === 'production' && !e.DATABASE_URL) throw new ConfigError('DATABASE_URL is required in production', ['DATABASE_URL']);
   if (e.NODE_ENV === 'production' && e.PAYMENTS_MODE === 'test' && process.env.ALLOW_TEST_PAYMENTS_IN_PRODUCTION !== 'true') {
     // Never simulate payments on a real deployment by accident.
     e.PAYMENTS_MODE = 'disabled';

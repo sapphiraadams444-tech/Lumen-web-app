@@ -2,6 +2,7 @@ import { drizzle as drizzleNeon } from 'drizzle-orm/neon-serverless';
 import type { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
 import { neonConfig, Pool } from '@neondatabase/serverless';
 import { env } from '../env';
+import { log } from '../lib/log';
 import * as schema from './schema';
 
 /**
@@ -25,6 +26,8 @@ async function create(): Promise<DB> {
     }
     // Neon's pooled endpoint (-pooler) handles many short-lived serverless connections; keep each instance small.
     const pool = new Pool({ connectionString: e.DATABASE_URL, max: 5, idleTimeoutMillis: 10_000 });
+    // An idle connection that errors (dropped socket, bad credentials) must not crash the whole function.
+    pool.on('error', (err: Error) => log.error('db.pool_error', { error: err.message.slice(0, 300) }));
     return drizzleNeon({ client: pool, schema }) as unknown as DB;
   }
   // Loaded only here (local dev and tests), so the production bundle never needs PGlite.

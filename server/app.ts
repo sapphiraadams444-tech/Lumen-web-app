@@ -5,7 +5,7 @@ import { secureHeaders } from 'hono/secure-headers';
 import { HTTPException } from 'hono/http-exception';
 import { sql } from 'drizzle-orm';
 import { db } from './db/client';
-import { env } from './env';
+import { ConfigError, env } from './env';
 import { aiConfigured } from './ai';
 import { HttpError } from './lib/errors';
 import { log } from './lib/log';
@@ -32,7 +32,14 @@ export function createApp() {
   app.use(secureHeaders());
   // Mutations must come from this site (Origin check) on top of SameSite=Lax cookies.
   app.use(csrf());
-  app.use(bodyLimit({ maxSize: 2 * 1024 * 1024, onError: () => { throw new HttpError(413, 'too_large', 'Request is too large.'); } }));
+  app.use(
+    bodyLimit({
+      maxSize: 2 * 1024 * 1024,
+      onError: () => {
+        throw new HttpError(413, 'too_large', 'Request is too large.');
+      },
+    }),
+  );
   app.use(async (_c, next) => {
     await ensureDatabase();
     await next();
@@ -73,7 +80,24 @@ export function createApp() {
       return c.json({ error: { code: err.code, message: err.message, details: err.details } }, err.status);
     }
     if (err instanceof HTTPException) return err.getResponse();
-    log.error('http.unhandled', { path: c.req.path, error: err.message.slice(0, 400), cause: String((err as { cause?: unknown }).cause ?? '').slice(0, 300), stack: err.stack?.split('\n').slice(0, 4).join(' | '), requestId: c.get('requestId') });
+    if (err instanceof ConfigError) {
+      // Names of missing/invalid settings only, never values. Fix them in the host's environment variables.
+      log.error('server.misconfigured', { path: c.req.path, settings: err.settings, error: err.message.slice(0, 300) });
+      return c.json({ error: { code: 'server_misconfigured', message: 'The server is not fully set up yet. Please try again later.', details: { settings: err.settings } } }, 503);
+    }
+    const cause = String((err as { cause?: unknown }).cause ?? '');
+    if (/password authentication failed|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|does not exist|connection terminated|websocket/i.test(cause)) {
+      // The database cannot be reached or rejects the login: DATABASE_URL is wrong or Neon is down.
+      log.error('db.unavailable', { path: c.req.path, cause: cause.slice(0, 300), requestId: c.get('requestId') });
+      return c.json({ error: { code: 'database_unavailable', message: 'We cannot reach our database right now. Please try again shortly.' } }, 503);
+    }
+    log.error('http.unhandled', {
+      path: c.req.path,
+      error: err.message.slice(0, 400),
+      cause: String((err as { cause?: unknown }).cause ?? '').slice(0, 300),
+      stack: err.stack?.split('\n').slice(0, 4).join(' | '),
+      requestId: c.get('requestId'),
+    });
     captureException(err, { path: c.req.path, requestId: c.get('requestId') });
     return c.json({ error: { code: 'server_error', message: 'Something went wrong on our side. Your work is saved on this device.' } }, 500);
   });
