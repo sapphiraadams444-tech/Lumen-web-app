@@ -12,7 +12,7 @@ Last verified: 3 December 2026, on Windows 11, Node 26, in the Claude desktop ap
 | Backend | None. No API, database, auth or server code. |
 | Data | 15 mock courses in `src/data/courses.ts`; lesson bodies generated at runtime. |
 | State | Whole learner kept in localStorage. Mock auth: any credentials opened the demo learner. |
-| Assistant | Rule-based intent matcher with course cards, fee cards, enrol-from-chat and human handoff. |
+| Assistant | Rule-based intent matcher (offline) and AI assistant (online) with course cards, fee cards, enrol-from-chat, "how do I…" answers from a checked app guide, and general questions. Lumen has no human advisors; the Help centre is Ask Lumen plus FAQs. |
 | Downloads / offline | Simulated progress timer; `navigator.onLine` banner. No service worker, manifest or IndexedDB. |
 | Certificates | Issued in the browser with `Math.random()` ids. |
 
@@ -63,7 +63,7 @@ The design, components and navigation were kept. Changes to the frontend connect
 - [x] Sync on reconnect, tab focus and every 60 s; idempotent; conflict copies for notes *(browser)*
 - [~] Background Sync (`lumen-sync`) registered when a push fails. The Chromium pane used for testing has Background Sync disabled, so this path is unverified; the triggers above cover it
 - [x] Connection and sync status in Settings (pending count, last synced, "Sync now"); offline banner on every screen
-- [~] Lite Mode data-saved counter counts a held-back video's real size, so it only grows once lesson videos are hosted (none are yet)
+- [x] Lite Mode data-saved counter uses the hosted video's measured file size. Three Data Analysis videos are bundled; videos are excluded from automatic precaching.
 
 ### Arduino (Engineering category)
 - [x] "Arduino from Zero" course, 19 lessons in 6 modules, original content and branding
@@ -149,7 +149,9 @@ This measures the code path, not production capacity: production runs on Vercel 
 ## 7. Known limitations
 
 - No AI key, Neon database, payment provider, email provider, R2 bucket or Sentry DSN was provided; those paths are built but unverified against the real services.
-- No lesson videos are hosted. Video lessons show "Video coming soon" and their transcript, and are honestly sized (0.1 MB) until an admin adds a URL.
+- Three original Data Analysis videos from [Gemini Notebook](https://notebook.google.com/notebook/b25d44c3-b2ba-4dec-b611-da14a6ab3639) are bundled in `public/media/lessons/data-analysis-beginners/` and registered with measured sizes and durations in `src/data/lessonMedia.ts`: What data analysts actually do (5:26), Sorting, filtering and totals (6:35), and Pick the right chart (4:59). The supplied MP4s retain their original 720p video and audio, with metadata moved to the start for progressive playback. Learner-facing notes remain available without loading the videos.
+- Unrecorded video lessons show "Video coming soon" and their notes, and are honestly sized (0.1 MB). Bundled media is excluded from automatic service-worker precaching. The Data Analysis lessons have original offline notes.
+- Paid courses are marked "Coming soon" throughout discovery and course details; new paid enrolments are rejected by the API. Free courses stay open, and existing learner records are preserved. The release policy lives in `src/shared/courseAvailability.ts`.
 - File uploads (R2) are not implemented; nothing in the app currently needs uploads.
 - Hausa, Yoruba and Igbo files translate about 95 of 1,457 strings (true before this work too); everything else falls back to English.
 - The main bundle includes the course data and all locales (193 KB gzip). The service worker precaches about 1.7 MB once, in the background.

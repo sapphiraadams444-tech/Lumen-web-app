@@ -83,6 +83,7 @@ export function AssistantProvider({ children, service }: { children: ReactNode; 
       const recentCourseIds = [...messagesRef.current].reverse().flatMap((msg) => courseIdsIn(msg.cards));
       update((m) => [...m, { id: newId(), role: 'user', text: trimmed }]);
       setTyping(true);
+      let aiUnavailable: ChatMessage['aiUnavailable'];
       try {
         // Online with AI switched on: the server answers from real courses and progress.
         if (!service && stateRef.current.account && navigator.onLine && (await loadServerConfig()).ai) {
@@ -103,8 +104,12 @@ export function AssistantProvider({ children, service }: { children: ReactNode; 
             push({ text: res.text, cards: res.cards, suggestions: res.suggestions, source: 'ai', grounded: res.grounded });
             return;
           } catch (e) {
-            // AI limit reached, AI down, or the connection dropped: the on-device helper answers instead (labelled).
+            // AI limit reached, AI busy or down, or the connection dropped: the on-device helper answers instead (labelled).
             if (!(isNetworkError(e) || (e instanceof ApiError && [429, 502, 503].includes(e.status)))) throw e;
+            if (e instanceof ApiError) {
+              const retry = (e.details as { retryAfterSeconds?: number } | undefined)?.retryAfterSeconds;
+              aiUnavailable = e.code === 'ai_daily_limit' ? { reason: 'limit' } : e.status === 429 ? { reason: 'busy', retryAfterSeconds: retry } : { reason: 'down' };
+            }
           }
         }
         const impl = service ?? (await import('../assistant/assistant')).localAssistant;
@@ -117,9 +122,9 @@ export function AssistantProvider({ children, service }: { children: ReactNode; 
             level: (level: Level) => t(`course.level.${level}`),
           },
         });
-        push({ ...reply, source: service ? undefined : 'local' });
+        push({ ...reply, source: service ? undefined : 'local', aiUnavailable });
       } catch {
-        push({ i18n: { key: 'assistant.replies.error' }, cards: [{ type: 'handoff' }] });
+        push({ i18n: { key: 'assistant.replies.error' } });
       } finally {
         setTyping(false);
       }

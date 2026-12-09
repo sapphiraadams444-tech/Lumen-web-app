@@ -102,6 +102,7 @@ export const learning = new Hono<AppEnv>()
   })
   .patch('/me/profile', async (c) => {
     const user = requireUser(c);
+    await rateLimit(`profile:${user.id}`, 30, 60);
     const body = await parseBody(
       c,
       z.object({
@@ -119,7 +120,9 @@ export const learning = new Hono<AppEnv>()
   })
   .get('/me/memory', async (c) => c.json(await getMemory(requireUser(c).id)))
   .delete('/me/memory', async (c) => {
-    await clearMemory(requireUser(c).id);
+    const user = requireUser(c);
+    await rateLimit(`memory-clear:${user.id}`, 10, 60);
+    await clearMemory(user.id);
     return c.json({ ok: true });
   })
   /** Privacy: everything Lumen stores about the learner, as JSON. */
@@ -139,6 +142,7 @@ export const learning = new Hono<AppEnv>()
   /** Privacy: delete the account and everything owned by it (cascades). */
   .delete('/me', async (c) => {
     const user = requireUser(c);
+    await rateLimit(`delete-account:${user.id}`, 5, 3600);
     const body = await parseBody(c, z.object({ confirm: z.literal('DELETE') }));
     void body;
     const d = await db();

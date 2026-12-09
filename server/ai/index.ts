@@ -4,6 +4,7 @@ import { db, schema } from '../db/client';
 import { env } from '../env';
 import { HttpError } from '../lib/errors';
 import { log } from '../lib/log';
+import { take } from '../lib/rateLimit';
 import { gemini } from './providers/gemini';
 import { openai } from './providers/openai';
 import { openrouter } from './providers/openrouter';
@@ -63,7 +64,8 @@ async function enforceLimits(userId: string) {
   const [row] = await d
     .select({ n: sql<number>`count(*)::int`, tokens: sql<number>`coalesce(sum(${schema.aiUsage.inputTokens} + ${schema.aiUsage.outputTokens}), 0)::int` })
     .from(schema.aiUsage)
-    .where(and(eq(schema.aiUsage.userId, userId), gte(schema.aiUsage.createdAt, since)));
+    // Only answered calls count: retries and provider failures are not the learner's fault.
+    .where(and(eq(schema.aiUsage.userId, userId), eq(schema.aiUsage.status, 'ok'), gte(schema.aiUsage.createdAt, since)));
   const e = env();
   if ((row?.n ?? 0) >= e.AI_DAILY_REQUESTS_PER_USER || (row?.tokens ?? 0) >= e.AI_DAILY_TOKENS_PER_USER) {
     throw new HttpError(429, 'ai_daily_limit', 'You have reached today’s AI limit. Lessons, notes and offline practice still work.');
@@ -97,15 +99,51 @@ function parseJson<T>(text: string, s: z.ZodType<T>): T {
   return s.parse(value);
 }
 
+/** Site-wide calls per minute allowed for a provider (0 = no cap). */
+function siteBudget(id: AiProvider['id']): number {
+  const e = env();
+  return { openrouter: e.OPENROUTER_REQUESTS_PER_MINUTE, gemini: e.GEMINI_REQUESTS_PER_MINUTE, openai: e.OPENAI_REQUESTS_PER_MINUTE }[id];
+}
+
+/** Provider rate-limited us: skip it until this time (per server instance; the shared budget covers the rest). */
+const coolingUntil = new Map<string, number>();
+/** Longest the server waits in-request for a provider's rate limit to clear before trying the next one. */
+const MAX_INLINE_WAIT_MS = 3000;
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 export async function generate<T = string>(opts: GenerateOptions<T>): Promise<GenerateResult<T>> {
   const providers = providerOrder();
   if (!providers.length) throw new HttpError(503, 'ai_unavailable', 'AI is not configured on this server.');
   if (opts.userId) await enforceLimits(opts.userId);
 
   const errors: string[] = [];
+  // Seconds until some provider frees up, when every provider was busy (null = a real failure happened).
+  let busyFor: number | null = null;
+  const noteBusy = (seconds: number) => {
+    busyFor = busyFor === null ? seconds : Math.min(busyFor, seconds);
+  };
+  let failed = false;
+
   for (const p of providers) {
+    const cooling = (coolingUntil.get(p.id) ?? 0) - Date.now();
+    if (cooling > 0) {
+      noteBusy(Math.ceil(cooling / 1000));
+      errors.push(`${p.id}: cooling down`);
+      continue;
+    }
     const model = p.model(opts.image ? 'vision' : 'text');
     for (let attempt = 0; attempt < 2; attempt++) {
+      // Shared budget across all learners and server instances, so the provider's own quota isn't exceeded.
+      const budget = siteBudget(p.id);
+      if (budget > 0) {
+        const t = await take(`ai-site:${p.id}`, budget, 60);
+        if (!t.ok) {
+          noteBusy(t.retryAfterSeconds);
+          errors.push(`${p.id}: site budget used (${budget}/min)`);
+          break;
+        }
+      }
       const started = Date.now();
       try {
         const res = await p.call({
@@ -136,6 +174,7 @@ export async function generate<T = string>(opts: GenerateOptions<T>): Promise<Ge
       } catch (err) {
         const pe = err instanceof ProviderError ? err : null;
         const timeout = (err as Error).name === 'TimeoutError' || (err as Error).name === 'AbortError';
+        const limited = pe?.status === 429;
         await recordUsage({
           userId: opts.userId,
           feature: opts.feature,
@@ -143,13 +182,25 @@ export async function generate<T = string>(opts: GenerateOptions<T>): Promise<Ge
           model,
           promptVersion: opts.promptVersion,
           latencyMs: Date.now() - started,
-          status: timeout ? 'timeout' : 'error',
+          status: timeout ? 'timeout' : limited ? 'rate_limited' : 'error',
           error: (err as Error).message.slice(0, 300),
         });
         errors.push(`${p.id}: ${(err as Error).message.slice(0, 120)}`);
+        if (limited) {
+          const wait = pe.retryAfterMs ?? 20_000;
+          // A short wait is cheaper than failing: wait it out once, then try again.
+          if (attempt === 0 && wait <= MAX_INLINE_WAIT_MS) {
+            await sleep(wait + 100);
+            continue;
+          }
+          coolingUntil.set(p.id, Date.now() + wait);
+          noteBusy(Math.ceil(wait / 1000));
+          break;
+        }
+        failed = true;
         // Retry the same provider once for transient errors; otherwise move to the next provider.
         if (pe?.retryable && attempt === 0) {
-          await new Promise((r) => setTimeout(r, 400 + Math.random() * 400));
+          await sleep(400 + Math.random() * 400);
           continue;
         }
         break;
@@ -157,6 +208,10 @@ export async function generate<T = string>(opts: GenerateOptions<T>): Promise<Ge
     }
   }
   log.warn('ai.all_providers_failed', { feature: opts.feature, errors });
+  if (busyFor !== null && !failed) {
+    const seconds = Math.min(Math.max(busyFor, 5), 120);
+    throw new HttpError(429, 'ai_busy', `Lumen's AI is busy right now. Try again in about ${seconds} seconds.`, { retryAfterSeconds: seconds });
+  }
   throw new HttpError(502, 'ai_failed', 'The AI service is not responding right now.');
 }
 

@@ -8,6 +8,7 @@ import { parseBody, parseWith } from '../lib/http';
 import { requireAdmin, type AppEnv } from '../lib/session';
 import { getCatalog, invalidateCatalog } from '../services/catalog';
 import { log } from '../lib/log';
+import { rateLimit } from '../lib/rateLimit';
 
 /**
  * Course and user management. Every handler calls requireAdmin (server-side role check);
@@ -71,7 +72,9 @@ async function upsertInstructor(tx: Parameters<Parameters<Awaited<ReturnType<typ
 
 export const admin = new Hono<AppEnv>()
   .use(async (c, next) => {
-    requireAdmin(c);
+    const user = requireAdmin(c);
+    // Admin edits: generous, but a runaway script or stolen admin session can't hammer the database.
+    if (c.req.method !== 'GET') await rateLimit(`admin:${user.id}`, 60, 60);
     await next();
   })
   .get('/courses', async (c) => {

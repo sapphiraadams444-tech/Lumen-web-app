@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { splitInstalments, useFormat } from '../../i18n/format';
 import { cn } from '../../lib/cn';
+import { isCourseComingSoon } from '../../shared/courseAvailability';
 
 interface PriceTagProps {
   priceNaira: number;
@@ -14,6 +15,10 @@ export function PriceTag({ priceNaira, instalmentsAvailable, size = 'sm', classN
   const { t } = useTranslation();
   const f = useFormat();
   const big = size === 'lg';
+
+  if (isCourseComingSoon({ priceNaira })) {
+    return <span className={cn('inline-flex w-fit rounded-full bg-surface-sunken px-3 py-1 text-sm font-bold text-ink-secondary', className)}>{t('course.comingSoon')}</span>;
+  }
 
   if (priceNaira === 0) {
     return (

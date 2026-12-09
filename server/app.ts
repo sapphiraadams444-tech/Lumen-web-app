@@ -8,6 +8,8 @@ import { db } from './db/client';
 import { ConfigError, env } from './env';
 import { aiConfigured } from './ai';
 import { HttpError } from './lib/errors';
+import { clientIp } from './lib/http';
+import { rateLimit } from './lib/rateLimit';
 import { log } from './lib/log';
 import { loadUser, type AppEnv } from './lib/session';
 import { auth } from './routes/auth';
@@ -42,6 +44,12 @@ export function createApp() {
   );
   app.use(async (_c, next) => {
     await ensureDatabase();
+    await next();
+  });
+  // A ceiling on changes from one network address, whatever the route (reads stay free). High on purpose:
+  // a whole school or campus can share one public address.
+  app.use(async (c, next) => {
+    if (c.req.method !== 'GET' && c.req.method !== 'HEAD' && c.req.method !== 'OPTIONS') await rateLimit(`ip-write:${clientIp(c)}`, 600, 60);
     await next();
   });
   app.use(loadUser);

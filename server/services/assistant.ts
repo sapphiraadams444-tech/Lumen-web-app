@@ -2,7 +2,10 @@ import { and, asc, desc, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { db, schema } from '../db/client';
 import { generate } from '../ai';
-import { ASSISTANT_REPLY, ASSISTANT_ROUTER, TUTOR } from '../ai/prompts';
+import { ASSISTANT_APP_HELP, ASSISTANT_GENERAL, ASSISTANT_REPLY, ASSISTANT_ROUTER, TUTOR } from '../ai/prompts';
+import { APP_PAGES, appGuide, type AppPage } from '../ai/appGuide';
+import { env } from '../env';
+import { isCourseComingSoon } from '../../src/shared/courseAvailability';
 import type { Course } from '../../src/data/types';
 import { allLessonKeys, getCatalog, relevance, retrieveLessonPassages, searchCourses, type CourseQuery } from './catalog';
 import { getLearnerState, type ServerLearnerState } from './learner';
@@ -21,9 +24,9 @@ type Card =
   | { type: 'fee'; courseId: string }
   | { type: 'progress'; courseIds: string[] }
   | { type: 'next'; courseId: string; lessonKey: string }
-  | { type: 'handoff' };
+  | { type: 'page'; path: AppPage };
 
-type Suggestion = 'findData' | 'progress' | 'cost' | 'next' | 'free' | 'human';
+type Suggestion = 'findData' | 'progress' | 'cost' | 'next' | 'free';
 
 export interface AssistantAnswer {
   text: string;
@@ -36,7 +39,7 @@ export interface AssistantAnswer {
 }
 
 const routerSchema = z.object({
-  intent: z.enum(['search', 'progress', 'fee', 'next', 'explain', 'human', 'greeting', 'thanks', 'other']),
+  intent: z.enum(['search', 'progress', 'fee', 'next', 'explain', 'app', 'human', 'greeting', 'thanks', 'other']),
   query: z.string().max(200).nullable().optional(),
   category: z.enum(['tech-data', 'design', 'business', 'communication', 'career', 'finance', 'engineering']).nullable().optional(),
   level: z.enum(['beginner', 'intermediate', 'advanced']).nullable().optional(),
@@ -115,6 +118,7 @@ function nextStep(courses: Course[], state: ServerLearnerState): { courseId: str
 
 const courseFact = (c: Course) => ({
   title: c.title,
+  availability: isCourseComingSoon(c) ? 'coming soon; enrolment is not open' : 'available',
   level: c.level,
   weeks: c.durationWeeks,
   priceNaira: c.priceNaira,
@@ -196,7 +200,7 @@ export async function answerAssistant(userId: string, input: z.infer<typeof assi
       if (!found.courses.length && q.q) found = await searchCourses({ ...q, q: undefined });
       facts = { request: q, relaxed: found.relaxed, matches: found.total, courses: found.courses.map(courseFact) };
       if (found.courses.length) cards = [{ type: 'courses', courseIds: found.courses.map((c) => c.id) }];
-      suggestions = found.courses.length ? ['cost', 'free'] : ['human'];
+      suggestions = found.courses.length ? ['cost', 'free'] : ['free'];
       break;
     }
     case 'fee': {
@@ -206,9 +210,10 @@ export async function answerAssistant(userId: string, input: z.infer<typeof assi
         suggestions = ['findData'];
         break;
       }
-      const plan = c.priceNaira > 0 && c.instalmentsAvailable ? planFor(c.priceNaira * 100, 'instalments') : null;
+      const plan = !isCourseComingSoon(c) && c.priceNaira > 0 && c.instalmentsAvailable ? planFor(c.priceNaira * 100, 'instalments') : null;
       facts = {
         course: c.title,
+        availability: isCourseComingSoon(c) ? 'coming soon; enrolment and payments are not open' : 'available',
         priceNaira: c.priceNaira,
         free: c.priceNaira === 0,
         extraCharges: 0,
@@ -267,19 +272,48 @@ export async function answerAssistant(userId: string, input: z.infer<typeof assi
         provider: tutor.provider,
       };
     }
+    case 'app': {
+      // How to use Lumen: answered only from the app guide, with a button to the page that does it.
+      const help = await generate({
+        userId,
+        feature: 'assistant.app',
+        promptVersion: ASSISTANT_APP_HELP.version,
+        system: ASSISTANT_APP_HELP.system(input.language, APP_PAGES),
+        messages: [...history.slice(-4), { role: 'user', content: `GUIDE: ${JSON.stringify(appGuide({ email: Boolean(env().RESEND_API_KEY) }))}\n\nQUESTION: ${input.message}` }],
+        schema: z.object({ reply: z.string().min(1), path: z.string().nullable().optional() }),
+        maxTokens: 300,
+        temperature: 0.2,
+      });
+      const path = APP_PAGES.find((p) => p === help.data.path);
+      const pageCards: Card[] = path ? [{ type: 'page', path }] : [];
+      await saveExchange(conversationId, input.message, help.data.reply, { cards: pageCards, provider: help.provider, model: help.model });
+      return { text: help.data.reply, cards: pageCards, suggestions: [], conversationId, grounded: true, provider: help.provider };
+    }
+    case 'other': {
+      // Anything beyond Lumen: a general answer, labelled in the UI as not from Lumen's records.
+      const general = await generate({
+        userId,
+        feature: 'assistant.general',
+        promptVersion: ASSISTANT_GENERAL.version,
+        system: ASSISTANT_GENERAL.system(input.language),
+        messages: [...history.slice(-6), { role: 'user', content: input.message }],
+        maxTokens: 450,
+        temperature: 0.5,
+      });
+      const text = general.data.trim();
+      await saveExchange(conversationId, input.message, text, { provider: general.provider, model: general.model });
+      return { text, cards: [], suggestions: ['findData', 'next'], conversationId, grounded: false, provider: general.provider };
+    }
     case 'human':
-      facts = { handoff: true };
-      cards = [{ type: 'handoff' }];
+      // Lumen has no human advisors: say so plainly and offer what the assistant can do.
+      facts = { humanAdvisors: false, assistantCanHelpWith: ['finding courses', 'fees and instalments', 'your progress', 'what to do next', 'how to use Lumen', 'general questions'] };
+      suggestions = ['findData', 'progress', 'next'];
       break;
     case 'greeting':
     case 'thanks':
       facts = { smallTalk: r.intent };
       suggestions = ['findData', 'progress', 'next'];
       break;
-    default:
-      facts = { understood: false };
-      cards = [{ type: 'handoff' }];
-      suggestions = ['findData', 'progress', 'cost'];
   }
 
   const reply = await generate({

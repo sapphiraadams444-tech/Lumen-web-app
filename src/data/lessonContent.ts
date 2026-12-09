@@ -1,5 +1,7 @@
 import type { Course, Lesson, Module } from './types';
 import type { LessonPackage, QuizQuestion, ReadingContent } from '../shared/lessonPackage';
+import { LESSON_MEDIA } from './lessonMedia';
+import { FREE_LESSON_NOTES } from './freeLessonNotes';
 
 export type { QuizQuestion, ReadingContent };
 
@@ -122,12 +124,15 @@ export function transcriptFor(course: Course, lesson: Lesson): string[] {
  */
 export function generatedPackage(course: Course, module: Module, lesson: Lesson): LessonPackage {
   const lessonKey = `${module.id}/${lesson.id}`;
+  const contentKey = `${course.id}:${lessonKey}`;
+  const media = LESSON_MEDIA[contentKey];
   return {
     courseId: course.id,
     lessonKey,
-    contentVersion: 1,
+    contentVersion: FREE_LESSON_NOTES[contentKey] ? 2 : 1,
     reading: lesson.type === 'reading' ? readingFor(course, module, lesson) : undefined,
-    transcript: lesson.type === 'video' ? transcriptFor(course, lesson) : undefined,
+    transcript: lesson.type === 'video' ? FREE_LESSON_NOTES[contentKey] ?? transcriptFor(course, lesson) : undefined,
+    ...(media ? { mediaUrl: media.url, mediaSource: media.source } : {}),
     quiz: lesson.type === 'quiz' ? quizFor(course, module, lesson) : undefined,
     capabilities: { worksOffline: true, needsInternet: lesson.type === 'video' ? ['videoStream'] : [] },
   };

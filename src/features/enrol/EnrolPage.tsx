@@ -29,6 +29,7 @@ import { CourseThumbnail } from '../../components/course/CourseThumbnail';
 import { NotFound } from '../errors/pages';
 import { getCategory } from '../../data/categories';
 import { getCourse, lessonCount } from '../../data/courses';
+import { isCourseComingSoon } from '../../shared/courseAvailability';
 import type { Course } from '../../data/types';
 import type { PaymentMethod } from '../../data/seed';
 import { splitInstalments, useFormat } from '../../i18n/format';
@@ -727,6 +728,9 @@ export default function EnrolPage() {
   const enrolment = state.enrolments[course.id];
   const enrolled = !!enrolment;
   const free = course.priceNaira === 0;
+
+  // Direct enrol/payment URLs must respect the same release policy as course cards.
+  if (isCourseComingSoon(course)) return <Navigate to={`/courses/${course.id}`} replace />;
 
   if (step === 'success') {
     return enrolled ? <SuccessStep course={course} /> : <Navigate to={`/enrol/${course.id}/confirm`} replace />;

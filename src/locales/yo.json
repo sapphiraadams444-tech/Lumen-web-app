@@ -3,7 +3,15 @@
   "common": {
     "skipToContent": "Fò lọ sí àkóónú pàtàkì",
     "stepOf": "Ìgbésẹ̀ {{current}} nínú {{total}}",
-    "stepOfNamed": "{{step}} · {{name}}"
+    "stepOfNamed": "{{step}} · {{name}}",
+    "loading": "Ó ń ṣí…",
+    "close": "Pa á dé",
+    "dismiss": "Yọ ọ́ kúrò",
+    "on": "Ó ń ṣiṣẹ́",
+    "completed": "(ó ti parí)",
+    "removeFilter": "Yọ àlẹ̀mọ́ kúrò: {{label}}",
+    "progressSteps": "Ìlọsíwájú",
+    "cancel": "Fagilé"
   },
   "nav": {
     "label": "Àkójọ pàtàkì",
@@ -24,8 +32,13 @@
       "learning": "Ẹ̀kọ́",
       "achievements": "Àmì-ẹ̀yẹ",
       "profile": "Profaili",
-      "downloads": "Ìgbàsílẹ̀"
-    }
+      "downloads": "Ìgbàsílẹ̀",
+      "labs": "Ìdánrawò",
+      "more": "Síi"
+    },
+    "viewProfile": "Wo àkọsílẹ̀ rẹ",
+    "labs": "Ibi ìdánrawò",
+    "moreTitle": "Síi"
   },
   "header": {
     "searchPlaceholder": "Wá àwọn kọ́ọ̀sì"
@@ -66,14 +79,45 @@
       "cv": "Kọ CV",
       "budget": "Ìṣètò ìnáwó",
       "freeCert": "Ọ̀fẹ́ pẹ̀lú ìwé-ẹ̀rí"
+    },
+    "categories": "Wo nípa ẹ̀ka",
+    "rows": {
+      "recommended": "Àwọn tí a dámọ̀ràn fún ọ",
+      "recommendedBecause": "Nítorí pé o yan {{interests}}",
+      "recommendedPopular": "Ó gbajúmọ̀ láàrin àwọn akẹ́kọ̀ọ́ bíi tìrẹ",
+      "free": "Àwọn kọ́ọ̀sì ọ̀fẹ́",
+      "freeSubtitle": "Bẹ̀rẹ̀ lónìí láìsan kọ́bọ̀",
+      "seeAll": "Wo gbogbo rẹ̀"
+    },
+    "courseCount_other": "kọ́ọ̀sì {{count}}",
+    "allCourses": "Gbogbo kọ́ọ̀sì",
+    "continue": {
+      "title": "{{course}} · Ẹ̀kọ́ {{number}}: {{lesson}}",
+      "meta": "{{remaining}} · nǹkan bí ìṣẹ́jú {{minutes}}",
+      "resume": "Tẹ̀síwájú",
+      "mobileTitle": "Tẹ̀síwájú pẹ̀lú {{course}}"
     }
   },
   "continue": {
-    "cta": "Tẹ̀síwájú ẹ̀kọ́"
+    "cta": "Tẹ̀síwájú ẹ̀kọ́",
+    "eyebrow": "Tẹ̀síwájú láti ibi tí o dúró sí",
+    "lesson": "Ẹ̀kọ́ {{number}}: {{title}} · ìṣẹ́jú {{minutes}}",
+    "progressLabel": "Ìlọsíwájú {{course}}",
+    "synced": {
+      "laptop": "Ìgbà ìkẹyìn tí o kà á wà lórí kọ̀ǹpútà rẹ · ó ṣe déédé ní ìṣẹ́jú 2 sẹ́yìn",
+      "phone": "Ìgbà ìkẹyìn tí o kà á wà lórí fóònù rẹ · ó ṣe déédé ní ìṣẹ́jú 2 sẹ́yìn"
+    }
   },
   "progress": {
     "modulesDone": "O ti parí módù {{done}} nínú {{total}}",
-    "toCertificate_other": "Módù {{count}} ló kù kí o tó gba ìwé-ẹ̀rí rẹ"
+    "toCertificate_other": "Módù {{count}} ló kù kí o tó gba ìwé-ẹ̀rí rẹ",
+    "fraction": "{{done}}/{{total}}",
+    "modulesUnit_other": "módù",
+    "leftWithTime_other": "Módù {{count}} ló kù · nǹkan bí ìṣẹ́jú {{minutes}}",
+    "complete": "Gbogbo rẹ̀ ti parí. Ìwé-ẹ̀rí rẹ ti ṣetán.",
+    "hoursOf": "wákàtí {{done}} nínú {{total}}",
+    "summaryLine": "{{done}} · {{left}}",
+    "upNext": "Èyí tó kàn"
   },
   "dashboard": {
     "hero": {
@@ -85,6 +129,69 @@
         "laptop": "o kẹ́kọ̀ọ́ kẹ́yìn lórí kọ̀ǹpútà rẹ",
         "phone": "o kẹ́kọ̀ọ́ kẹ́yìn lórí fóònù rẹ"
       }
+    },
+    "statsLabel": "Ọ̀sẹ̀ rẹ",
+    "coursesLabel": "Àwọn kọ́ọ̀sì rẹ",
+    "certificateReady": "Ìwé-ẹ̀rí ti ṣetán",
+    "empty": {
+      "title": "O kò tíì bẹ̀rẹ̀ kọ́ọ̀sì kankan",
+      "body": "Yan kọ́ọ̀sì ọ̀fẹ́ kan kí o sì bẹ̀rẹ̀ láàrin ìṣẹ́jú kan. Ìlọsíwájú rẹ yóò hàn níbí.",
+      "action": "Wá kọ́ọ̀sì"
+    },
+    "noneInProgress": {
+      "title": "Kò sí nǹkan tó ń lọ lọ́wọ́",
+      "body": "Bẹ̀rẹ̀ kọ́ọ̀sì tuntun, yóò sì hàn níbí."
+    },
+    "noneCompleted": {
+      "title": "Kò sí kọ́ọ̀sì tí o ti parí síbẹ̀",
+      "body": "Parí kọ́ọ̀sì àkọ́kọ́ rẹ láti gba ìwé-ẹ̀rí. O ti sún mọ́ ọn ju bí o ṣe rò lọ."
+    },
+    "goal": {
+      "title": "Àfojúsùn ọ̀sẹ̀",
+      "reached": "O ti dé àfojúsùn rẹ. O ṣeun púpọ̀!",
+      "toGo": "Wákàtí {{hours}} ló kù ní ọ̀sẹ̀ yìí.",
+      "none": "Àfojúsùn kékeré lọ́sẹ̀ ń ràn ọ́ lọ́wọ́ láti máa tẹ̀síwájú.",
+      "set": "Ṣètò àfojúsùn ọ̀sẹ̀",
+      "big": "wákàtí {{done}} nínú {{total}}"
+    },
+    "streak": {
+      "title": "Ọjọ́ tí o kà léraléra",
+      "days_other": "Ọjọ́ {{count}} léraléra",
+      "doneToday": "O ti kà lónìí. Ó dìgbà ọ̀la!",
+      "keepItGoing": "Parí ẹ̀kọ́ kan lónìí kí o má bàa já a.",
+      "big_other": "ọjọ́ {{count}}"
+    },
+    "data": {
+      "mb": "{{mb}} MB",
+      "offHint": "Ipò Lite máa ń ṣe ohùn dípò fídíò, ó sì ń fi àwọn àwòrán pamọ́, èyí ń fi tó ìdá 85% dátà rẹ pamọ́.",
+      "titleWeek": "Dátà tí a fi pamọ́ ní ọ̀sẹ̀ yìí"
+    },
+    "deadlines": {
+      "title": "Àwọn ọjọ́ ìparí tó ń bọ̀",
+      "none": "Kò sí ọjọ́ ìparí báyìí. Kọ́ ẹ̀kọ́ bí ó ti wù ọ́.",
+      "today": "Ó yẹ lónìí",
+      "inDays_other": "Ó yẹ ní ọjọ́ {{count}}",
+      "line": "{{course}} · {{when}} · ìṣẹ́jú {{minutes}}",
+      "dueToday": "ó yẹ lónìí",
+      "dueIn_other": "ó yẹ ní ọjọ́ {{count}}",
+      "nothingElse": "Kò sí nǹkan míì tó yẹ. Kọ́ ẹ̀kọ́ bí ó ti wù ọ́."
+    },
+    "next": {
+      "title": "Ìgbésẹ̀ tó kàn tí a dámọ̀ràn",
+      "deadline": "Ọjọ́ ìparí \"{{lesson}}\" ni {{date}} (ìṣẹ́jú {{minutes}}).",
+      "deadlineAction": "Ṣe é báyìí",
+      "goal": "Wákàtí {{hours}} ló kù lórí àfojúsùn ọ̀sẹ̀ rẹ. Ẹ̀kọ́ kúkúrú nínú {{course}} yóò mú ọ sún mọ́ ọn.",
+      "goalAction": "Bẹ̀rẹ̀ ẹ̀kọ́ kúkúrú",
+      "explore": "O wà lójú ọ̀nà ní ọ̀sẹ̀ yìí. Wá kọ́ọ̀sì tó kàn nígbà tí agbára rẹ ṣì wà lókè.",
+      "exploreAction": "Ṣàwárí àwọn kọ́ọ̀sì"
+    },
+    "findNew": "Wá kọ́ọ̀sì tuntun",
+    "row": {
+      "meta": "{{category}} · módù {{done}} nínú {{total}} · {{left}}",
+      "left_other": "{{count}} ló kù, nǹkan bí {{duration}}",
+      "completed": "{{category}} · ó parí ní {{date}}",
+      "resume": "Tẹ̀síwájú",
+      "view": "Wò ó"
     }
   },
   "onboarding": {
@@ -144,6 +251,179 @@
       "courses_other": "Kọ́ọ̀sì {{count}}",
       "free": "Bẹ̀rẹ̀ lọ́fẹ̀ẹ́",
       "offline": "Ó ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì"
+    }
+  },
+  "offline": {
+    "title": "O kò sí lórí íńtánẹ́ẹ̀tì.",
+    "body": "Àwọn ẹ̀kọ́ tí o ti gbà sílẹ̀ ṣì ń ṣiṣẹ́.",
+    "action": "Lọ sí àwọn ìgbàsílẹ̀ mi",
+    "nothingDownloaded": {
+      "title": "O kò tíì gba nǹkan sílẹ̀",
+      "body": "Nígbà tí íńtánẹ́ẹ̀tì bá padà, tẹ \"Gbà sílẹ̀\" lórí ẹ̀kọ́ èyíkéyìí láti kà á láìlo dátà.",
+      "action": "Wo àwọn kọ́ọ̀sì mi"
+    },
+    "page": {
+      "title": "Ojú-ìwé yìí nílò íńtánẹ́ẹ̀tì",
+      "body": "Yóò ṣí nígbà tí íńtánẹ́ẹ̀tì bá padà. Àwọn ẹ̀kọ́ tí o ti gbà sílẹ̀ ṣì ń ṣiṣẹ́ báyìí.",
+      "exploreTitle": "Ìwádìí nílò íńtánẹ́ẹ̀tì",
+      "courseTitle": "Ojú-ìwé kọ́ọ̀sì yìí nílò íńtánẹ́ẹ̀tì"
+    },
+    "bodyDownloads": "Àwọn ẹ̀kọ́ tí o ti gbà sílẹ̀ ṣì ń ṣiṣẹ́. Ìlọsíwájú rẹ yóò ṣe déédé nígbà tí íńtánẹ́ẹ̀tì bá padà."
+  },
+  "course": {
+    "level": {
+      "beginner": "Olùbẹ̀rẹ̀",
+      "intermediate": "Àárín",
+      "advanced": "Onímọ̀"
+    },
+    "weeks_other": "ọ̀sẹ̀ {{count}}",
+    "free": "Ọ̀fẹ́",
+    "certificate": "Ìwé-ẹ̀rí",
+    "ratingLabel_other": "Ìdíyelé {{rating}} nínú 5 láti inú àtúnyẹ̀wò {{formattedCount}}",
+    "reviewCountShort": "({{value}})",
+    "instalmentsFrom": "tàbí 3 × {{amount}}",
+    "module": {
+      "week": "Ọ̀sẹ̀ {{week}}",
+      "summary_other": "ẹ̀kọ́ {{count}} · {{duration}}",
+      "done": "Ó ti parí",
+      "preview": "Wò ó lọ́fẹ̀ẹ́",
+      "previewAria": "Wo \"{{lesson}}\" lọ́fẹ̀ẹ́",
+      "previewNote": " · ẹ̀kọ́ àkọ́kọ́ jẹ́ ọ̀fẹ́ láti wò",
+      "locked": "Ó wà ní títì títí o fi forúkọsílẹ̀"
+    },
+    "lessonType": {
+      "video": "Fídíò",
+      "reading": "Kíkà",
+      "quiz": "Ìdánwò"
+    },
+    "hoursShort_other": "wákàtí {{count}}",
+    "comingSoon": "Ó ń bọ̀ láìpẹ́",
+    "comingSoonNote": "A ń pèsè kọ́ọ̀sì yìí. Wo kọ́ọ̀sì ọ̀fẹ́ bí o ṣe ń dúró.",
+    "videoComingSoon": "Fídíò ń bọ̀ láìpẹ́"
+  },
+  "categories": {
+    "tech-data": "Ìmọ̀ ẹ̀rọ àti Dátà",
+    "design": "Àpẹẹrẹ",
+    "business": "Òwò",
+    "communication": "Ìbánisọ̀rọ̀ àti Kíkọ",
+    "career": "Ọgbọ́n Iṣẹ́",
+    "finance": "Owó Ara Ẹni",
+    "engineering": "Ìmọ̀ Ẹ̀rọ"
+  },
+  "categoriesShort": {
+    "tech-data": "Ẹ̀rọ àti Dátà",
+    "design": "Àpẹẹrẹ",
+    "business": "Òwò",
+    "communication": "Kíkọ",
+    "career": "Iṣẹ́",
+    "finance": "Owó",
+    "engineering": "Ìmọ̀ Ẹ̀rọ"
+  },
+  "explore": {
+    "empty": {
+      "title": "Kò sí kọ́ọ̀sì tó báramu síbẹ̀",
+      "body": "Gbìyànjú láti yọ àlẹ̀mọ́ kan kúrò tàbí wá ohun tó kúrú, bíi \"dátà\".",
+      "action": "Pa gbogbo àlẹ̀mọ́ rẹ́",
+      "titleQuery": "Kò sí kọ́ọ̀sì tó bá \"{{query}}\" mu síbẹ̀",
+      "popular": "Àwọn tó gbajúmọ̀ báyìí"
+    },
+    "title": "Ṣàwárí àwọn kọ́ọ̀sì",
+    "search": {
+      "label": "Wá àwọn kọ́ọ̀sì",
+      "placeholder": "Wá nípa kókó, ọgbọ́n tàbí iṣẹ́",
+      "clear": "Pa ìwádìí rẹ́"
+    },
+    "resultsHeading": "Àbájáde",
+    "count_other": "kọ́ọ̀sì {{count}}",
+    "clearAll": "Pa gbogbo rẹ̀ rẹ́",
+    "sort": {
+      "label": "Tò ó",
+      "relevance": "Èyí tó báramu jù",
+      "popular": "Èyí tó gbajúmọ̀ jù",
+      "newest": "Èyí tó jẹ́ tuntun jù",
+      "price": "Iye owó: láti kékeré sí ńlá",
+      "shortest": "Èyí tó kúrú jù lákọ̀ọ́kọ́"
+    },
+    "filters": {
+      "title": "Àwọn àlẹ̀mọ́",
+      "button": "Àwọn àlẹ̀mọ́",
+      "buttonCount": "Àwọn àlẹ̀mọ́ ({{count}})",
+      "show_other": "Fi kọ́ọ̀sì {{count}} hàn",
+      "category": "Ẹ̀ka",
+      "level": "Ìpele",
+      "duration": "Gígùn àkókò",
+      "durationShort": "Títí dé ọ̀sẹ̀ 2",
+      "durationMedium": "Ọ̀sẹ̀ 3–4",
+      "durationLong": "Ọ̀sẹ̀ 5 tàbí jù bẹ́ẹ̀ lọ",
+      "free": "Ọ̀fẹ́",
+      "paid": "Ti owó",
+      "price": "Iye owó",
+      "priceUnder": "Kò tó {{amount}}",
+      "certificate": "Ìwé-ẹ̀rí",
+      "withCertificate": "Ó ń fúnni ní ìwé-ẹ̀rí"
+    },
+    "countFor_other": "kọ́ọ̀sì {{count}} fún “{{query}}”",
+    "askPrompt": "O kò dá ọ lójú èwo? Bi Lumen ní nǹkan bíi “kọ́ọ̀sì dátà fún olùbẹ̀rẹ̀ tí kò tó ọ̀sẹ̀ 4”."
+  },
+  "errors": {
+    "retry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+    "network": {
+      "title": "A kò lè dé ọ̀dọ̀ Lumen",
+      "body": "Ìsopọ̀ rẹ já. A ti fi ìlọsíwájú rẹ pamọ́, nítorí náà gbìyànjú lẹ́ẹ̀kan sí i nígbà tí o bá ṣetán.",
+      "downloads": "Ṣí àwọn ìgbàsílẹ̀ mi"
+    },
+    "generic": {
+      "title": "Nǹkan kan ṣẹlẹ̀ tí kò tọ́",
+      "body": "Ojú-ìwé yìí kò ṣí dáadáa. Gbígbìyànjú lẹ́ẹ̀kan sí i sábà máa ń yanjú rẹ̀."
+    },
+    "notFound": {
+      "title": "A kò rí ojú-ìwé yẹn",
+      "body": "Ó ṣeé ṣe kí ìjápọ̀ náà ti gbó tàbí kí a ti kọ ọ́ ní àṣìṣe. Jẹ́ ká dá ọ padà sí ọ̀nà.",
+      "action": "Lọ sí ojú-ìwé àkọ́kọ́"
+    }
+  },
+  "duration": {
+    "minutes_other": "ìṣẹ́jú {{count}}",
+    "hours_other": "wákàtí {{count}}",
+    "hoursMinutes": "wákàtí {{hours}} ìṣẹ́jú {{minutes}}",
+    "minutesShort": "{{count}}ìṣ"
+  },
+  "titles": {
+    "pattern": "{{page}} · Lumen",
+    "landing": "Kọ́ ẹ̀kọ́ kíákíá, kódà lórí 3G",
+    "login": "Wọlé",
+    "signup": "Ṣẹ̀dá àkáǹtì rẹ",
+    "onboarding": "Bẹ̀rẹ̀",
+    "home": "Ilé",
+    "explore": "Ṣàwárí àwọn kọ́ọ̀sì",
+    "course": "Àlàyé kọ́ọ̀sì",
+    "enrol": "Forúkọsílẹ̀",
+    "lesson": "Ẹ̀kọ́",
+    "progress": "Ìlọsíwájú kọ́ọ̀sì",
+    "complete": "Kọ́ọ̀sì ti parí",
+    "learning": "Ẹ̀kọ́ mi",
+    "achievements": "Àwọn àṣeyọrí",
+    "certificate": "Ìwé-ẹ̀rí",
+    "profile": "Àkọsílẹ̀ àti ètò",
+    "help": "Ibùdó ìrànlọ́wọ́",
+    "styleguide": "Ètò àpẹẹrẹ",
+    "notFound": "A kò rí ojú-ìwé náà",
+    "downloads": "Àwọn ìgbàsílẹ̀",
+    "labs": "Ibi ìdánrawò",
+    "studio": "Sítúdíò Ẹ̀kọ́",
+    "worlds": "Àwọn Ayé Ẹ̀kọ́",
+    "teach": "Kọ́ ọ padà",
+    "paths": "Àwọn ọ̀nà ẹ̀kọ́",
+    "memory": "Àkọsílẹ̀ ẹ̀kọ́ rẹ",
+    "groups": "Àwọn ẹgbẹ́ ìkẹ́kọ̀ọ́",
+    "admin": "Ìṣàkóso",
+    "verify": "Ṣàyẹ̀wò ìwé-ẹ̀rí"
+  },
+  "lesson": {
+    "videoNotes": "Àwọn àkọsílẹ̀ ẹ̀kọ́",
+    "generatedVideo": "Fídíò ẹ̀kọ́ tí AI ṣe · Gemini Notebook",
+    "player": {
+      "pending": "Fídíò ń bọ̀ láìpẹ́ · {{minutes}}. O lè ka àwọn àkọsílẹ̀ ẹ̀kọ́ ní ìsàlẹ̀."
     }
   }
 }

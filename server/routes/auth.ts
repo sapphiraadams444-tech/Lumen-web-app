@@ -107,6 +107,8 @@ export const auth = new Hono<AppEnv>()
   })
   .post('/password', async (c) => {
     const user = requireUser(c);
+    // Guessing the current password from a stolen session: a handful of tries per 15 minutes.
+    await rateLimit(`password:${user.id}`, 5, 900);
     const body = await parseBody(c, z.object({ current: z.string().max(200), next: password }));
     const d = await db();
     const [u] = await d.select().from(schema.users).where(eq(schema.users.id, user.id));

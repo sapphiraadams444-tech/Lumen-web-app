@@ -20,9 +20,12 @@ export type AssistantCard =
   | { type: 'next'; courseId: string; lessonKey: string }
   | { type: 'enrolConfirm'; courseId: string }
   | { type: 'enrolled'; courseId: string }
+  /** A Lumen page that answers a "how do I…" question (the server only sends paths from its app guide). */
+  | { type: 'page'; path: string }
+  /** Retired (Lumen has no human advisors): kept so older saved chats still load; renders nothing. */
   | { type: 'handoff' };
 
-export type PromptId = 'findData' | 'progress' | 'cost' | 'next' | 'free' | 'human';
+export type PromptId = 'findData' | 'progress' | 'cost' | 'next' | 'free';
 
 export interface ChatMessage {
   id: string;
@@ -36,6 +39,8 @@ export interface ChatMessage {
   source?: 'ai' | 'local';
   /** AI answers: false when it is a general explanation rather than facts from Lumen's records. */
   grounded?: boolean;
+  /** On-device answers given while online: why the AI didn't answer (busy, the learner's limit, or down). */
+  aiUnavailable?: { reason: 'busy' | 'limit' | 'down'; retryAfterSeconds?: number };
 }
 
 export interface AssistantContext {

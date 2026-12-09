@@ -2,7 +2,7 @@ import { useId, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Award, CheckCircle2, Clock, Compass, Download, Star } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
-import { ButtonLink } from '../../components/ui/Button';
+import { Button, ButtonLink } from '../../components/ui/Button';
 import { Avatar } from '../../components/ui/Avatar';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { SegmentedProgress } from '../../components/ui/ProgressBar';
@@ -21,12 +21,14 @@ import { allLessons, courseProgress } from '../../lib/progress';
 import { lessonPath } from '../../lib/recommend';
 import { cn } from '../../lib/cn';
 import { usePublishHeight } from '../../hooks/usePublishHeight';
+import { isCourseComingSoon } from '../../shared/courseAvailability';
 
 /** The single enrol/continue action for this course, used by the enrol card and the sticky bar. */
 function useCourseAction(course: Course) {
   const { t } = useTranslation();
   const { state } = useLearner();
   const enrolment = state.enrolments[course.id];
+  if (isCourseComingSoon(course)) return { to: null, label: t('course.comingSoon'), progress: null };
   if (!enrolment) {
     return { to: `/enrol/${course.id}`, label: course.priceNaira === 0 ? t('courseDetails.cta.enrolFree') : t('courseDetails.cta.enrol'), progress: null };
   }
@@ -40,6 +42,7 @@ function Fee({ course, size = 'lg' }: { course: Course; size?: 'lg' | 'sm' }) {
   const { t } = useTranslation();
   const f = useFormat();
   const big = size === 'lg' ? 'font-display text-3xl font-extrabold tracking-tight' : 'font-display text-xl font-extrabold';
+  if (isCourseComingSoon(course)) return <p className={big}>{t('course.comingSoon')}</p>;
   if (course.priceNaira === 0) {
     return (
       <p className="flex flex-wrap items-baseline gap-x-2">
@@ -94,11 +97,13 @@ function EnrolCard({ course }: { course: Course }) {
           <Fee course={course} />
         </div>
       )}
-      <ButtonLink to={action.to} variant="primary" size="lg" fullWidth iconEnd={ArrowRight}>
-        {action.label}
-      </ButtonLink>
+      {action.to ? (
+        <ButtonLink to={action.to} variant="primary" size="lg" fullWidth iconEnd={ArrowRight}>{action.label}</ButtonLink>
+      ) : (
+        <Button disabled size="lg" fullWidth>{action.label}</Button>
+      )}
       {!action.progress && (
-        <p className="text-sm text-ink-muted">{free ? t('courseDetails.freeNote') : t('courseDetails.paidNote')}</p>
+        <p className="text-sm text-ink-muted">{isCourseComingSoon(course) ? t('course.comingSoonNote') : free ? t('courseDetails.freeNote') : t('courseDetails.paidNote')}</p>
       )}
       <ul className="flex flex-col gap-2 border-t border-line pt-4">
         {items.map(({ icon: Icon, text }) => (
@@ -150,9 +155,11 @@ function StickyEnrolBar({ course }: { course: Course }) {
             </>
           )}
         </div>
-        <ButtonLink to={action.to} variant="primary" iconEnd={ArrowRight} className="shrink-0">
-          {action.label}
-        </ButtonLink>
+        {action.to ? (
+          <ButtonLink to={action.to} variant="primary" iconEnd={ArrowRight} className="shrink-0">{action.label}</ButtonLink>
+        ) : (
+          <Button disabled className="shrink-0">{action.label}</Button>
+        )}
       </div>
     </div>
   );
@@ -297,7 +304,8 @@ export default function CourseDetailsPage() {
                   <ModuleList
                     course={course}
                     completed={enrolment?.completedLessons}
-                    previewHref={!enrolment && firstLesson ? lessonPath(course.id, firstLesson) : undefined}
+                    previewHref={!isCourseComingSoon(course) && !enrolment && firstLesson ? lessonPath(course.id, firstLesson) : undefined}
+                    locked={!enrolment && course.priceNaira > 0}
                   />
                 </Tile>
 

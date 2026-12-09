@@ -3,7 +3,15 @@
   "common": {
     "skipToContent": "Tsallaka zuwa babban abin ciki",
     "stepOf": "Mataki {{current}} cikin {{total}}",
-    "stepOfNamed": "{{step}} · {{name}}"
+    "stepOfNamed": "{{step}} · {{name}}",
+    "loading": "Ana lodawa…",
+    "close": "Rufe",
+    "dismiss": "Watsar",
+    "on": "A kunne",
+    "completed": "(an kammala)",
+    "removeFilter": "Cire tacewa: {{label}}",
+    "progressSteps": "Ci gaba",
+    "cancel": "Soke"
   },
   "nav": {
     "label": "Babban menu",
@@ -24,8 +32,13 @@
       "learning": "Karatu",
       "achievements": "Nasarori",
       "profile": "Bayanai",
-      "downloads": "Saukewa"
-    }
+      "downloads": "Saukewa",
+      "labs": "Gwaje-gwaje",
+      "more": "Ƙari"
+    },
+    "viewProfile": "Duba bayananka",
+    "labs": "Wuraren gwaji",
+    "moreTitle": "Ƙari"
   },
   "header": {
     "searchPlaceholder": "Nemi kwasa-kwasai"
@@ -66,15 +79,49 @@
       "cv": "Rubuta CV",
       "budget": "Kasafin kuɗi",
       "freeCert": "Kyauta tare da satifiket"
+    },
+    "categories": "Bincika ta rukuni",
+    "rows": {
+      "recommended": "An ba da shawara gare ka",
+      "recommendedBecause": "Saboda ka zaɓi {{interests}}",
+      "recommendedPopular": "Masu farin jini a wajen ɗalibai kamarka",
+      "free": "Kwasa-kwasai kyauta",
+      "freeSubtitle": "Fara yau ba tare da biyan ko sisi ba",
+      "seeAll": "Duba duka"
+    },
+    "courseCount_one": "kwas {{count}}",
+    "courseCount_other": "kwasa-kwasai {{count}}",
+    "allCourses": "Duk kwasa-kwasai",
+    "continue": {
+      "title": "{{course}} · Darasi {{number}}: {{lesson}}",
+      "meta": "{{remaining}} · kusan minti {{minutes}}",
+      "resume": "Ci gaba",
+      "mobileTitle": "Ci gaba da {{course}}"
     }
   },
   "continue": {
-    "cta": "Ci gaba da darasi"
+    "cta": "Ci gaba da darasi",
+    "eyebrow": "Ci gaba daga inda ka tsaya",
+    "lesson": "Darasi {{number}}: {{title}} · minti {{minutes}}",
+    "progressLabel": "Ci gaban {{course}}",
+    "synced": {
+      "laptop": "Karatu na ƙarshe a kwamfutarka · an daidaita minti 2 da suka wuce",
+      "phone": "Karatu na ƙarshe a wayarka · an daidaita minti 2 da suka wuce"
+    }
   },
   "progress": {
     "modulesDone": "An gama sashe {{done}} cikin {{total}}",
     "toCertificate_one": "Saura sashe {{count}} zuwa satifiket ɗinku",
-    "toCertificate_other": "Saura sassa {{count}} zuwa satifiket ɗinku"
+    "toCertificate_other": "Saura sassa {{count}} zuwa satifiket ɗinku",
+    "fraction": "{{done}}/{{total}}",
+    "modulesUnit_one": "sashe",
+    "modulesUnit_other": "sassa",
+    "leftWithTime_one": "Saura sashe {{count}} · kusan minti {{minutes}}",
+    "leftWithTime_other": "Saura sassa {{count}} · kusan minti {{minutes}}",
+    "complete": "An gama duka. Satifiket ɗinka ya shirya.",
+    "hoursOf": "awa {{done}} cikin {{total}}",
+    "summaryLine": "{{done}} · {{left}}",
+    "upNext": "Na gaba"
   },
   "dashboard": {
     "hero": {
@@ -86,6 +133,74 @@
         "laptop": "karatun ƙarshe a kwamfutarku",
         "phone": "karatun ƙarshe a wayarku"
       }
+    },
+    "statsLabel": "Makonka",
+    "coursesLabel": "Kwasa-kwasanka",
+    "certificateReady": "Satifiket ya shirya",
+    "empty": {
+      "title": "Ba ka fara wani kwas ba tukuna",
+      "body": "Zaɓi kwas kyauta ka fara cikin ƙasa da minti ɗaya. Ci gabanka zai bayyana a nan.",
+      "action": "Nemi kwas"
+    },
+    "noneInProgress": {
+      "title": "Babu abin da ke gudana",
+      "body": "Fara sabon kwas kuma zai bayyana a nan."
+    },
+    "noneCompleted": {
+      "title": "Babu kwas da aka gama tukuna",
+      "body": "Gama kwas ɗinka na farko don samun satifiket. Ka fi kusa fiye da yadda kake tsammani."
+    },
+    "goal": {
+      "title": "Burin mako",
+      "reached": "An cimma buri. Madalla!",
+      "toGo": "Saura awoyi {{hours}} a wannan makon.",
+      "none": "Ƙaramin burin mako yana taimaka maka ka ci gaba.",
+      "set": "Saita burin mako",
+      "big": "awa {{done}} cikin {{total}}"
+    },
+    "streak": {
+      "title": "Jere",
+      "days_one": "Jeren kwana {{count}}",
+      "days_other": "Jeren kwanaki {{count}}",
+      "doneToday": "Ka yi karatu yau. Sai gobe!",
+      "keepItGoing": "Gama darasi ɗaya yau don ci gaba da jeren.",
+      "big_one": "kwana {{count}}",
+      "big_other": "kwanaki {{count}}"
+    },
+    "data": {
+      "mb": "{{mb}} MB",
+      "offHint": "Yanayin Lite yana kunna sauti maimakon bidiyo kuma yana ɓoye hotuna, yana adana har kashi 85% na data ɗinka.",
+      "titleWeek": "Data da aka adana a wannan makon"
+    },
+    "deadlines": {
+      "title": "Wa'adin da ke tafe",
+      "none": "Babu wa'adi yanzu. Yi karatu a yadda ya dace da kai.",
+      "today": "Wa'adi yau",
+      "inDays_one": "Wa'adi cikin kwana {{count}}",
+      "inDays_other": "Wa'adi cikin kwanaki {{count}}",
+      "line": "{{course}} · {{when}} · minti {{minutes}}",
+      "dueToday": "wa'adi yau",
+      "dueIn_one": "wa'adi cikin kwana {{count}}",
+      "dueIn_other": "wa'adi cikin kwanaki {{count}}",
+      "nothingElse": "Babu wani wa'adi kuma. Yi karatu a yadda ya dace da kai."
+    },
+    "next": {
+      "title": "Mataki na gaba da aka ba da shawara",
+      "deadline": "Wa'adin \"{{lesson}}\" shi ne {{date}} (minti {{minutes}}).",
+      "deadlineAction": "Yi shi yanzu",
+      "goal": "Saura awoyi {{hours}} a burin makonka. Gajeren darasi a {{course}} zai kusantar da kai.",
+      "goalAction": "Fara gajeren darasi",
+      "explore": "Kana kan hanya a wannan makon. Nemi kwas ɗinka na gaba yayin da kake da kuzari.",
+      "exploreAction": "Bincika kwasa-kwasai"
+    },
+    "findNew": "Nemi sabon kwas",
+    "row": {
+      "meta": "{{category}} · sassa {{done}} cikin {{total}} · {{left}}",
+      "left_one": "saura {{count}}, kusan {{duration}}",
+      "left_other": "saura {{count}}, kusan {{duration}}",
+      "completed": "{{category}} · an gama {{date}}",
+      "resume": "Ci gaba",
+      "view": "Duba"
     }
   },
   "onboarding": {
@@ -148,6 +263,188 @@
       "courses_other": "Kwasa-kwasai {{count}}",
       "free": "Fara kyauta",
       "offline": "Yana aiki ba tare da intanet ba"
+    }
+  },
+  "offline": {
+    "title": "Ba ka da intanet.",
+    "body": "Darussan da ka sauke suna aiki har yanzu.",
+    "action": "Je zuwa abubuwan da na sauke",
+    "nothingDownloaded": {
+      "title": "Babu abin da aka sauke tukuna",
+      "body": "Idan intanet ya dawo, danna \"Sauke\" a kowane darasi don karatu ba tare da data ba.",
+      "action": "Duba kwasa-kwasaina"
+    },
+    "page": {
+      "title": "Wannan shafin yana buƙatar intanet",
+      "body": "Zai buɗe idan intanet ya dawo. Darussan da ka sauke suna aiki yanzu.",
+      "exploreTitle": "Bincike yana buƙatar intanet",
+      "courseTitle": "Shafin wannan kwas yana buƙatar intanet"
+    },
+    "bodyDownloads": "Darussan da ka sauke suna aiki har yanzu. Ci gabanka zai daidaita idan intanet ya dawo."
+  },
+  "course": {
+    "level": {
+      "beginner": "Mafari",
+      "intermediate": "Matsakaici",
+      "advanced": "Gogagge"
+    },
+    "weeks_one": "mako {{count}}",
+    "weeks_other": "makonni {{count}}",
+    "free": "Kyauta",
+    "certificate": "Satifiket",
+    "ratingLabel_one": "An ba shi {{rating}} cikin 5 daga sharhi {{formattedCount}}",
+    "ratingLabel_other": "An ba shi {{rating}} cikin 5 daga sharhohi {{formattedCount}}",
+    "reviewCountShort": "({{value}})",
+    "instalmentsFrom": "ko 3 × {{amount}}",
+    "module": {
+      "week": "Mako {{week}}",
+      "summary_one": "darasi {{count}} · {{duration}}",
+      "summary_other": "darussa {{count}} · {{duration}}",
+      "done": "An gama",
+      "preview": "Duba kyauta",
+      "previewAria": "Duba \"{{lesson}}\" kyauta",
+      "previewNote": " · darasi na farko kyauta ne don dubawa",
+      "locked": "A kulle har sai ka yi rajista"
+    },
+    "lessonType": {
+      "video": "Bidiyo",
+      "reading": "Karatu",
+      "quiz": "Jarrabawa"
+    },
+    "hoursShort_one": "awa {{count}}",
+    "hoursShort_other": "awoyi {{count}}",
+    "comingSoon": "Yana zuwa nan ba da jimawa ba",
+    "comingSoonNote": "Ana shirya wannan kwas. Ka duba kwas na kyauta yayin da kake jira.",
+    "videoComingSoon": "Bidiyo yana zuwa nan ba da jimawa ba"
+  },
+  "categories": {
+    "tech-data": "Fasaha da Data",
+    "design": "Zane",
+    "business": "Kasuwanci",
+    "communication": "Sadarwa da Rubutu",
+    "career": "Ƙwarewar Aiki",
+    "finance": "Kuɗin Kai",
+    "engineering": "Injiniya"
+  },
+  "categoriesShort": {
+    "tech-data": "Fasaha da Data",
+    "design": "Zane",
+    "business": "Kasuwanci",
+    "communication": "Rubutu",
+    "career": "Aiki",
+    "finance": "Kuɗi",
+    "engineering": "Injiniya"
+  },
+  "explore": {
+    "empty": {
+      "title": "Babu kwas da ya dace tukuna",
+      "body": "Gwada cire wata tacewa ko ka nemi abu mafi gajarta, kamar \"data\".",
+      "action": "Share duk tacewa",
+      "titleQuery": "Babu kwas da ya dace da \"{{query}}\" tukuna",
+      "popular": "Masu farin jini yanzu"
+    },
+    "title": "Bincika kwasa-kwasai",
+    "search": {
+      "label": "Nemi kwasa-kwasai",
+      "placeholder": "Nemi ta fanni, ƙwarewa ko aiki",
+      "clear": "Share bincike"
+    },
+    "resultsHeading": "Sakamako",
+    "count_one": "kwas {{count}}",
+    "count_other": "kwasa-kwasai {{count}}",
+    "clearAll": "Share duka",
+    "sort": {
+      "label": "Tsara",
+      "relevance": "Mafi dacewa",
+      "popular": "Mafi farin jini",
+      "newest": "Mafi sabo",
+      "price": "Farashi: daga ƙasa zuwa sama",
+      "shortest": "Mafi gajarta da farko"
+    },
+    "filters": {
+      "title": "Tacewa",
+      "button": "Tacewa",
+      "buttonCount": "Tacewa ({{count}})",
+      "show_one": "Nuna kwas {{count}}",
+      "show_other": "Nuna kwasa-kwasai {{count}}",
+      "category": "Rukuni",
+      "level": "Mataki",
+      "duration": "Tsawon lokaci",
+      "durationShort": "Har zuwa makonni 2",
+      "durationMedium": "Makonni 3–4",
+      "durationLong": "Makonni 5 ko fiye",
+      "free": "Kyauta",
+      "paid": "Na biya",
+      "price": "Farashi",
+      "priceUnder": "Ƙasa da {{amount}}",
+      "certificate": "Satifiket",
+      "withCertificate": "Yana ba da satifiket"
+    },
+    "countFor_one": "kwas {{count}} don “{{query}}”",
+    "countFor_other": "kwasa-kwasai {{count}} don “{{query}}”",
+    "askPrompt": "Ba ka da tabbas wanne? Tambayi Lumen wani abu kamar “kwas na data ga mafari ƙasa da makonni 4”."
+  },
+  "errors": {
+    "retry": "Sake gwadawa",
+    "network": {
+      "title": "Ba mu iya isa ga Lumen ba",
+      "body": "Haɗin intanet ya yanke. An ajiye ci gabanka, don haka ka sake gwadawa idan ka shirya.",
+      "downloads": "Buɗe abubuwan da na sauke"
+    },
+    "generic": {
+      "title": "Wani abu ya faru ba daidai ba",
+      "body": "Wannan shafin bai buɗe yadda ya kamata ba. Sake gwadawa yawanci yana gyara shi."
+    },
+    "notFound": {
+      "title": "Ba mu sami wannan shafin ba",
+      "body": "Mai yiwuwa hanyar ta tsufa ko an rubuta ta ba daidai ba. Bari mu mayar da kai kan hanya.",
+      "action": "Je gida"
+    }
+  },
+  "duration": {
+    "minutes_one": "minti {{count}}",
+    "minutes_other": "minti {{count}}",
+    "hours_one": "awa {{count}}",
+    "hours_other": "awoyi {{count}}",
+    "hoursMinutes": "awa {{hours}} minti {{minutes}}",
+    "minutesShort": "{{count}}m"
+  },
+  "titles": {
+    "pattern": "{{page}} · Lumen",
+    "landing": "Koyi da sauri, ko da a 3G",
+    "login": "Shiga",
+    "signup": "Ƙirƙiri asusunka",
+    "onboarding": "Fara",
+    "home": "Gida",
+    "explore": "Bincika kwasa-kwasai",
+    "course": "Bayanin kwas",
+    "enrol": "Yi rajista",
+    "lesson": "Darasi",
+    "progress": "Ci gaban kwas",
+    "complete": "An gama kwas",
+    "learning": "Karatuna",
+    "achievements": "Nasarori",
+    "certificate": "Satifiket",
+    "profile": "Bayanai da saituna",
+    "help": "Cibiyar taimako",
+    "styleguide": "Tsarin zane",
+    "notFound": "Ba a sami shafin ba",
+    "downloads": "Abubuwan da aka sauke",
+    "labs": "Wuraren gwaji",
+    "studio": "Studio na Koyo",
+    "worlds": "Duniyoyin Koyo",
+    "teach": "Koyar da shi baya",
+    "paths": "Hanyoyin koyo",
+    "memory": "Bayanin koyonka",
+    "groups": "Ƙungiyoyin karatu",
+    "admin": "Gudanarwa",
+    "verify": "Tabbatar da satifiket"
+  },
+  "lesson": {
+    "videoNotes": "Bayanan darasi",
+    "generatedVideo": "Bidiyon darasi da AI ta ƙirƙira · Gemini Notebook",
+    "player": {
+      "pending": "Bidiyo yana zuwa nan ba da jimawa ba · {{minutes}}. Za ka iya karanta bayanan darasin a ƙasa."
     }
   }
 }

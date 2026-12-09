@@ -30,7 +30,6 @@
     "logout": "Log out",
     "profileCard": "{{name}}, view your profile",
     "downloads": "Downloads",
-    "advisor": "Talk to an advisor",
     "short": {
       "home": "Home",
       "explore": "Explore",
@@ -89,7 +88,8 @@
       "done": "Done",
       "preview": "Preview free",
       "previewAria": "Preview \"{{lesson}}\" for free",
-      "previewNote": " · first lesson free to preview"
+      "previewNote": " · first lesson free to preview",
+      "locked": "Locked until you enrol"
     },
     "lessonType": {
       "video": "Video",
@@ -97,7 +97,10 @@
       "quiz": "Quiz"
     },
     "hoursShort_one": "{{count}} hr",
-    "hoursShort_other": "{{count}} hrs"
+    "hoursShort_other": "{{count}} hrs",
+    "comingSoon": "Coming soon",
+    "comingSoonNote": "This course is being prepared. Explore a free course while you wait.",
+    "videoComingSoon": "Video coming soon"
   },
   "categories": {
     "tech-data": "Tech & Data",
@@ -368,7 +371,7 @@
       "learning": "My learning",
       "achievements": "Achievements",
       "profile": "Profile & settings",
-      "help": "Help & advisor",
+      "help": "Help centre",
       "enrol": "Enrolment",
       "learn": "Lesson"
     },
@@ -756,7 +759,6 @@
       "quote": "“{{text}}”",
       "byline": "{{author}} · {{date}}"
     },
-    "questions": "Questions? Talk to an advisor",
     "enrolCardLabel": "Enrol in this course",
     "yourProgress": "Your progress",
     "cta": {
@@ -1033,7 +1035,7 @@
       "switchVideo": "Watch the video instead · {{size}} MB",
       "saving": "Audio only saves {{size}} MB on this lesson.",
       "videoLabel": "Video lesson · {{minutes}} · {{size}} MB",
-      "pending": "Video coming soon · {{minutes}}. The transcript below covers the whole lesson.",
+      "pending": "Video coming soon · {{minutes}}. You can read the lesson notes below.",
       "liteHeld": "Lite mode: video not loaded · {{minutes}} · {{size}} MB",
       "loadVideo": "Load video · {{size}} MB"
     },
@@ -1111,7 +1113,9 @@
       "hint": "Show a hint",
       "solution": "Show a solution"
     },
-    "safety": "Safety:"
+    "safety": "Safety:",
+    "videoNotes": "Lesson notes",
+    "generatedVideo": "AI-generated lesson video · Gemini Notebook"
   },
   "progressPage": {
     "summaryLabel": "Your progress",
@@ -1336,7 +1340,7 @@
     "send": "Send",
     "conversation": "Conversation",
     "welcome": "Hi {{name}}! I can find courses, explain fees, check your progress and enrol you.",
-    "demoNote": "Answers come from Lumen's course data, so they work offline too. You can ask for a human advisor at any time.",
+    "demoNote": "Ask about courses, your progress, how Lumen works, or anything else you're curious about. Course answers work offline too; everything else needs internet.",
     "typing": "Lumen is typing…",
     "tryAsking": "Try asking",
     "clear": "Clear chat",
@@ -1347,8 +1351,7 @@
       "costThis": "What does this course cost?",
       "costPython": "What does Python Basics cost?",
       "next": "What should I do next?",
-      "free": "Show me free courses with a certificate",
-      "human": "Talk to a human advisor"
+      "free": "Show me free courses with a certificate"
     },
     "filters": {
       "under_one": "under {{count}} week",
@@ -1386,11 +1389,11 @@
         "continue": "Pick up {{course}} where you left off. The next lesson takes about {{minutes}} minutes.",
         "none": "Start a course and I'll always tell you the next step. Want a suggestion?"
       },
-      "human": "Sure. An advisor can help with courses, payments or your account. They usually reply within a few hours.",
+      "human": "Lumen doesn't have human advisors. I'm here to help instead: ask me about courses, fees, your progress or how Lumen works.",
       "greeting": "Hello {{name}}! What would you like to learn today?",
       "thanks": "You're welcome! Anything else?",
-      "fallback": "I'm not sure about that yet. I can help with finding courses, fees, your progress and what to do next, or a human advisor can help.",
-      "error": "Something went wrong on my side. Try again, or talk to a human advisor.",
+      "fallback": "I'm not sure about that yet. I can help with finding courses, fees, your progress and what to do next.",
+      "error": "Something went wrong on my side. Please try again.",
       "enrolConfirm": "Great choice. Confirm and you can start {{course}} right away. It's free.",
       "enrolled": "Done! You're enrolled in {{course}}.",
       "notNow": "No problem. It'll be here when you're ready."
@@ -1419,70 +1422,55 @@
       "no": "Not now"
     },
     "enrolledShort": "You're enrolled",
-    "handoff": {
-      "body": "A Lumen advisor will get back to you. We pass your question along, so you only ask once.",
-      "action": "Talk to a human advisor",
-      "title": "Talk to a human advisor"
+    "pages": {
+      "settings": "Open settings",
+      "profile": "Open your profile",
+      "downloads": "Open Downloads",
+      "achievements": "Open Achievements",
+      "learning": "Open My learning",
+      "explore": "Browse courses",
+      "help": "Open Help",
+      "studio": "Open the Studio",
+      "labs": "Open Practice labs",
+      "paths": "Open Learning paths",
+      "teachBack": "Open Teach-back",
+      "learningProfile": "Open your learning profile"
     },
     "welcomeTitle": "How can I help, {{name}}?",
-    "subtitle": "Works offline · answers from Lumen's courses",
+    "subtitle": "Courses, Lumen and anything else you're curious about",
     "close": "Close Ask Lumen",
     "courseMeta": "{{weeks}} · ★ {{rating}}",
     "courseMetaCert": "{{weeks}} · ★ {{rating}} · Certificate",
-    "preferPerson": "Prefer a person?",
     "source": {
-      "ai": "AI answer from Lumen's course records",
-      "aiGeneral": "AI general explanation, not from your course records: check important details",
-      "local": "On-device helper (works offline). Full AI answers need internet."
+      "ai": "AI answer from Lumen's records",
+      "aiGeneral": "AI general answer, not from Lumen's records: check important details",
+      "local": "On-device helper (works offline). Full AI answers need internet.",
+      "busy": "Lumen's AI is busy, so the on-device helper answered. Try again in about {{seconds}} seconds for a full answer.",
+      "limit": "You've reached today's AI limit, so the on-device helper answered. Full AI answers come back tomorrow.",
+      "down": "Lumen's AI isn't responding right now, so the on-device helper answered."
     }
   },
   "help": {
     "title": "Help centre",
-    "subtitle": "Get answers fast, or talk to a real person.",
+    "subtitle": "Ask Lumen anything, or find a quick answer below.",
     "assistant": {
       "title": "Ask the Lumen assistant",
-      "body": "Instant answers about courses, fees and your progress.",
+      "body": "Instant answers about courses, fees, your progress, how Lumen works, and anything else you're curious about.",
       "action": "Open assistant"
-    },
-    "advisor": {
-      "title": "Talk to an advisor",
-      "hours": "Mon–Sat, 8 am – 8 pm (WAT) · replies within 24 hours"
-    },
-    "form": {
-      "fromChat": "We added your question from the chat. Edit it if you like.",
-      "topic": "What's it about?",
-      "message": "Your question",
-      "messageHint": "A sentence or two is enough.",
-      "messageError": "Tell us a little more (at least 10 characters) so the advisor can help.",
-      "contact": "How should we reply?",
-      "submit": "Send to an advisor",
-      "offline": "You're offline. Connect to send your request."
-    },
-    "topics": {
-      "course": "Choosing a course",
-      "payment": "Payments and instalments",
-      "technical": "Something isn't working",
-      "certificate": "Certificates",
-      "other": "Something else"
-    },
-    "contact": {
-      "whatsapp": "WhatsApp",
-      "email": "Email",
-      "call": "Phone call"
-    },
-    "sent": {
-      "title": "Request sent",
-      "body": {
-        "whatsapp": "An advisor will message you on WhatsApp within 24 hours. Your reference is {{ref}}.",
-        "email": "An advisor will email {{email}} within 24 hours. Your reference is {{ref}}.",
-        "call": "An advisor will call you within 24 hours. Your reference is {{ref}}."
-      }
     },
     "faq": {
       "title": "Quick answers",
       "offline": {
         "q": "Can I learn without data?",
         "a": "Yes. Tap \"Download for offline\" on any lesson while you're on Wi-Fi. Turn on Lite mode to get audio instead of video, which uses about 85% less data."
+      },
+      "liteMode": {
+        "q": "What does Lite mode do?",
+        "a": "It saves data: videos don't load until you tap them, downloads use audio where a lesson has it, and decoration and animations are switched off. Turn it on or off with the Lite mode button at the top of the screen."
+      },
+      "language": {
+        "q": "Can I use Lumen in Hausa, Yoruba or Igbo?",
+        "a": "Yes. Tap the language button at the top of the screen. Screens that aren't translated yet stay in English, and Ask Lumen replies in the language you choose."
       },
       "instalments": {
         "q": "How do instalments work?",
@@ -1491,6 +1479,10 @@
       "certificate": {
         "q": "Are certificates free to share?",
         "a": "Yes. Download them as an image or PDF, share on WhatsApp, or add them to your LinkedIn profile."
+      },
+      "profilePicture": {
+        "q": "Can I add a profile picture?",
+        "a": "Not yet. Your avatar shows the initials of your name."
       }
     }
   },
@@ -1567,7 +1559,7 @@
       "progress": "Course progress",
       "achievements": "Achievements",
       "certificate": "Certificate",
-      "help": "Help and advisor",
+      "help": "Help centre",
       "profile": "Profile and settings",
       "styleguide": "Design system",
       "notFound": "404 page",

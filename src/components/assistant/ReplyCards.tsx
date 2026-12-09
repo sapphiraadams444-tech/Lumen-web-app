@@ -1,5 +1,5 @@
-import { Link, useNavigate } from 'react-router';
-import { CheckCircle2, Headset, PlayCircle } from '../ui/icons';
+import { useNavigate } from 'react-router';
+import { ArrowRight, CheckCircle2, PlayCircle } from '../ui/icons';
 import { useTranslation } from 'react-i18next';
 import type { AssistantCard } from '../../assistant/types';
 import { getCourse } from '../../data/courses';
@@ -15,6 +15,7 @@ import { CourseThumbnail } from '../course/CourseThumbnail';
 import { PriceTag } from '../course/PriceTag';
 import { lessonTypeIcon } from '../course/ContinueCard';
 import { useNow } from '../../hooks/useNow';
+import { isCourseComingSoon } from '../../shared/courseAvailability';
 
 const cardBox = 'flex flex-col gap-3 rounded-lg border-1.5 border-line-outline bg-surface p-3';
 
@@ -29,7 +30,9 @@ function CourseActions({ course }: { course: Course }) {
   const enrolVariant = 'primary';
 
   let enrol;
-  if (enrolment) {
+  if (isCourseComingSoon(course)) {
+    enrol = <Button disabled size="sm">{t('course.comingSoon')}</Button>;
+  } else if (enrolment) {
     const p = courseProgress(course, enrolment.completedLessons);
     enrol = p.next ? (
       <ButtonLink to={lessonPath(course.id, p.next)} size="sm" variant={enrolVariant} onClick={close}>
@@ -70,7 +73,6 @@ function CourseActions({ course }: { course: Course }) {
 function CoursesCard({ ids }: { ids: string[] }) {
   const { t } = useTranslation();
   const f = useFormat();
-  const { setOpen } = useAssistant();
   return (
     <div className="flex flex-col gap-2">
       <ul className="flex flex-col gap-2">
@@ -99,12 +101,6 @@ function CoursesCard({ ids }: { ids: string[] }) {
           );
         })}
       </ul>
-      <p className="flex flex-wrap gap-x-1 text-sm text-ink-muted">
-        <span>{t('assistant.preferPerson')}</span>
-        <Link to="/help#advisor" onClick={() => setOpen(false)} className="font-bold text-accent underline underline-offset-4">
-          {t('assistant.handoff.action')}
-        </Link>
-      </p>
     </div>
   );
 }
@@ -126,7 +122,7 @@ function FeeCard({ id }: { id: string }) {
             <PriceTag priceNaira={course.priceNaira} />
           </dd>
         </div>
-        {course.priceNaira > 0 && course.instalmentsAvailable && (
+        {!isCourseComingSoon(course) && course.priceNaira > 0 && course.instalmentsAvailable && (
           <div className="flex flex-col gap-1 py-2">
             <dt className="text-ink-secondary">{t('assistant.fee.instalments')}</dt>
             {[first, rest, rest].map((amount, i) => (
@@ -283,26 +279,31 @@ function EnrolledCard({ id }: { id: string }) {
   );
 }
 
-/** The fallback: a real person, with the question passed along (reference: MobileStateAIFallback). */
-function HandoffCard() {
+/** Pages a "how do I…" answer can open; anything else the server sends is ignored. */
+const PAGES = {
+  '/settings': 'settings',
+  '/profile': 'profile',
+  '/downloads': 'downloads',
+  '/achievements': 'achievements',
+  '/learning': 'learning',
+  '/explore': 'explore',
+  '/help': 'help',
+  '/studio': 'studio',
+  '/labs': 'labs',
+  '/paths': 'paths',
+  '/teach-back': 'teachBack',
+  '/learning-profile': 'learningProfile',
+} as const;
+
+function PageCard({ path }: { path: string }) {
   const { t } = useTranslation();
-  const { setOpen, messages } = useAssistant();
-  const lastQuestion = [...messages].reverse().find((m) => m.role === 'user')?.text;
+  const { setOpen } = useAssistant();
+  const page = PAGES[path as keyof typeof PAGES];
+  if (!page) return null;
   return (
-    <div className={cardBox}>
-      <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
-          <Headset aria-hidden className="h-5 w-5" />
-        </span>
-        <div className="min-w-0">
-          <p className="font-bold">{t('assistant.handoff.title')}</p>
-          <p className="text-sm text-ink-muted">{t('assistant.handoff.body')}</p>
-        </div>
-      </div>
-      <ButtonLink to="/help#advisor" state={{ question: lastQuestion }} variant="primary" size="sm" onClick={() => setOpen(false)}>
-        {t('assistant.handoff.action')}
-      </ButtonLink>
-    </div>
+    <ButtonLink to={path} variant="secondary" size="sm" iconEnd={ArrowRight} onClick={() => setOpen(false)} className="self-start">
+      {t(`assistant.pages.${page}`)}
+    </ButtonLink>
   );
 }
 
@@ -320,7 +321,9 @@ export function ReplyCard({ card }: { card: AssistantCard }) {
       return <EnrolConfirmCard id={card.courseId} />;
     case 'enrolled':
       return <EnrolledCard id={card.courseId} />;
+    case 'page':
+      return <PageCard path={card.path} />;
     case 'handoff':
-      return <HandoffCard />;
+      return null;
   }
 }

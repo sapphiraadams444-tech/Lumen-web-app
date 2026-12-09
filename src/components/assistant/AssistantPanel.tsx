@@ -60,8 +60,6 @@ function usePromptText() {
         return t('assistant.prompts.next');
       case 'free':
         return t('assistant.prompts.free');
-      case 'human':
-        return t('assistant.prompts.human');
     }
   };
 }
@@ -216,7 +214,13 @@ export function AssistantPanel() {
             )}
             {m.role === 'assistant' && m.source && (
               <p className="text-xs text-ink-muted">
-                {m.source === 'ai' ? (m.grounded === false ? t('assistant.source.aiGeneral') : t('assistant.source.ai')) : t('assistant.source.local')}
+                {m.source === 'ai'
+                  ? m.grounded === false
+                    ? t('assistant.source.aiGeneral')
+                    : t('assistant.source.ai')
+                  : m.aiUnavailable
+                    ? t(`assistant.source.${m.aiUnavailable.reason}`, { seconds: m.aiUnavailable.retryAfterSeconds ?? 60 })
+                    : t('assistant.source.local')}
               </p>
             )}
             {m.cards?.map((card, i) => (

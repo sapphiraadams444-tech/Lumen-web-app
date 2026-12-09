@@ -72,4 +72,6 @@ export interface LessonPackage {
   capabilities: LessonCapabilities;
   /** Hosted media, when the lesson has any (not downloaded into IndexedDB; cached by the service worker). */
   mediaUrl?: string | null;
+  /** Provenance shown beside a generated lesson video. */
+  mediaSource?: 'gemini-notebook';
 }

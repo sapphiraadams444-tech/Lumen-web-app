@@ -379,7 +379,7 @@ export default function LessonPage() {
               </>
             ) : ref.lesson.type === 'video' && !pkg.sections ? (
               <>
-                <VideoLesson key={ref.key} lesson={ref.lesson} transcript={pkg.transcript ?? []} mediaUrl={pkg.mediaUrl} liteMode={settings.liteMode} actions={download_}>
+                <VideoLesson key={ref.key} lesson={ref.lesson} transcript={pkg.transcript ?? []} mediaUrl={pkg.mediaUrl} mediaSource={pkg.mediaSource} liteMode={settings.liteMode} actions={download_}>
                   {titleBlock}
                 </VideoLesson>
               </>

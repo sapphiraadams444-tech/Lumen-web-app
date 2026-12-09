@@ -24,9 +24,13 @@ import {
 } from '../services/tutor';
 import { notFound } from '../lib/errors';
 
-/** Burst limit on top of the daily limits enforced inside the AI layer. */
+const tooFast = 'You are sending messages very quickly. Please wait a moment and try again.';
+
+/** Per-learner limits on top of the daily limits enforced inside the AI layer (each request may make 1–2 model calls). */
 async function burst(userId: string) {
-  await rateLimit(`ai:${userId}`, 15, 60);
+  const e = env();
+  await rateLimit(`ai:${userId}`, e.AI_USER_REQUESTS_PER_MINUTE, 60, tooFast);
+  await rateLimit(`ai-hour:${userId}`, e.AI_USER_REQUESTS_PER_HOUR, 3600, 'You have used a lot of AI help this hour. Take a short break and try again soon; lessons and practice still work.');
 }
 
 export const ai = new Hono<AppEnv>()
@@ -66,7 +70,9 @@ export const ai = new Hono<AppEnv>()
     return c.json(await createLearningPath(user.id, await parseBody(c, pathInput), aiConfigured()));
   })
   .delete('/paths/:id', async (c) => {
-    await deletePath(requireUser(c).id, z.string().uuid().parse(c.req.param('id')));
+    const user = requireUser(c);
+    await rateLimit(`paths-delete:${user.id}`, 30, 60);
+    await deletePath(user.id, z.string().uuid().parse(c.req.param('id')));
     return c.json({ ok: true });
   })
   .post('/studio/recognise', async (c) => {

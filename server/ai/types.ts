@@ -32,6 +32,8 @@ export class ProviderError extends Error {
     public status: number,
     /** Worth retrying on the same provider (rate limit, overload, network). */
     public retryable: boolean,
+    /** When the provider said how long to wait (rate limits). */
+    public retryAfterMs?: number,
   ) {
     super(message);
   }

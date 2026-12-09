@@ -130,15 +130,15 @@
     min-height: 44px;
     min-width: 44px;
   }
-  /* Adire dot texture for indigo hero tiles: clearly visible, still behind the content (decoration; removed in Lite mode). */
+  /* Adire dot texture for indigo hero tiles: big dots and circles, clearly visible, still behind the content (decoration; removed in Lite mode). */
   .adire {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 2.2px, transparent 2.8px), radial-gradient(rgba(255, 255, 255, 0.07) 6px, transparent 6.5px);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.22) 3.5px, transparent 4.2px), radial-gradient(rgba(255, 255, 255, 0.12) 11px, transparent 11.8px);
     background-size:
-      22px 22px,
-      66px 66px;
+      28px 28px,
+      84px 84px;
     background-position:
       0 0,
-      11px 11px;
+      14px 14px;
   }
   html[data-lite='true'] .adire {
     background-image: none;

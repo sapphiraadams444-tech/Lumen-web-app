@@ -146,7 +146,7 @@ export function Sidebar() {
 
       <ul className="flex flex-col gap-1">
         <li>
-          <SideLink to={HELP_PATH} label={t('nav.advisor')} icon={LifeBuoy} />
+          <SideLink to={HELP_PATH} label={t('nav.help')} icon={LifeBuoy} />
         </li>
         <li>
           <SideLink to="/settings" label={t('nav.settings')} icon={Settings} end />
@@ -205,7 +205,7 @@ export function NavRail() {
 
       <div className="flex-1" />
 
-      <NavLink to={HELP_PATH} aria-label={t('nav.advisor')} title={t('nav.advisor')} className={railState}>
+      <NavLink to={HELP_PATH} aria-label={t('nav.help')} title={t('nav.help')} className={railState}>
         {({ isActive }) => <LifeBuoy aria-hidden className="h-6 w-6" filled={isActive} />}
       </NavLink>
       <NavLink to="/settings" aria-label={t('nav.settings')} title={t('nav.settings')} className={railState} end>

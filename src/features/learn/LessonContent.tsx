@@ -14,6 +14,7 @@ interface VideoLessonProps {
   transcript: string[];
   /** Hosted video, when one has been uploaded. */
   mediaUrl?: string | null;
+  mediaSource?: 'gemini-notebook';
   /** Lite mode: don't load the video until the learner asks for it. */
   liteMode: boolean;
   /** Extra actions beside the player (the download button). */
@@ -27,12 +28,12 @@ interface VideoLessonProps {
  * Lite mode it stays unloaded until asked for. Without a file the tile says so plainly and the
  * transcript (the full lesson text) is open below.
  */
-export function VideoLesson({ lesson, transcript, mediaUrl, liteMode, actions, children }: VideoLessonProps) {
+export function VideoLesson({ lesson, transcript, mediaUrl, mediaSource, liteMode, actions, children }: VideoLessonProps) {
   const { t } = useTranslation();
   const f = useFormat();
-  const [load, setLoad] = useState(!liteMode);
+  const [load, setLoad] = useState(false);
   const minutesLabel = t('duration.minutes', { count: lesson.minutes });
-  const showVideo = Boolean(mediaUrl) && load;
+  const showVideo = Boolean(mediaUrl) && (!liteMode || load);
 
   return (
     <div className="flex flex-col gap-3">
@@ -54,12 +55,14 @@ export function VideoLesson({ lesson, transcript, mediaUrl, liteMode, actions, c
         </div>
       )}
 
+      {mediaUrl && mediaSource === 'gemini-notebook' && <p className="text-xs text-ink-muted">{t('lesson.generatedVideo')}</p>}
+
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
 
       {children && <div className="pt-2">{children}</div>}
 
       <details open={!showVideo} className="group rounded-xl bg-surface">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center px-5 font-bold marker:hidden">{t('lesson.transcript')}</summary>
+        <summary className="flex min-h-12 cursor-pointer list-none items-center px-5 font-bold marker:hidden">{t('lesson.videoNotes')}</summary>
         <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-ink-secondary">
           {transcript.map((p, i) => (
             <p key={i}>{p}</p>

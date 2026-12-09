@@ -93,6 +93,7 @@ export async function seedCatalogue() {
               type: l.type,
               sizeMb: l.sizeMb,
               audioSizeMb: l.audioSizeMb ?? null,
+              mediaUrl: pkg.mediaUrl ?? null,
               position: position++,
               content,
               worksOffline: pkg.capabilities.worksOffline,
@@ -108,6 +109,8 @@ export async function seedCatalogue() {
                 type: l.type,
                 sizeMb: l.sizeMb,
                 audioSizeMb: l.audioSizeMb ?? null,
+                // Attach bundled media without overwriting a URL uploaded by an admin.
+                mediaUrl: sql`case when ${schema.lessons.mediaUrl} is null or ${schema.lessons.mediaUrl} like '/media/lessons/%' then excluded.media_url else ${schema.lessons.mediaUrl} end`,
                 position: position - 1,
                 // Seeded content refreshes only while nobody has edited it in the admin (version stays ≤ seed version).
                 content: sql`case when ${schema.lessons.contentVersion} <= ${pkg.contentVersion} then excluded.content else ${schema.lessons.content} end`,

@@ -4,6 +4,7 @@ import { env } from '../env';
 import { HttpError, badRequest, notFound } from '../lib/errors';
 import { findCourse } from './catalog';
 import { log } from '../lib/log';
+import { isCourseComingSoon } from '../../src/shared/courseAvailability';
 
 /**
  * Enrolment and payments. Prices are in naira on the client and kobo in the database.
@@ -61,6 +62,7 @@ export async function enrolInCourse(
 ): Promise<{ status: 'active'; enrolmentId: string; payments: Array<{ number: number; amountNaira: number; dueAt: string; status: string }> }> {
   const course = await findCourse(input.courseId);
   if (!course) throw notFound('course');
+  if (isCourseComingSoon(course)) throw new HttpError(409, 'course_coming_soon', 'This course is coming soon. Free courses are available now.');
   const d = await db();
   const priceKobo = Math.round(course.priceNaira * 100);
 

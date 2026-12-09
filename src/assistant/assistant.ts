@@ -7,6 +7,7 @@ import i18n from '../i18n';
 import { lexiconFor } from './intents';
 import { matchIntent, type SearchFilters } from './matcher';
 import type { AssistantContext, AssistantReply, AssistantService, TextParam } from './types';
+import { isCourseComingSoon } from '../shared/courseAvailability';
 
 const MAX_RESULTS = 3;
 const DAY_MS = 86_400_000;
@@ -68,7 +69,7 @@ function search(filters: SearchFilters, terms: string[], ctx: AssistantContext):
       ? { key: 'assistant.replies.search.relaxed', params: { filters: described } }
       : { key: 'assistant.replies.search.relaxedAny' },
     cards: [{ type: 'courses', courseIds: fallback.slice(0, MAX_RESULTS).map((c) => c.id) }],
-    suggestions: ['human'],
+    suggestions: ['free'],
   };
 }
 
@@ -77,6 +78,7 @@ function fee(courseId: string | undefined, ctx: AssistantContext): AssistantRepl
   if (!course) {
     return { i18n: { key: 'assistant.replies.fee.which' }, cards: [{ type: 'courses', courseIds: byPopularity(COURSES).filter((c) => c.priceNaira > 0).slice(0, 2).map((c) => c.id) }] };
   }
+  if (isCourseComingSoon(course)) return { i18n: { key: 'course.comingSoonNote' }, cards: [{ type: 'fee', courseId: course.id }], suggestions: ['free'] };
   const key = course.priceNaira === 0 ? 'assistant.replies.fee.free' : course.instalmentsAvailable ? 'assistant.replies.fee.instalments' : 'assistant.replies.fee.paid';
   return {
     i18n: { key, params: { course: course.title } },
@@ -161,13 +163,13 @@ export const localAssistant: AssistantService = {
       case 'next':
         return next(ctx);
       case 'human':
-        return { i18n: { key: 'assistant.replies.human' }, cards: [{ type: 'handoff' }] };
+        return { i18n: { key: 'assistant.replies.human' }, suggestions: ['findData', 'progress', 'next'] };
       case 'greeting':
         return { i18n: { key: 'assistant.replies.greeting', params: { name: ctx.state.account?.name ?? '' } }, suggestions: ['findData', 'progress', 'next'] };
       case 'thanks':
         return { i18n: { key: 'assistant.replies.thanks' }, suggestions: ['next'] };
       default:
-        return { i18n: { key: 'assistant.replies.fallback' }, cards: [{ type: 'handoff' }], suggestions: ['findData', 'progress', 'cost'] };
+        return { i18n: { key: 'assistant.replies.fallback' }, suggestions: ['findData', 'progress', 'cost'] };
     }
   },
 };

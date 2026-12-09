@@ -125,19 +125,24 @@ describe('key flow: enrol → learn offline → sync → certificate', () => {
     expect(JSON.stringify(verify.json)).not.toContain('@');
   });
 
-  it('charges paid courses once per idempotency key and stores the instalment plan', async () => {
+  it('keeps paid courses coming soon without creating payments or enrolments', async () => {
     const c = client();
     await c.post('/auth/register', { name: 'Amaka', email: 'amaka@example.com', password: 'okra-soup-22' });
-    expect((await c.post('/enrolments', { courseId: 'python-basics', method: 'free', idempotencyKey: crypto.randomUUID() })).status).toBe(402);
+    expect((await c.post('/enrolments', { courseId: 'python-basics', method: 'free', idempotencyKey: crypto.randomUUID() })).status).toBe(409);
     const offlineEnrol = await c.post('/sync/push', { ops: [{ ...opBase(), type: 'enrol_free', courseId: 'python-basics' }] });
     expect(offlineEnrol.json.results[0]).toMatchObject({ outcome: 'rejected', reason: 'payment_required' });
     const key = crypto.randomUUID();
     const first = await c.post('/enrolments', { courseId: 'python-basics', method: 'instalments', idempotencyKey: key });
-    expect(first.status).toBe(200);
-    expect(first.json.payments.map((p: any) => p.amountNaira)).toEqual([5000, 5000, 5000]);
-    expect(first.json.payments.map((p: any) => p.status)).toEqual(['succeeded', 'pending', 'pending']);
+    expect(first.status).toBe(409);
+    expect(first.json.error.code).toBe('course_coming_soon');
     const again = await c.post('/enrolments', { courseId: 'python-basics', method: 'instalments', idempotencyKey: key });
-    expect(again.json.enrolmentId).toBe(first.json.enrolmentId);
+    expect(again.status).toBe(409);
+    const state = (await c.get(`/me/state?today=${today()}`)).json;
+    expect(state.enrolments['python-basics']).toBeUndefined();
+    const { db, schema } = await import('../server/db/client');
+    const { eq } = await import('drizzle-orm');
+    const user = (await c.get('/auth/session')).json.user;
+    expect(await (await db()).select().from(schema.payments).where(eq(schema.payments.userId, user.id))).toEqual([]);
   });
 });
 

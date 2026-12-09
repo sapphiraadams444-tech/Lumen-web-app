@@ -25,10 +25,10 @@ export const SIDE_ITEMS: ReadonlyArray<NavItem> = [HOME, EXPLORE, LEARNING, ACHI
 export const BOTTOM_ITEMS: ReadonlyArray<NavItem> = [HOME, EXPLORE, LEARNING, LABS];
 
 /** Mobile "More" sheet: everything else the sidebar offers, so phones reach every section. Labels: nav.<labelKey>. */
-export const MORE_ITEMS: ReadonlyArray<{ labelKey: 'profile' | 'achievements' | 'downloads' | 'advisor' | 'settings'; to: string; icon: IconComponent; end?: boolean }> = [
+export const MORE_ITEMS: ReadonlyArray<{ labelKey: 'profile' | 'achievements' | 'downloads' | 'help' | 'settings'; to: string; icon: IconComponent; end?: boolean }> = [
   { labelKey: 'profile', to: '/profile', icon: UserRound },
   { labelKey: 'achievements', to: '/achievements', icon: Award },
   { labelKey: 'downloads', to: '/downloads', icon: Download },
-  { labelKey: 'advisor', to: HELP_PATH, icon: LifeBuoy },
+  { labelKey: 'help', to: HELP_PATH, icon: LifeBuoy },
   { labelKey: 'settings', to: '/settings', icon: Settings, end: true },
 ];

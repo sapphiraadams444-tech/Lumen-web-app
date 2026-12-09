@@ -3,6 +3,7 @@ import type { Enrolment, LearnerState } from '../data/seed';
 import type { Course } from '../data/types';
 import { allLessons, courseProgress, type CourseProgress, type LessonRef } from './progress';
 import { byPopularity } from './search';
+import { isCourseComingSoon } from '../shared/courseAvailability';
 
 const LIMIT = 4;
 
@@ -10,13 +11,13 @@ const notEnrolled = (state: LearnerState) => (c: Course) => !state.enrolments[c.
 
 /** Interest-matched, not-yet-enrolled courses; falls back to popular ones. */
 export function recommendedFor(state: LearnerState): Course[] {
-  const pool = COURSES.filter(notEnrolled(state));
+  const pool = COURSES.filter((c) => !isCourseComingSoon(c) && notEnrolled(state)(c));
   const matched = state.interests.length ? pool.filter((c) => state.interests.includes(c.category)) : [];
   return byPopularity(matched.length ? matched : pool).slice(0, LIMIT);
 }
 
 export function popularThisWeek(): Course[] {
-  return byPopularity(COURSES.filter((c) => c.popularThisWeek)).slice(0, LIMIT);
+  return byPopularity(COURSES.filter((c) => c.popularThisWeek && !isCourseComingSoon(c))).slice(0, LIMIT);
 }
 
 export function freeCourses(state: LearnerState): Course[] {
@@ -36,7 +37,7 @@ export function inProgressCourses(state: LearnerState): InProgress[] {
   return Object.values(state.enrolments)
     .map((enrolment) => {
       const course = getCourse(enrolment.courseId);
-      if (!course) return null;
+      if (!course || isCourseComingSoon(course)) return null;
       const progress = courseProgress(course, enrolment.completedLessons);
       if (progress.complete || !progress.next) return null;
       const lessons = allLessons(course);

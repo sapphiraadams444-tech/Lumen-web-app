@@ -7,6 +7,29 @@ import { ProviderError, type AiProvider } from '../types';
  */
 const REASONING_ROOM = 2000;
 
+/** How long OpenRouter asked us to wait: Retry-After (seconds or HTTP date) or X-RateLimit-Reset (epoch ms). */
+export function retryAfterMs(headers: Headers, body: string, now = Date.now()): number | undefined {
+  const fromReset = (v: unknown) => {
+    const n = Number(v);
+    return Number.isFinite(n) && n > now ? n - now : undefined;
+  };
+  const retryAfter = headers.get('retry-after');
+  const after = Number(retryAfter);
+  if (Number.isFinite(after) && after > 0) return after * 1000;
+  if (retryAfter && !Number.isFinite(after)) {
+    const until = Date.parse(retryAfter);
+    if (Number.isFinite(until) && until > now) return until - now;
+  }
+  const reset = fromReset(headers.get('x-ratelimit-reset'));
+  if (reset) return reset;
+  try {
+    const meta = (JSON.parse(body) as { error?: { metadata?: { headers?: Record<string, string> } } }).error?.metadata?.headers ?? {};
+    return fromReset(meta['X-RateLimit-Reset'] ?? meta['x-ratelimit-reset']);
+  } catch {
+    return undefined;
+  }
+}
+
 export const openrouter: AiProvider = {
   id: 'openrouter',
   configured: () => !!env().OPENROUTER_API_KEY,
@@ -65,7 +88,8 @@ export const openrouter: AiProvider = {
     }
     if (!res.ok) {
       const body = await res.text().catch(() => '');
-      throw new ProviderError(`openrouter ${res.status}: ${body.slice(0, 200)}`, res.status, res.status === 429 || res.status >= 500);
+      const wait = res.status === 429 ? retryAfterMs(res.headers, body) : undefined;
+      throw new ProviderError(`openrouter ${res.status}: ${body.slice(0, 200)}`, res.status, res.status === 429 || res.status >= 500, wait);
     }
     const data = (await res.json()) as {
       model?: string;

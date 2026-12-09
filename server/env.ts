@@ -28,6 +28,17 @@ const schema = z.object({
   AI_TIMEOUT_MS: z.coerce.number().int().positive().default(20000),
   AI_DAILY_REQUESTS_PER_USER: z.coerce.number().int().positive().default(60),
   AI_DAILY_TOKENS_PER_USER: z.coerce.number().int().positive().default(60000),
+  /** Per-learner bursts, on top of the daily limits. One assistant message uses 2 model calls; these count messages. */
+  AI_USER_REQUESTS_PER_MINUTE: z.coerce.number().int().positive().default(6),
+  AI_USER_REQUESTS_PER_HOUR: z.coerce.number().int().positive().default(40),
+  /**
+   * Site-wide model calls per minute for each provider, shared by every learner, so Lumen stays under the
+   * provider's own quota and answers "busy, try in N seconds" instead of failing. 0 = no cap.
+   * OpenRouter free models allow about 20 a minute for the whole account; keep a little headroom.
+   */
+  OPENROUTER_REQUESTS_PER_MINUTE: z.coerce.number().int().nonnegative().default(18),
+  GEMINI_REQUESTS_PER_MINUTE: z.coerce.number().int().nonnegative().default(0),
+  OPENAI_REQUESTS_PER_MINUTE: z.coerce.number().int().nonnegative().default(0),
 
   /** 'test' simulates successful payments (never allowed in production). 'disabled' refuses paid enrolment. */
   PAYMENTS_MODE: z.enum(['test', 'disabled']).default('test'),

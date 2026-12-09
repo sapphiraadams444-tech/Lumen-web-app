@@ -3,6 +3,8 @@ import { db, schema } from '../db/client';
 import type { Course, LessonType, Module, Review } from '../../src/data/types';
 import type { LessonPackage } from '../../src/shared/lessonPackage';
 import { createHash } from 'node:crypto';
+import { LESSON_MEDIA } from '../../src/data/lessonMedia';
+import { FREE_LESSON_NOTES } from '../../src/data/freeLessonNotes';
 
 /**
  * The published catalogue in the exact shape the client already uses (src/data/types.ts),
@@ -30,7 +32,9 @@ async function catalogStamp(): Promise<string> {
            (select max(updated_at)::text from course_reviews) as r,
            (select count(*)::int from lessons) as n`);
   const row = (rows as unknown as { rows: Array<Record<string, unknown>> }).rows?.[0] ?? (rows as unknown as Array<Record<string, unknown>>)[0];
-  return JSON.stringify(row);
+  // Bundled media can be released without editing a database row. Revalidate device
+  // catalogues when files, measured sizes or durations change as well.
+  return JSON.stringify({ database: row, media: LESSON_MEDIA });
 }
 
 export function invalidateCatalog() {
@@ -85,18 +89,21 @@ export async function getCatalog(opts: { includeDrafts?: boolean } = {}): Promis
         lessons: lessonRows
           .filter((l) => l.moduleId === m.id)
           .map((l) => {
+            const bundled = LESSON_MEDIA[`${course.id}:${l.key}`];
+            const mediaUrl = l.mediaUrl ?? bundled?.url;
+            const bundledVideo = bundled && mediaUrl === bundled.url;
             lessonIds.set(`${course.id}:${l.key}`, l.id);
             lessonKeysById.set(l.id, { courseId: course.id, key: l.key });
             return {
               id: l.key.split('/')[1],
               title: l.title,
-              minutes: l.minutes,
+              minutes: bundledVideo ? Math.ceil(bundled.durationSeconds / 60) : l.minutes,
               type: (l.type === 'practice' ? 'reading' : l.type) as LessonType,
               // Sizes are honest: until a video file is uploaded, a video lesson is its transcript
               // and quiz text (well under 0.1 MB), with no audio-only variant to offer.
-              sizeMb: l.type === 'video' && !l.mediaUrl ? 0.1 : l.sizeMb,
-              ...(l.audioSizeMb != null && l.mediaUrl ? { audioSizeMb: l.audioSizeMb } : {}),
-              ...(l.type === 'video' && !l.mediaUrl ? { mediaPending: true } : {}),
+              sizeMb: l.type === 'video' && !mediaUrl ? 0.1 : bundledVideo ? bundled.sizeMb : l.sizeMb,
+              ...(l.audioSizeMb != null && mediaUrl && !bundledVideo ? { audioSizeMb: l.audioSizeMb } : {}),
+              ...(l.type === 'video' && !mediaUrl ? { mediaPending: true } : {}),
             };
           }),
       }));
@@ -155,15 +162,20 @@ export async function getLessonPackage(courseId: string, lessonKey: string): Pro
   const row = rows[0];
   if (!row) return undefined;
   const content = row.content as Partial<LessonPackage>;
+  const contentKey = `${courseId}:${lessonKey}`;
+  const bundled = LESSON_MEDIA[contentKey];
+  const mediaUrl = row.mediaUrl ?? bundled?.url ?? null;
   return {
     lessonId: row.id,
     pkg: {
       capabilities: { worksOffline: true },
       ...content,
+      ...(row.contentVersion <= 2 && FREE_LESSON_NOTES[contentKey] ? { transcript: FREE_LESSON_NOTES[contentKey] } : {}),
       courseId,
       lessonKey,
       contentVersion: row.contentVersion,
-      mediaUrl: row.mediaUrl,
+      mediaUrl,
+      mediaSource: bundled && mediaUrl === bundled.url ? bundled.source : content.mediaUrl === mediaUrl ? content.mediaSource : undefined,
     },
   };
 }

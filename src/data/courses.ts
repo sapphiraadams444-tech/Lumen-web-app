@@ -1,4 +1,5 @@
 import type { Course, Lesson, LessonType, Module, Review } from './types';
+import { LESSON_MEDIA } from './lessonMedia';
 
 /**
  * Mock catalogue: 15 courses across 6 categories.
@@ -754,6 +755,21 @@ export const COURSES: Course[] = [
     tags: ['arduino', 'electronics', 'engineering', 'circuits', 'microcontroller', 'embedded', 'iot', 'sensors', 'robotics', 'c++', 'hardware'],
   },
 ];
+
+// The offline catalogue must show the same real media availability as the server.
+for (const course of COURSES) {
+  for (const module of course.modules) {
+    for (const lesson of module.lessons) {
+      if (lesson.type !== 'video') continue;
+      const media = LESSON_MEDIA[`${course.id}:${module.id}/${lesson.id}`];
+      lesson.mediaPending = !media;
+      lesson.sizeMb = media?.sizeMb ?? 0.1;
+      if (media) lesson.minutes = Math.ceil(media.durationSeconds / 60);
+      // No separate audio file is hosted: never promise an audio-only download.
+      delete lesson.audioSizeMb;
+    }
+  }
+}
 
 const BY_ID = new Map(COURSES.map((c) => [c.id, c]));
 

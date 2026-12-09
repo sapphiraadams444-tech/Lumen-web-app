@@ -1,12 +1,13 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
-import { CheckCircle2, ChevronDown } from '../ui/icons';
+import { CheckCircle2, ChevronDown, Lock } from '../ui/icons';
 import { useTranslation } from 'react-i18next';
 import type { Course, Module } from '../../data/types';
 import { lessonKey } from '../../lib/progress';
 import { cn } from '../../lib/cn';
 import { lessonTypeIcon } from './ContinueCard';
 import { useDuration } from './useDuration';
+import { isCourseComingSoon } from '../../shared/courseAvailability';
 
 interface ModuleListProps {
   course: Course;
@@ -20,6 +21,8 @@ interface ModuleListProps {
   lessonHref?: (moduleId: string, lessonId: string) => string;
   /** Not enrolled: lesson 1 gets a "Preview free" link to this path. */
   previewHref?: string;
+  /** A paid course the learner hasn't enrolled in: every lesson but the free preview shows a padlock. */
+  locked?: boolean;
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -28,7 +31,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
  * Week-by-week accordion (references: CourseDetails, MobileCourse): a big week number,
  * lesson count and minutes up front; the open week lists its lessons on a paper panel.
  */
-export function ModuleList({ course, completed = [], defaultOpen, modules, lessonHref, previewHref }: ModuleListProps) {
+export function ModuleList({ course, completed = [], defaultOpen, modules, lessonHref, previewHref, locked = false }: ModuleListProps) {
   const { t } = useTranslation();
   const duration = useDuration();
   const baseId = useId();
@@ -44,6 +47,8 @@ export function ModuleList({ course, completed = [], defaultOpen, modules, lesso
         const doneCount = m.lessons.filter((l) => done.has(lessonKey(m.id, l.id))).length;
         const moduleDone = doneCount === m.lessons.length && m.lessons.length > 0;
         const hasPreview = !!previewHref && m.id === course.modules[0]?.id;
+        // The padlock goes on a chapter when none of its lessons can be opened before enrolling.
+        const moduleLocked = locked && !hasPreview;
         const panelId = `${baseId}-${m.id}`;
         return (
           <li key={m.id} className={cn('overflow-hidden rounded-lg', isOpen ? 'bg-surface-sunken' : 'border-1.5 border-line')}>
@@ -61,7 +66,11 @@ export function ModuleList({ course, completed = [], defaultOpen, modules, lesso
                 </span>
                 <span className="sr-only">{t('course.module.week', { week: m.week })}</span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="font-bold text-ink">{m.title}</span>
+                  <span className="flex items-center gap-1.5 font-bold text-ink">
+                    {moduleLocked && <Lock aria-hidden className="h-4 w-4 shrink-0 text-ink-muted" />}
+                    <span className="min-w-0">{m.title}</span>
+                    {moduleLocked && <span className="sr-only">{t('course.module.locked')}</span>}
+                  </span>
                   <span className="text-sm font-normal text-ink-muted">
                     {t('course.module.summary', { count: m.lessons.length, duration: duration(minutes) })}
                     {hasPreview && <span className="md:hidden">{t('course.module.previewNote')}</span>}
@@ -83,10 +92,13 @@ export function ModuleList({ course, completed = [], defaultOpen, modules, lesso
                   const key = lessonKey(m.id, l.id);
                   const lessonDone = done.has(key);
                   const preview = hasPreview && key === firstLessonKey;
+                  const lessonLocked = locked && !lessonDone && !preview;
                   return (
                     <li key={l.id} className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-surface px-3 py-2 text-sm">
                       {lessonDone ? (
                         <CheckCircle2 aria-hidden className="h-5 w-5 shrink-0 text-success" />
+                      ) : lessonLocked ? (
+                        <Lock aria-hidden className="h-5 w-5 shrink-0 text-ink-muted" />
                       ) : (
                         <Icon aria-hidden className="h-5 w-5 shrink-0 text-ink-muted" />
                       )}
@@ -102,6 +114,7 @@ export function ModuleList({ course, completed = [], defaultOpen, modules, lesso
                           {' '}
                           {t(`course.lessonType.${l.type}`)}
                           {lessonDone ? `, ${t('course.module.done')}` : ''}
+                          {lessonLocked ? `, ${t('course.module.locked')}` : ''}
                         </span>
                       </span>
                       {preview && previewHref && (
@@ -112,6 +125,11 @@ export function ModuleList({ course, completed = [], defaultOpen, modules, lesso
                         >
                           {t('course.module.preview')}
                         </Link>
+                      )}
+                      {(isCourseComingSoon(course) || l.mediaPending) && (
+                        <span className="rounded-full bg-surface-sunken px-2 py-1 text-xs font-semibold text-ink-muted">
+                          {t(isCourseComingSoon(course) ? 'course.comingSoon' : 'course.videoComingSoon')}
+                        </span>
                       )}
                       <span className="shrink-0 text-ink-muted">{t('duration.minutes', { count: l.minutes })}</span>
                     </li>

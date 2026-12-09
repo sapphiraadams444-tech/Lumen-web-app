@@ -543,7 +543,7 @@ export const aiUsage = pgTable(
     /** Estimated cost in micro-dollars (1e-6 USD). */
     costMicros: integer('cost_micros').notNull().default(0),
     latencyMs: integer('latency_ms').notNull().default(0),
-    status: text('status').notNull(), // 'ok' | 'error' | 'timeout'
+    status: text('status').notNull(), // 'ok' | 'error' | 'timeout' | 'rate_limited'
     error: text('error'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
