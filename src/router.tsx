@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { createHashRouter, Navigate } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 import { AppShell } from './components/layout/AppShell';
 import { PublicLayout } from './components/layout/PublicLayout';
 import { FocusLayout } from './components/layout/FocusLayout';
@@ -109,7 +109,7 @@ export function preloadRoute(pathname: string) {
   if (page) void pages[page]().catch(() => undefined);
 }
 
-export const router = createHashRouter([
+export const router = createBrowserRouter([
   {
     // Signed-out world: landing, auth, onboarding. No app navigation.
     element: <PublicLayout />,
