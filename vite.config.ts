@@ -30,13 +30,39 @@ function devApi(): Plugin {
   };
 }
 
+/**
+ * Makes the built dist/index.html work when opened directly via file:// (double-click)
+ * as well as over HTTP(S): classic <script defer> without type="module" or crossorigin,
+ * and relative ./ paths for public assets.
+ */
+function fileProtocolHtml(): Plugin {
+  return {
+    name: 'lumen-file-protocol-html',
+    apply: 'build',
+    enforce: 'post',
+    transformIndexHtml(html) {
+      return html
+        .replace(/<script\s+type="module"\s+crossorigin\s+src="([^"]+)"\s*><\/script>/g, '<script defer src="$1"></script>')
+        .replace(/<link\s+rel="stylesheet"\s+crossorigin\s+href="([^"]+)"\s*\/?>/g, '<link rel="stylesheet" href="$1">')
+        .replace(/(href|src)="\/(?!\/)/g, '$1="./');
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), devApi(), serviceWorker()],
+  base: './',
+  plugins: [react(), devApi(), serviceWorker(), fileProtocolHtml()],
   // ES-module workers: the handwriting worker (src/features/studio/mfr) imports onnxruntime-web.
   worker: { format: 'es' },
   build: {
     target: 'es2020',
-    cssCodeSplit: true,
+    cssCodeSplit: false,
+    rollupOptions: {
+      output: {
+        format: 'iife',
+        inlineDynamicImports: true,
+      },
+    },
   },
   server: {
     host: true, // lets you open the dev server from a phone on the same Wi-Fi
