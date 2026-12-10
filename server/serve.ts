@@ -22,6 +22,8 @@ const PORT = Number(process.env.PORT ?? 4173);
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.wasm': 'application/wasm',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json',
   '.webmanifest': 'application/manifest+json',
@@ -58,8 +60,10 @@ const site = new Hono();
 site.all('/api/*', (c) => api.fetch(c.req.raw));
 site.get('*', async (c) => {
   const rel = decodeURIComponent(new URL(c.req.url).pathname).replace(/^\/+/, '');
-  // Real files first; any other path is a client-side route → the SPA shell.
-  const hit = (rel && (await file(rel))) || (await file('index.html'));
+  // Missing code/model files are real 404s, never HTML cached as a JS/WASM asset.
+  const asset = rel && (await file(rel));
+  if (!asset && /^(assets|fonts|icons|models)\//.test(rel)) return c.notFound();
+  const hit = asset || (await file('index.html'));
   if (!hit) return c.text('Run `npm run build` first.', 500);
   return new Response(new Uint8Array(hit.body), { headers: { 'Content-Type': hit.type, 'Cache-Control': cacheControl(hit.rel) } });
 });

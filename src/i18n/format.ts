@@ -77,8 +77,13 @@ export function formatDate(date: Date | string | number, locale: string, style: 
 
 /** 'A, B and C' with the locale's own conjunction. */
 const listFormats = new Map<string, Intl.ListFormat>();
+// Some browsers accept these locales but still use English conjunctions.
+const LIST_CONJUNCTIONS: Record<string, string> = { ha: 'da', yo: 'àti', ig: 'na' };
 
 export function formatList(items: string[], locale: string): string {
+  if (items.length < 2) return items.join('');
+  const conjunction = LIST_CONJUNCTIONS[locale.split('-')[0]];
+  if (conjunction) return `${items.slice(0, -1).join(', ')} ${conjunction} ${items.at(-1)}`;
   try {
     let lf = listFormats.get(locale);
     if (!lf) {

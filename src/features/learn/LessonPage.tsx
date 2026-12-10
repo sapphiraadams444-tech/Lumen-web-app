@@ -28,6 +28,7 @@ import { lessonPath } from '../../lib/recommend';
 import { QuizLesson, ReadingLesson, VideoLesson } from './LessonContent';
 import { usePublishHeight } from '../../hooks/usePublishHeight';
 import { LessonOutline } from './LessonOutline';
+import { localizeLessonPackage } from '../../i18n/content';
 
 /** The 3D Arduino workbench (three.js) loads only when an Arduino lesson opens. */
 const ArduinoWorkbench = lazy(() => import('../arduino/workbench/ArduinoWorkbench'));
@@ -99,7 +100,7 @@ function LessonHeader({ course, ref_, total, lessonsDone, closeTo, onOutline }: 
  */
 export default function LessonPage() {
   const { courseId = '', moduleId = '', lessonId = '' } = useParams();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const toast = useToast();
   const online = useOnline();
@@ -115,7 +116,8 @@ export default function LessonPage() {
   // The lesson body: device copy first, refreshed from the server; re-fetched after each sync
   // (a free enrolment made offline unlocks lessons once it reaches the server).
   const load = useLessonPackage(courseId, key, online, state.syncedAt);
-  const pkg = load.status === 'ready' ? load.pkg : null;
+  const sourcePackage = load.status === 'ready' ? load.pkg : null;
+  const pkg = useMemo(() => sourcePackage ? localizeLessonPackage(sourcePackage, i18n.language) : null, [sourcePackage, i18n.language]);
 
   // Simulator edits are kept on the device and synced as a simulator session.
   const simKey = `sim:${courseId}:${key}`;

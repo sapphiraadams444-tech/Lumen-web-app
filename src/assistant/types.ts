@@ -76,9 +76,9 @@ export interface IntentLexicon {
   short: string[];
   levels: Record<Level, string[]>;
   categories: Record<CategoryId, string[]>;
-  /** "under 4 weeks" (strictly less). Capture group 1 = number. */
+  /** "under 4 weeks" (strictly less). First populated capture group = number. */
   durationUnder: RegExp;
-  /** "4 weeks or less", "within 4 weeks". Capture group 1 = number. */
+  /** "4 weeks or less", "within 4 weeks". First populated capture group = number. */
   durationAtMost: RegExp;
   stopWords: string[];
 }

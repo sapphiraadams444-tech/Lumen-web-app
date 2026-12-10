@@ -7,10 +7,18 @@ const PRECACHE = __PRECACHE__;
 // Install: store the whole app (every screen's code, fonts, icons) so it opens with no signal.
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(SHELL)
-      .then((cache) => cache.addAll(PRECACHE))
-      .then(() => self.skipWaiting()),
+    (async () => {
+      const existed = (await caches.keys()).includes(SHELL);
+      try {
+        const cache = await caches.open(SHELL);
+        await cache.addAll(PRECACHE);
+        await self.skipWaiting();
+      } catch (error) {
+        // An incomplete install must not masquerade as the previous working version.
+        if (!existed) await caches.delete(SHELL);
+        throw error;
+      }
+    })(),
   );
 });
 
@@ -18,44 +26,53 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
-      const keys = (await caches.keys()).filter((k) => k.startsWith('lumen-shell-') && k !== SHELL).sort();
+      // CacheStorage.keys() is in creation order. Version hashes are not chronological.
+      const keys = (await caches.keys()).filter((k) => k.startsWith('lumen-shell-') && k !== SHELL);
       await Promise.all(keys.slice(0, -1).map((k) => caches.delete(k)));
       await self.clients.claim();
     })(),
   );
 });
 
+function usableAsset(request, response) {
+  if (!response || !response.ok) return false;
+  const path = new URL(request.url).pathname;
+  const type = (response.headers.get('content-type') || '').split(';')[0].trim();
+  if (/\.m?js$/.test(path)) return /^(application|text)\/(javascript|ecmascript)$/.test(type);
+  if (path.endsWith('.css')) return type === 'text/css';
+  return type !== 'text/html';
+}
+
 async function cacheFirst(request) {
+  const cache = await caches.open(SHELL);
+  const current = await cache.match(request, { ignoreSearch: false });
+  if (usableAsset(request, current)) return current;
   const hit = await caches.match(request, { ignoreSearch: false });
-  if (hit) return hit;
+  if (usableAsset(request, hit)) return hit;
   let res;
   try {
     res = await fetch(request);
   } catch {
     return Response.error();
   }
+  if (res.ok && !usableAsset(request, res)) return new Response('', { status: 502 });
   if (res.ok && request.method === 'GET') {
-    const cache = await caches.open(SHELL);
-    cache.put(request, res.clone());
+    await cache.put(request, res.clone()).catch(() => undefined);
   }
   return res;
 }
 
-/** The app page: from the cache at once (fast on 3G, works offline), refreshed in the background. */
+/** Keep the HTML and page chunks from the same installed build, including offline. */
 async function appShell(event) {
   const cache = await caches.open(SHELL);
   const cached = (await cache.match('/index.html')) || (await caches.match('/index.html'));
-  const refresh = fetch('/index.html', { cache: 'no-store' })
-    .then((res) => {
-      if (res.ok) cache.put('/index.html', res.clone());
-      return res;
-    })
-    .catch(() => null);
+  // A new worker atomically installs its HTML AND chunks. Replacing just this HTML
+  // with the next deploy's page can strand an offline tab with missing page files.
+  event.waitUntil(self.registration.update().catch(() => undefined));
   if (cached) {
-    event.waitUntil(refresh);
     return cached;
   }
-  return (await refresh) || new Response('Offline', { status: 503, headers: { 'content-type': 'text/plain' } });
+  return (await fetch('/index.html', { cache: 'no-store' }).catch(() => null)) || new Response('Offline', { status: 503, headers: { 'content-type': 'text/plain' } });
 }
 
 self.addEventListener('fetch', (event) => {

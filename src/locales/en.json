@@ -358,6 +358,10 @@
       "title": "Something went wrong",
       "body": "This page didn't load properly. Trying again usually fixes it."
     },
+    "pageFiles": {
+      "title": "This page’s files didn’t load",
+      "body": "Lumen may have just updated, or the connection may be unstable. Try again to load the latest page. Your saved progress is safe."
+    },
     "notFound": {
       "title": "We can't find that page",
       "body": "The link may be old or mistyped. Let's get you back on track.",
@@ -837,7 +841,7 @@
       "noAccount": "New to Lumen?",
       "welcome": "Welcome back, {{name}}!",
       "pitch": "Your next lesson is waiting.",
-      "pitchBody": "Pick up exactly where you left off, on any device. Your progress, streak and downloads come with you.",
+      "pitchBody": "Pick up where you left off on any device. Your progress and streak are saved to your account; downloads stay on the device where you saved them.",
       "welcomeBack": "Welcome back!"
     },
     "signup": {
@@ -1462,7 +1466,7 @@
       "title": "Quick answers",
       "offline": {
         "q": "Can I learn without data?",
-        "a": "Yes. Tap \"Download for offline\" on any lesson while you're on Wi-Fi. Turn on Lite mode to get audio instead of video, which uses about 85% less data."
+        "a": "Yes. Tap \"Download for offline\" on a lesson while you’re on Wi-Fi. Turn on Lite mode to save data; audio-only downloads are available where the lesson has them."
       },
       "liteMode": {
         "q": "What does Lite mode do?",
@@ -1470,7 +1474,7 @@
       },
       "language": {
         "q": "Can I use Lumen in Hausa, Yoruba or Igbo?",
-        "a": "Yes. Tap the language button at the top of the screen. Screens that aren't translated yet stay in English, and Ask Lumen replies in the language you choose."
+        "a": "Yes. Use the language button at the top, or the Language row in Profile on phones. Course names and practice labs follow your language. Video audio stays in its original language, and text without a translation stays in English."
       },
       "instalments": {
         "q": "How do instalments work?",
@@ -1738,6 +1742,19 @@
     "readFailedLocal": "The AI could not read the board, so your working was checked from this device’s reading. Fix any row below if it was misread.",
     "readUnsureOffline": "Some symbols were hard to read (highlighted). Check the rows below and correct them if needed.",
     "pack": {
+      "gateTitle": "Write it out, step by step",
+      "gateBody": "Download the handwriting pack once to write and check your maths on this device. Type is always available.",
+      "downloadPack": "Download handwriting pack",
+      "checking": "Checking handwriting pack…",
+      "downloadingLabel": "Downloading pack…",
+      "preparing": "Preparing handwriting…",
+      "preparingBody": "Download complete. We’re loading the reader and refreshing your board.",
+      "progress": "Handwriting pack download",
+      "once": "{{size}} MB · Download once, use offline",
+      "keepTyping": "Keep typing instead",
+      "onDevice": "On-device recognition. Works offline.",
+      "offline": "Connect to download the pack. You can keep typing and checking your working offline.",
+      "retry": "Try again",
       "offer": "Download the handwriting pack to read algebra and calculus (fractions, powers, roots, integrals, limits) on this device, even offline.",
       "download": "Download ({{size}} MB)",
       "downloadPlain": "Download",

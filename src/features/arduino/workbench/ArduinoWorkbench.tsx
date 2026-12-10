@@ -1,3 +1,4 @@
+import { contentText } from '../../../i18n/content';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -142,7 +143,8 @@ export default function ArduinoWorkbench(props: Props) {
 }
 
 function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: Props & { onFail: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const partLabel = (label: string | undefined) => label === undefined ? undefined : contentText(label, i18n.language);
   const tl = t as unknown as Loose;
   const id = useId();
   const { settings } = useSettings();
@@ -585,7 +587,7 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
                           pressed.includes(p.pin) ? 'border-accent bg-accent-soft' : 'border-ink bg-surface',
                         )}
                       >
-                        {p.label ?? t('sim.buttonPin', { pin: p.pin })}
+                        {partLabel(p.label) ?? t('sim.buttonPin', { pin: p.pin })}
                         <span className="text-xs font-normal text-ink-muted">{plugged ? t('sim.hold') : t('bench.parts.unplugged')}</span>
                       </button>
                     );
@@ -593,7 +595,7 @@ function Workbench({ title, sections, caps, savedCode, onRun, strip, onFail }: P
                     const isSensor = p.kind === 'sensor';
                     const min = isSensor ? p.min : p.kind === 'pot' ? 0 : 2;
                     const max = isSensor ? p.max : p.kind === 'pot' ? 1023 : 400;
-                    const label = p.kind === 'pot' ? (p.label ?? t('sim.pot')) : p.kind === 'ultrasonic' ? (p.label ?? t('sim.distance')) : p.label;
+                    const label = p.kind === 'pot' ? (partLabel(p.label) ?? t('sim.pot')) : p.kind === 'ultrasonic' ? (partLabel(p.label) ?? t('sim.distance')) : partLabel(p.label)!;
                     const unit = isSensor ? (p.unit ?? '') : p.kind === 'ultrasonic' ? t('sim.cm') : '';
                     return (
                       <label

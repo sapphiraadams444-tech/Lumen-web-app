@@ -1,6 +1,6 @@
 /**
- * UI languages. English is the default; Hausa, Yorùbá and Igbo are registered with starter
- * (draft) translations, and any key they don't have yet falls back to English.
+ * Learner UI languages. Hausa, Yorùbá and Igbo translations are drafts awaiting
+ * native review; newly added keys without translations fall back to English.
  */
 export const SUPPORTED_LANGUAGES = ['en', 'ha', 'yo', 'ig'] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];

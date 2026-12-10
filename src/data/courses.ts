@@ -1,10 +1,10 @@
 import type { Course, Lesson, LessonType, Module, Review } from './types';
 import { LESSON_MEDIA } from './lessonMedia';
+import { localizeCourse } from '../i18n/content';
 
 /**
- * Mock catalogue: 15 courses across 6 categories.
- * Content (titles, objectives, lessons, reviews) is course content, not UI copy,
- * so it lives here in the course's original language.
+ * Canonical catalogue. Display translations are applied separately, so server
+ * publishing, lesson identifiers, media languages and offline storage stay stable.
  */
 
 /** Optional 4th item: measured sizes that override the estimate (the seeded demo downloads use these). */
@@ -772,6 +772,16 @@ for (const course of COURSES) {
 }
 
 const BY_ID = new Map(COURSES.map((c) => [c.id, c]));
+let sourceCatalog = [...COURSES];
+let catalogLanguage = 'en';
+
+/** Rebuild from the source, never from a previously translated catalogue. */
+export function setCatalogLanguage(language: string): void {
+  catalogLanguage = language;
+  COURSES.splice(0, COURSES.length, ...sourceCatalog.map(c => localizeCourse(c, language)));
+  BY_ID.clear();
+  for (const c of COURSES) BY_ID.set(c.id, c);
+}
 
 /**
  * The list above is the catalogue bundled with the app (it works on first launch with no
@@ -780,9 +790,8 @@ const BY_ID = new Map(COURSES.map((c) => [c.id, c]));
  */
 export function replaceCatalog(next: Course[]): void {
   if (!next.length) return;
-  COURSES.splice(0, COURSES.length, ...next);
-  BY_ID.clear();
-  for (const c of COURSES) BY_ID.set(c.id, c);
+  sourceCatalog = [...next];
+  setCatalogLanguage(catalogLanguage);
 }
 
 export function getCourse(id: string): Course | undefined {

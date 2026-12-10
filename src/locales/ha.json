@@ -263,6 +263,75 @@
       "courses_other": "Kwasa-kwasai {{count}}",
       "free": "Fara kyauta",
       "offline": "Yana aiki ba tare da intanet ba"
+    },
+    "login": {
+      "link": "Shiga",
+      "submit": "Shiga",
+      "title": "Barka da dawowa",
+      "subtitle": "Shiga don ci gaba daga inda ka tsaya.",
+      "submitting": "Ana shiga…",
+      "noAccount": "Sabo ne a Lumen?",
+      "welcome": "Barka da dawowa, {{name}}!",
+      "pitch": "Darasinka na gaba yana jira.",
+      "pitchBody": "Ci gaba daga inda ka tsaya a kowace na'ura. Ci gabanka da jerin kwanaki suna nan a asusunka; abubuwan saukewa suna nan a na'urar da ka adana su.",
+      "welcomeBack": "Barka da dawowa!"
+    },
+    "server": {
+      "generic": "Mun samu matsala. Sake gwadawa nan da ɗan lokaci.",
+      "offline": "Ba ka kan intanet. Haɗa don shiga ko ƙirƙiri asusu.",
+      "rateLimited": "Ƙoƙari ya yi yawa. Jira 'yan mintuna ka sake gwadawa.",
+      "invalid_credentials": "Imel da kalmar sirri ba su dace ba.",
+      "email_taken": "Akwai asusu mai wannan imel tuni. Shiga maimakon haka.",
+      "reset_invalid": "Wannan mahaɗin sake saitawa ya ƙare ko an yi amfani da shi. Nemi sabon.",
+      "passwordCommon": "Wannan kalmar sirri ta yi sauƙin hasashe. Zaɓi mafi wahalar ganowa.",
+      "passwordDigits": "Yi amfani da haruffa da lambobi a kalmar sirrinka.",
+      "invalid": "Duba bayanan ka sake gwadawa."
+    },
+    "signup": {
+      "link": "Ƙirƙiri asusu",
+      "title": "Ƙirƙiri asusunka na kyauta",
+      "subtitle": "Fara koyo cikin ƙasa da minti ɗaya.",
+      "submit": "Ƙirƙiri asusu",
+      "submitting": "Ana ƙirƙirar asusunka…",
+      "haveAccount": "Kana da asusu tuni?",
+      "terms": "Muna adana sunanka na farko da imel kawai. Za ka iya sauke ko goge bayananka a Saituna kowane lokaci.",
+      "pitch": "Fara koyo cikin ƙasa da minti ɗaya.",
+      "pitchBody": "Kwasa-kwasan kyauta masu satifiket da za ka raba a WhatsApp da LinkedIn. Ba a buƙatar kati."
+    },
+    "demo": {
+      "title": "Asusun gwaji",
+      "body": "Wannan shigarwar gwaji ce. Yi amfani da mai koyon gwaji, Amina, don ganin kwasa-kwasan da ake koyo.",
+      "fill": "Cika bayanan gwaji"
+    },
+    "fields": {
+      "name": "Sunan farko",
+      "email": "Adireshin imel",
+      "emailHint": "Za mu tura satifiket ɗinka nan.",
+      "password": "Kalmar sirri",
+      "passwordHint": "Aƙalla haruffa {{min}}.",
+      "showPassword": "Nuna kalmar sirri"
+    },
+    "errors": {
+      "nameRequired": "Shigar da sunanka na farko don mu san abin kiranka.",
+      "emailRequired": "Shigar da adireshin imel ɗinka.",
+      "emailInvalid": "Shigar da imel kamar amina@gmail.com.",
+      "passwordRequired": "Shigar da kalmar sirrinka.",
+      "passwordShort": "Yi amfani da aƙalla haruffa {{min}}."
+    },
+    "forgot": {
+      "link": "Ka manta kalmar sirri?",
+      "title": "Sake saita kalmar sirrinka",
+      "subtitle": "Shigar da imel ɗinka, za mu tura maka mahaɗin zaɓen sabuwar kalmar sirri.",
+      "submit": "Tura mahaɗin sake saitawa",
+      "back": "Koma zuwa shiga",
+      "sentTitle": "Duba imel ɗinka",
+      "sentBody": "Idan akwai asusu mai wannan imel, mahaɗin sake saitawa yana kan hanya. Yana aiki na minti 30."
+    },
+    "reset": {
+      "title": "Zaɓi sabuwar kalmar sirri",
+      "subtitle": "Wannan zai fitar da kai daga duk sauran na'urori.",
+      "submit": "Adana sabuwar kalmar sirri",
+      "newLink": "Kana buƙatar sabon mahaɗi?"
     }
   },
   "offline": {
@@ -399,6 +468,10 @@
       "title": "Ba mu sami wannan shafin ba",
       "body": "Mai yiwuwa hanyar ta tsufa ko an rubuta ta ba daidai ba. Bari mu mayar da kai kan hanya.",
       "action": "Je gida"
+    },
+    "pageFiles": {
+      "title": "Fayilolin wannan shafin ba su buɗe ba",
+      "body": "Wataƙila an sabunta Lumen ko haɗin intanet yana tangal-tangal. Sake gwadawa domin buɗe sabon shafin. Ci gabanka da aka adana yana nan lafiya."
     }
   },
   "duration": {
@@ -442,9 +515,1400 @@
   },
   "lesson": {
     "videoNotes": "Bayanan darasi",
-    "generatedVideo": "Bidiyon darasi da AI ta ƙirƙira · Gemini Notebook",
+    "generatedVideo": "Bidiyon darasi da AI ya ƙirƙira · Gemini Notebook",
     "player": {
-      "pending": "Bidiyo yana zuwa nan ba da jimawa ba · {{minutes}}. Za ka iya karanta bayanan darasin a ƙasa."
+      "pending": "Bidiyo na nan tafe · {{minutes}}. Za ka iya karanta bayanan darasin a ƙasa.",
+      "play": "Kunna",
+      "pause": "Ɗan dakata",
+      "progress": "Ci gaban kunnawa",
+      "finished": "An gama. Nuna an kammala darasin idan ka shirya.",
+      "audioNote": "Sauti + rubutu · {{minutes}} · {{size}} MB",
+      "switchAudio": "Saurari sauti kawai · {{size}} MB",
+      "switchVideo": "Kalli bidiyo maimakon haka · {{size}} MB",
+      "saving": "Sauti kawai yana adana {{size}} MB a wannan darasin.",
+      "videoLabel": "Darasin bidiyo · {{minutes}} · {{size}} MB",
+      "liteHeld": "Yanayin Lite: ba a loda bidiyo ba · {{minutes}} · {{size}} MB",
+      "loadVideo": "Loda bidiyo · {{size}} MB"
+    },
+    "close": "Rufe darasi",
+    "position": "Darasi {{number}} cikin {{total}}",
+    "eyebrow": "Mako {{week}} · {{module}}",
+    "completed": "An gama",
+    "doneNote": "An kammala darasi",
+    "transcript": "Rubutun abin da aka faɗa",
+    "quiz": {
+      "questionLabel": "Tambaya {{number}} cikin {{total}}",
+      "score": "Ka amsa {{score}} cikin {{total}} daidai.",
+      "perfect": "Da kyau! Nuna an kammala don ci gaba.",
+      "keepGoing": "Karanta bayanan da ke ƙasa, sannan ka nuna an kammala ko ka sake gwadawa.",
+      "retry": "Sake gwadawa",
+      "answerAll_one": "Amsa ƙarin tambaya {{count}} tukuna.",
+      "answerAll_other": "Amsa ƙarin tambayoyi {{count}} tukuna.",
+      "correctAnswer": "Amsar daidai",
+      "yourAnswer": "Amsarka",
+      "meta_one": "Tambaya {{count}} · kusan minti {{minutes}} · za ka iya sake gwadawa",
+      "meta_other": "Tambayoyi {{count}} · kusan minti {{minutes}} · za ka iya sake gwadawa"
+    },
+    "actions": {
+      "check": "Duba amsoshi",
+      "complete": "Nuna an kammala",
+      "next": "Darasi na gaba",
+      "previous": "Na baya",
+      "finish": "Duba abin da ka samu",
+      "previousAria": "Darasi na baya"
+    },
+    "offline": {
+      "title": "Ba a sauke wannan darasi ba",
+      "body": "Haɗa da intanet don buɗe shi, ko zaɓi darasin da ka riga ka adana."
+    },
+    "toast": {
+      "moduleDone": "An kammala mako {{week}}! {{left}}"
+    },
+    "outline": {
+      "completed": "An kammala makonni {{done}} cikin {{total}}",
+      "title": "Tsarin kwas",
+      "button": "Tsari"
+    },
+    "headerMobile": "{{course}} · {{position}}",
+    "headerDesktop": "{{course}} · Mako {{week}} · {{module}}",
+    "positionQuiz": "{{position}} · {{type}}",
+    "lessonsDone": "An kammala darussa {{done}} cikin {{total}}",
+    "meta": "{{type}} · minti {{minutes}}",
+    "nextUp": "Na gaba: {{title}} · minti {{minutes}}",
+    "weekDoneAfter": "Za a kammala mako {{week}} bayan wannan",
+    "preview": {
+      "notice": "Kana kallon darasi na farko na {{course}} kyauta. Yi rajista don adana ci gabanka da buɗe duk darussa.",
+      "hint": "Kana jin daɗi? Yi rajista don ci gaba."
+    },
+    "loading": "Ana buɗe darasi…",
+    "locked": {
+      "title": "Yi rajista don buɗe wannan darasi",
+      "body": "Idan ka yi rajista ba tare da intanet ba, wannan zai buɗe da zarar rajistar ta daidaita."
+    },
+    "loadError": {
+      "title": "Wannan darasin bai loda ba",
+      "body": "Mun samu matsala. Sake gwadawa nan da ɗan lokaci."
+    },
+    "savedOnDevice": "An buɗe daga wannan na'urar",
+    "capabilities": {
+      "offline": "Yana aiki ba tare da intanet ba",
+      "simulator": "Kwaikwayo yana aiki ba tare da intanet ba",
+      "internet": "Ana buƙatar intanet: {{what}}",
+      "hardware": "Kayan gaske (na zaɓi): {{what}}",
+      "label": "Abin da wannan darasi ke buƙata"
+    },
+    "tabs": {
+      "label": "Sassan darasi",
+      "overview": "Bayani gaba ɗaya",
+      "wiring": "Haɗa wayoyi",
+      "code": "Lamba",
+      "specs": "Bayanan fasaha",
+      "practice": "Gwaji"
+    },
+    "exercise": {
+      "title": "Gwada da kanka",
+      "hint": "Nuna alama",
+      "solution": "Nuna mafita"
+    },
+    "safety": "Tsaro:"
+  },
+  "studio": {
+    "pack": {
+      "gateTitle": "Rubuta mataki-mataki",
+      "gateBody": "Sauke kunshin rubutun hannu sau ɗaya domin rubutawa da duba lissafinka a wannan na’urar. Zaɓin buga rubutu yana nan koyaushe.",
+      "downloadPack": "Sauke kunshin rubutun hannu",
+      "checking": "Ana duba kunshin rubutun hannu…",
+      "downloadingLabel": "Ana sauke kunshin…",
+      "preparing": "Ana shirya rubutun hannu…",
+      "preparingBody": "An gama saukewa. Ana kunna mai karanta rubutu da sabunta allonka.",
+      "progress": "Saukewar kunshin rubutun hannu",
+      "once": "{{size}} MB · Sauke sau ɗaya, yi amfani ba tare da intanet ba",
+      "keepTyping": "Ci gaba da buga rubutu",
+      "onDevice": "Ana karanta rubutu a na’urarka, ko ba tare da intanet ba.",
+      "offline": "Haɗa intanet domin sauke kunshin. Za ka iya ci gaba da bugawa da duba lissafinka ba tare da intanet ba.",
+      "retry": "Sake gwadawa",
+      "failed": "Ba a iya sauke ko kunna kunshin rubutun hannu ba. Za ka iya sake gwadawa.",
+      "ready": "Kunshin rubutun hannu ya shirya. Ana karanta rubutunka a wannan na’urar, ko ba tare da intanet ba.",
+      "remove": "Cire",
+      "downloading": "Ana sauke kunshin rubutun hannu: {{done}} cikin {{total}} MB",
+      "offer": "Sauke kunshin rubutun hannu don karanta algebra da calculus (ɓangarori, powers, roots, integrals, limits) a wannan na'ura, ko ba tare da intanet ba.",
+      "download": "Sauke ({{size}} MB)",
+      "downloadPlain": "Sauke"
+    },
+    "title": "Ɗakin Koyo Kai Tsaye",
+    "subtitle": "Yi aikin lissafi mataki ɗaya a kowane layi. Lumen yana duba kowane mataki a na'urarka ya kewaye farkon kuskure.",
+    "pick": "Zaɓi tambaya",
+    "task": {
+      "solve": "Warware {{expr}}",
+      "simplify": "Sauƙaƙa {{expr}}"
+    },
+    "offlineNote": "Dubawa yana aiki ba tare da intanet ba.",
+    "modeLabel": "Yadda kake rubuta aikinka",
+    "modes": {
+      "type": "Buga",
+      "write": "Rubuta da hannu"
+    },
+    "rows": "Aikinka, mataki ɗaya a kowane layi",
+    "rowLabel": "Mataki {{n}}",
+    "stepOk": "Mataki daidai",
+    "stepWrong": "Akwai kuskure a matakin",
+    "addRow": "Ƙara layi",
+    "tools": "Kayan allo",
+    "pen": "Alƙalami",
+    "eraser": "Magogi",
+    "clear": "Goge allo",
+    "boardLabel": "Allon rubutu: rubuta kowane mataki a layinsa, ko'ina a allo",
+    "read": "Karanta rubutun hannuna",
+    "readNote": "Yana tura hoto ɗaya na allo ga AI idan ka danna. Ba a tura komai yayin da kake rubutu.",
+    "aiOff": "Ba a kunna karanta rubutun hannu ba a wannan shafin. Buga matakanka don dubawa.",
+    "readOffline": "Karanta rubutun hannu yana buƙatar intanet. Buga matakanka idan babu intanet: dubawa yana aiki.",
+    "readDone": "Mun karanta allonka. Duba kowane layi ya dace da nufinka, sannan ka danna Duba aikina.",
+    "readFailed": "Ba mu iya karanta allon ba. Gwada rubutu mafi girma, ko ka buga matakan.",
+    "writeThenRead": "Rubuta mataki ɗaya a kowane layi, ko'ina a allo, sannan ka danna Miƙa. Za ka iya gyara duk layin da aka karanta ba daidai ba.",
+    "check": "Duba aikina",
+    "hint": "Alama",
+    "aiHint": "Nemi alama daga AI",
+    "aiFallback": "Alamar AI ba ta loda ba, ga alamar da ke cikin Lumen.",
+    "hintLocal": "Alama {{level}} cikin 3",
+    "hintAi": "Alamar AI {{level}} cikin 3",
+    "result": {
+      "solved": "Duk matakan daidai ne kuma an gama tambayar.",
+      "answer": "Amsa: x = {{answer}}",
+      "firstError": "Layi {{n}} shi ne farkon matakin da aka samu kuskure",
+      "unfinished": "Duk matakan zuwa yanzu daidai ne. Ci gaba zuwa amsar ƙarshe.",
+      "empty": "Rubuta aƙalla mataki ɗaya, sannan ka duba."
+    },
+    "hints": {
+      "none": "Komai daidai ne. Gwada tambaya ta gaba.",
+      "unfinished": {
+        "solve": "Bar x shi kaɗai: layin ƙarshe ya kamata ya zama x = wata lamba.",
+        "simplify": "Buɗe baka ka ka tara kalmomin lissafi iri ɗaya har babu abin da za a sake haɗawa."
+      },
+      "level1": "Duba layi {{n}} sosai. Shin da gaske daidai yake da layin da ke sama?",
+      "level3": "A layi {{n}} ne canjin ya faru. {{check}}",
+      "substitute": "Saka amsar layi na 1 a layi {{n}}: ɓangarorin biyu ya kamata su zama daidai.",
+      "tryNumber": "Gwada x = 2 a layin da ke sama da wannan layin: ya kamata ka sami lamba ɗaya.",
+      "kind": {
+        "syntax": "Ba a iya karanta wannan layi a matsayin lissafi. Duba ko lamba ko alama ta ɓace.",
+        "not_equation": "A tambayar warwarewa kowane layi na buƙatar alamar =.",
+        "sign_error": "An canza alama bisa kuskure. Idan term ya koma ɗaya ɓangaren, + yana zama −, − yana zama +.",
+        "one_side_only": "An ninka ko raba ɓangare ɗaya kawai. Duk abin da ka yi ga ɗaya, ka yi wa ɗayan.",
+        "not_equivalent": "Wannan layin bai yi daidai da na baya ba. Sake yin matakin a hankali.",
+        "unsupported": "Ɗakin yana duba daidaitattun lissafin layi. Bar x a ƙarfin 1."
+      }
+    },
+    "privacy": "Aikinka yana nan a wannan na'ura da asusunka. Ana tura shi ga AI ne kawai idan ka danna maɓallin AI.",
+    "submit": "Miƙa",
+    "submitNote": "Ana karanta rubutunka a wannan na'ura yayin rubutawa. Miƙa yana duba shi; idan karatun bai tabbata ba ne kawai ake tura hoto ɗaya ga AI.",
+    "submitNoteOffline": "Ana karanta rubutunka a wannan na'ura yayin rubutawa, ko babu intanet. Miƙa yana duba shi.",
+    "liveReading": "Ana karantawa a wannan na'ura",
+    "liveEmpty": "Fara rubutu: kowane layi zai bayyana a nan a matsayin rubutu.",
+    "readFailedLocal": "AI bai iya karanta allon ba, don haka an duba aikinka da karatun wannan na'urar. Gyara duk layin da aka karanta ba daidai ba.",
+    "readUnsureOffline": "Wasu alamomi sun yi wahalar karantawa (an haskaka su). Duba layukan da ke ƙasa ka gyara idan ya cancanta.",
+    "board": {
+      "howTo": "Rubuta ko'ina kamar a takarda: ana sa wa kowane layi lamba bisa tsarin farawa, kuma haka ake karantawa da dubawa. Za a iya rubuta tambayoyi da yawa a shafi ɗaya. Yatsa ɗaya, linzamin kwamfuta ko alƙalami na rubutu; yatsu biyu na motsawa da zuƙowa.",
+      "hand": "Motsa allo",
+      "undo": "Soke na ƙarshe",
+      "zoomIn": "Ƙara girma",
+      "zoomOut": "Rage girma",
+      "resetZoom": "Koma zuwa 100%",
+      "zoomLevel": "{{pct}}%",
+      "fit": "Nuna duk aikina",
+      "fullscreen": "Cikakken allo",
+      "exitFullscreen": "Fita daga cikakken allo"
+    }
+  },
+  "app": {
+    "documentTitle": "Lumen: koyi komai, ko da da 3G",
+    "name": "Lumen"
+  },
+  "learning": {
+    "tabs": {
+      "inProgress": "Ana kan koyo",
+      "completed": "An gama",
+      "downloads": "An sauke"
+    }
+  },
+  "labs": {
+    "title": "Dakunan gwaji",
+    "subtitle": "Koyi ta hanyar aiki: wasu suna aiki ba tare da intanet ba, wasu na buƙatar intanet don taimakon AI.",
+    "open": "Buɗe",
+    "comingSoon": "Na nan tafe",
+    "offline": "Yana aiki ba tare da intanet ba",
+    "needsInternet": "Yana buƙatar intanet",
+    "studio": {
+      "title": "Ɗakin Koyo Kai Tsaye",
+      "body": "Warware lissafi mataki-mataki. Ana duba kowane mataki a na'urarka."
+    },
+    "worlds": {
+      "title": "Duniyoyin Koyo",
+      "body": "Yanke shawara a aikin kwaikwayo. Duniya ta farko: samar da wutar hasken rana ga asibitin karkara."
+    },
+    "teach": {
+      "title": "Koyar da Abin da Ka Koya",
+      "body": "Bayyana batu ga ɗalibin AI. Zai gano guraben fahimtarka."
+    },
+    "paths": {
+      "title": "Hanyoyin koyo",
+      "body": "Faɗa wa Lumen burinka ka ka samu tsari mataki-mataki daga kwasa-kwasan Lumen."
+    },
+    "memory": {
+      "title": "Bayanan koyonka",
+      "body": "Duba abin da Lumen ya koya game da ƙarfinka da kura-kuran da kake maimaitawa."
+    },
+    "groups": {
+      "title": "Ƙungiyoyin karatu",
+      "body": "Koyi tare da abokan aji, raba bayanan karatu ku ƙarfafa juna."
+    },
+    "arduino": {
+      "title": "Na'urar kwaikwayon Arduino",
+      "body": "Rubuta sketch ka ka ga allon kwaikwayo yana amsawa a kwas ɗin Arduino."
+    },
+    "learnMore": "Ƙara sani",
+    "cloud": {
+      "offlineTitle": "Ba ka kan intanet",
+      "offlineBody": "Wannan aikin yana amfani da AI a sabobin Lumen, don haka yana buƙatar intanet. Duk abin da ka sauke yana ci gaba da aiki.",
+      "noAiTitle": "Ba a kunna taimakon AI ba tukuna",
+      "noAiBody": "Ba a saita sabis na AI na wannan sabar ba, don haka ba zai iya amsawa yanzu ba.",
+      "failed": "Wani abu ya samu matsala. Sake gwadawa.",
+      "limit": "Ka kai iyakar AI ta yau. Za ta sake buɗewa gobe."
+    }
+  },
+  "sim": {
+    "title": "Na'urar kwaikwayo (tana aiki ba tare da intanet ba)",
+    "run": "Gudanar",
+    "stop": "Dakatar",
+    "reset": "Mayar da lamba",
+    "codeLabel": "Lambar sketch (za ka iya gyarawa)",
+    "errorLine": "Layi {{line}}: {{message}}",
+    "board": "Allon kwaikwayo",
+    "ledPin": "LED · fil {{pin}}",
+    "on": "A kunne, haske {{percent}}%",
+    "off": "A kashe",
+    "rgb": "RGB LED",
+    "rgbValue": "Launi: ja {{r}}, kore {{g}}, shuɗi {{b}}",
+    "buttonPin": "Maɓalli · fil {{pin}}",
+    "hold": "Danna ka ka riƙe",
+    "pot": "Ƙugiyar juyawa",
+    "distance": "Nisa",
+    "cm": "cm",
+    "sliderLabel": "{{label}}: {{value}} {{unit}}",
+    "hz": "{{hz}} Hz",
+    "silent": "Shiru",
+    "buzzer": "Mai ƙara",
+    "servo": "Servo · {{angle}}°",
+    "lcd": "LCD 16×2",
+    "serial": "Allon Serial",
+    "serialEmpty": "Ba a buga komai ba tukuna. Danna Gudanar.",
+    "note": "Na'urar kwaikwayo tana aiki a na'urarka ba tare da intanet ba. Lokaci da halayen lantarki na allo na gaske na iya bambanta: gwada da kayan gaske kafin ka dogara da da'ira."
+  },
+  "courseDetails": {
+    "back": "Koma ga sakamako",
+    "fee": "Kuɗin kwas",
+    "lessons_one": "Darasi {{count}}",
+    "lessons_other": "Darussa {{count}}",
+    "objectives": "Abin da za ka koya",
+    "content": "Abubuwan kwas",
+    "contentSummary": "{{weeks}} · {{lessons}} · {{duration}}",
+    "instructor": "Mai koyarwarka",
+    "reviews": {
+      "title": "Abin da masu koyo ke cewa",
+      "basedOn_one": "bisa ra'ayi {{formatted}}",
+      "basedOn_other": "bisa ra'ayoyi {{formatted}}",
+      "stars_one": "Tauraro {{count}} cikin 5",
+      "stars_other": "Taurari {{count}} cikin 5",
+      "quote": "“{{text}}”",
+      "byline": "{{author}} · {{date}}"
+    },
+    "enrolCardLabel": "Yi rajista a wannan kwas",
+    "yourProgress": "Ci gabanka",
+    "cta": {
+      "enrol": "Yi rajista yanzu",
+      "enrolFree": "Yi rajista kyauta",
+      "continue": "Ci gaba da koyo",
+      "certificate": "Duba satifiket ɗinka"
+    },
+    "included": {
+      "title": "Abin da za ka samu",
+      "lessons_one": "Darasi {{count}} · {{duration}}",
+      "lessons_other": "Darussa {{count}} · {{duration}}",
+      "pace_one": "Mako {{count}}, a hankalinka",
+      "pace_other": "Makonni {{count}}, a hankalinka",
+      "offline": "Sauke darussa don koyo ba tare da intanet ba",
+      "certificate": "Satifiket da za ka raba a WhatsApp da LinkedIn"
+    },
+    "notFound": {
+      "title": "Ba mu sami wannan kwas ba",
+      "body": "Wataƙila an matsar da shi, ko mahaɗin ba daidai ba ne. Gwada nema.",
+      "action": "Bincika kwasa-kwasai"
+    },
+    "freeForever": "babu kuɗi, har abada",
+    "noPaymentStep": "babu matakin biyan kuɗi",
+    "freeNote": "Babu matakin biyan kuɗi. Za ka iya fara darasi na 1 nan take.",
+    "paidNote": "Za ka zaɓi yadda za ka biya a mataki na gaba. Babu ƙarin kuɗi.",
+    "instalmentsShort": "ko 3 × {{amount}} · babu ƙarin kuɗi",
+    "weeksHours": "{{weeks}} · {{hours}}",
+    "hours_one": "Awa {{count}}",
+    "hours_other": "Awanni {{count}}",
+    "ratingLine_one": "★ {{rating}} (ra'ayi {{formatted}})",
+    "ratingLine_other": "★ {{rating}} (ra'ayoyi {{formatted}})"
+  },
+  "bench": {
+    "stageLabel": "Bencin 3D na {{title}}",
+    "hint": "Ja don juya · Shift/ja da dama ko WASD don motsawa · Gungura don zuƙowa · R / F don karkata",
+    "hintTouch": "Yatsa ɗaya na juya benci · yatsu biyu na zuƙowa da motsawa",
+    "interactHint": "Danna sassa don amfani da su: riƙe maɓalli, ja ƙugiyar juyawa.",
+    "view": {
+      "toolbar": "Sarrafa kallo",
+      "left": "Juya hagu (Q)",
+      "right": "Juya dama (E)",
+      "zoomIn": "Ƙara girma",
+      "zoomOut": "Rage girma",
+      "reset": "Mayar da kallo",
+      "flow": "Nuna gudanawar lantarki",
+      "schematic": "Nuna zanen da'ira",
+      "labels": "Nuna sunaye",
+      "tiltUp": "Karkata sama (R)",
+      "tiltDown": "Karkata ƙasa (F)",
+      "full": "Cikakken allo",
+      "exitFull": "Fita daga cikakken allo"
+    },
+    "schematic": "Zanen da'ira",
+    "closeSchematic": "Rufe zanen da'ira",
+    "inputs": "Abubuwan shigarwa",
+    "outputs": "Abubuwan fitowar allo",
+    "ledState": "LED fil {{pin}}: {{state}}",
+    "lcdState": "LCD: {{text}}",
+    "lcdOff": "LCD: a kashe",
+    "flowNote": "Ana nuna gudanawar lantarki yayin da sketch ke aiki: ɗigo suna tafiya a wayoyin da ke ɗaukar lantarki.",
+    "codeNote": "Gyara ka ka gudanar da wannan sketch a “Gwada da kanka” a ƙasan benci.",
+    "info": "Jagorar darasi",
+    "try": {
+      "title": "Gwada da kanka",
+      "run": "Gudanar",
+      "stop": "Dakatar",
+      "reset": "Mayar da lamba",
+      "copy": "Kwafi lamba",
+      "copied": "An kwafi",
+      "expand": "Faɗaɗa editan",
+      "collapse": "Rage editan",
+      "codeLabel": "Lambar sketch (za ka iya gyarawa)",
+      "serial": "Allon Serial",
+      "clear": "Goge",
+      "empty": "Ba a buga komai ba tukuna.",
+      "ready": "A shirye. Danna Gudanar don fara sketch.",
+      "running": "Yana aiki · daƙiƙa {{seconds}} na lokacin sketch",
+      "stopped": "An dakatar",
+      "failed": "An dakatar: gyara kuskuren ka ka sake gudanarwa",
+      "offline": "Yana aiki a na'urarka. Ba ya buƙatar intanet."
+    },
+    "lessons": {
+      "title": "Darussa",
+      "progress": "An gama {{done}} cikin {{total}}",
+      "number": "Darasi {{number}}",
+      "done": "An gama",
+      "current": "Kana nan",
+      "label": "Darussa a wannan kwas"
+    },
+    "callouts": {
+      "usb": {
+        "title": "Mashigar USB",
+        "body": "Wuta da sababbin sketch suna zuwa nan daga kwamfutarka."
+      },
+      "mcu": {
+        "title": "Microcontroller",
+        "body": "Guntu da ke gudanar da sketch: setup() sau ɗaya, sannan loop() har abada."
+      },
+      "digital": {
+        "title": "Filolin dijital 0–13",
+        "body": "Kowane fil yana ON (5 V) ko OFF (0 V). Filolin da aka sa ~ suna iya rage haske."
+      },
+      "jack": {
+        "title": "Mashigar wuta",
+        "body": "7–12 V daga baturi ko adafta idan ba a haɗa USB ba."
+      },
+      "power": {
+        "title": "Filolin wuta",
+        "body": "5V, 3.3V da GND suna samar da wuta ga sassan breadboard."
+      },
+      "analog": {
+        "title": "Filolin analog A0–A5",
+        "body": "Karanta ƙarfin lantarki a matsayin lamba daga 0 zuwa 1023."
+      },
+      "reset": {
+        "title": "Maɓallin sake farawa",
+        "body": "Yana sake fara sketch daga farko."
+      },
+      "builtin": {
+        "title": "LED na cikin allo",
+        "body": "An sa masa L. An haɗa shi da fil 13 a allon."
+      },
+      "pin": {
+        "title": "Fil {{pin}}",
+        "body": "Sketch ɗinka yana sarrafa wannan fil. Wayar na kai shi breadboard."
+      },
+      "gnd": {
+        "title": "Layin GND",
+        "body": "Kowace da'ira tana komawa nan. Wayoyin baƙaƙe su ne ground."
+      },
+      "led": {
+        "title": "LED a fil {{pin}}",
+        "body": "Ƙafa mai tsawo (+) zuwa fil, gajeriya (−) zuwa GND."
+      },
+      "resistor": {
+        "title": "Resistor {{ohms}}",
+        "body": "Yana iyakance gudanawar lantarki don kada sashen ya lalace."
+      },
+      "rgb": {
+        "title": "RGB LED",
+        "body": "LED uku a ɗaya: ja a {{r}}, kore a {{g}}, shuɗi a {{b}}."
+      },
+      "button": {
+        "title": "Maɓalli a fil {{pin}}",
+        "body": "Danna ka ka riƙe: fil zai karanta LOW yayin dannawa."
+      },
+      "pot": {
+        "title": "Ƙugiyar juyawa a {{pin}}",
+        "body": "Ja ta a gefe don juyawa. Ƙafar tsakiya tana zuwa {{pin}}."
+      },
+      "ldr": {
+        "title": "Firikwensin haske a {{pin}}",
+        "body": "Haske mai ƙarfi yana ba da ƙimar da ta fi girma. Canza da madannin zamewa."
+      },
+      "tmp36": {
+        "title": "Firikwensin zafin jiki a {{pin}}",
+        "body": "Sashen lebur yana fuskantarka: 5 V, sigina, GND."
+      },
+      "soil": {
+        "title": "Firikwensin danshin ƙasa a {{pin}}",
+        "body": "Yana ba da ƙimar da ke canzawa da danshin ƙasa."
+      },
+      "ultrasonic": {
+        "title": "Firikwensin nisa",
+        "body": "Trig a fil {{trig}}, Echo a fil {{echo}}. Ja tubalin lemu don motsa abin."
+      },
+      "lcd": {
+        "title": "LCD 16×2",
+        "body": "Allon I2C: SDA zuwa A4, SCL zuwa A5."
+      },
+      "buzzer": {
+        "title": "Mai ƙara a fil {{pin}}",
+        "body": "tone() yana sa shi ƙara. Yana haskawa yayin kunnawa."
+      },
+      "servo": {
+        "title": "Servo a fil {{pin}}",
+        "body": "Yana juya hannunsa zuwa kusurwar da ka rubuta, 0–180°."
+      },
+      "unplugged": {
+        "title": "Ba a haɗa ba",
+        "body": "Wannan wayar ta fita daga allo, don haka allon ba zai isa wannan sashen ba."
+      }
+    },
+    "parts": {
+      "title": "Sassanka",
+      "note": "Canza abin da ke kan benci ka ka ga abin da zai faru: cire waya, matsar da sashe zuwa wani fil, ko ƙara sababbin sassa. Sketch ɗinka zai ci gaba da aiki da sabuwar da'ira.",
+      "reset": "Koma zuwa sassan darasin",
+      "empty": "Bencin babu komai. Ƙara sashe a ƙasa.",
+      "add": "Ƙara sashe",
+      "noRoom": "Babu wuri: an cika breadboard ko filolin da ake buƙata, ko kuma akwai irin sashen.",
+      "pin": "Fil",
+      "colour": "Launi",
+      "trig": "Trig",
+      "echo": "Echo",
+      "lcdPins": "SDA A4 · SCL A5",
+      "plugged": "An haɗa",
+      "unplugged": "Ba a haɗa ba",
+      "remove": "Cire {{part}}",
+      "celsius": "°C",
+      "floating": "{{label}}: ba a haɗa ba, don haka fil yana karanta hayaniyar bazata",
+      "kinds": {
+        "led": "LED",
+        "rgb": "RGB LED",
+        "button": "Maɓallin dannawa",
+        "pot": "Ƙugiyar juyawa (potentiometer)",
+        "light": "Firikwensin haske",
+        "temp": "Firikwensin zafin jiki",
+        "soil": "Firikwensin danshin ƙasa",
+        "buzzer": "Mai ƙara",
+        "servo": "Motar servo",
+        "ultrasonic": "Firikwensin nisa",
+        "lcd": "Allon LCD"
+      },
+      "colours": {
+        "red": "Ja",
+        "yellow": "Rawaya",
+        "green": "Kore",
+        "blue": "Shuɗi",
+        "white": "Fari"
+      }
+    }
+  },
+  "teach": {
+    "title": "Koyar da Abin da Ka Koya",
+    "subtitle": "Bayyana batu da kalmominka ga ɗalibin AI. Koyarwa tana taimaka maka gano abin da ka fahimta sosai.",
+    "concept": "Batun da za ka koyar",
+    "conceptHint": "Misali: dokar Ohm, ko menene function",
+    "course": "Kwas mai alaƙa (na zaɓi)",
+    "noCourse": "Babu kwas",
+    "explain": "Bayyana wa ɗalibin",
+    "reply": "Amsarka",
+    "send": "Tura",
+    "newTopic": "Sabon batu",
+    "conversation": "Tattaunawa",
+    "studentLabel": "Ɗalibin AI",
+    "assessment": "Yadda ka bayyana da kyau",
+    "understanding": "Fahimtar da aka nuna: {{n}}%",
+    "correct": "Abin da ka yi daidai",
+    "gaps": "Abin da za ka sake dubawa",
+    "aiNote": "AI ne ya rubuta wannan tantancewar kuma yana iya yin kuskure. Ana adana shi a bayanan koyonka."
+  },
+  "paths": {
+    "title": "Hanyoyin koyo",
+    "subtitle": "Faɗa wa Lumen abin da kake so ka cim ma. Za ka sami tsari da aka jera daga kwasa-kwasan Lumen.",
+    "goal": "Burinka",
+    "goalHint": "Misali: Ina so in gina firikwensin mai amfani da hasken rana da Arduino",
+    "create": "Gina hanyata",
+    "offline": "Gina hanya yana buƙatar intanet. Hanyoyin da aka adana za su bayyana idan ka koma kan intanet.",
+    "rulesNote": "Ba a kunna AI ba, don haka Lumen zai haɗa burinka da kwasa-kwasai ta kalmar nema.",
+    "sourceAi": "An tsara da AI, an haɗa da kwasa-kwasan Lumen na gaske",
+    "sourceRules": "An haɗa da kwasa-kwasan Lumen ta kalmar nema",
+    "supplement": "Ƙari: ba kwas na Lumen ba ne",
+    "delete": "Goge",
+    "none": "Ba ka gina wata hanya ba tukuna.",
+    "status": {
+      "todo": "Ba a fara ba",
+      "inProgress": "Ana kan koyo",
+      "done": "An gama"
+    },
+    "step": "{{n}}."
+  },
+  "memory": {
+    "title": "Bayanan koyonka",
+    "subtitle": "Abin da Lumen ya koya daga gwaje-gwaje, darussa da atisayenka. Kai kaɗai za ka iya gani.",
+    "privacyTitle": "Kana da iko",
+    "privacyBody": "Lumen yana amfani da wannan taƙaitaccen bayani don daidaita taimakon AI. Ba ya haɗa bayananka na rubutu, suna ko imel.",
+    "personalisationOff": "An kashe daidaita AI da kai, don haka taimakon AI ba ya amfani da wannan bayanin.",
+    "settingsLink": "Canza a saituna",
+    "offlineTitle": "Haɗa don ganin bayananka",
+    "offlineBody": "Ana adana bayanan koyonka a sabobin Lumen. Ana adana atisayenka idan babu intanet kuma za a ƙara shi idan ka sake haɗawa.",
+    "emptyTitle": "Babu komai tukuna",
+    "emptyBody": "Yi gwaji, gama darasi ko yi atisaye a Ɗakin Koyo don bayananka su fara cikawa.",
+    "mastery": "Ƙwarewa",
+    "patterns": "Abubuwan da Lumen ya lura da su",
+    "evidence_one": "Bisa hujja {{count}}",
+    "evidence_other": "Bisa hujjoji {{count}}",
+    "times_one": "Sau {{count}}",
+    "times_other": "Sau {{count}}",
+    "kind": {
+      "misconception": "An lura da kuskure",
+      "strength": "Ƙarfi"
+    },
+    "skill": {
+      "world": "Asibitin hasken rana: {{skill}}"
+    },
+    "clear": "Goge bayanan koyona",
+    "confirmClear": "Wannan yana goge ƙwarewarka da abubuwan da aka lura. Kwasa-kwasai da ci gabanka za su kasance.",
+    "clearYes": "I, goge",
+    "percent": "{{n}}%"
+  },
+  "groups": {
+    "title": "Ƙungiyoyin karatu",
+    "body": "Ƙungiyoyin karatu na nan tafe. Za ka iya koyo tare da abokan aji, raba bayanan karatu ku ƙarfafa juna.",
+    "back": "Koma zuwa dakunan gwaji"
+  },
+  "notes": {
+    "title": "Bayanan karatuna",
+    "label": "Ƙara bayani",
+    "editLabel": "Gyara bayani",
+    "hint": "Ana adanawa nan take a wannan waya, da asusunka idan kana kan intanet. Kai kaɗai za ka iya ganin bayananka.",
+    "save": "Adana bayani",
+    "edit": "Gyara",
+    "delete": "Goge",
+    "onDevice": "An adana a wannan na'ura, ana jiran daidaitawa",
+    "synced": "An daidaita · {{date}}",
+    "savedOnline": "An adana.",
+    "savedOffline": "An adana a wannan na'ura. Zai daidaita idan ka koma kan intanet."
+  },
+  "worlds": {
+    "title": "Duniyoyin Koyo",
+    "subtitle": "Yanke shawara a aikin kwaikwayo. Ana ƙididdige kowane sakamako a wayarka, don haka yana aiki ba tare da intanet ba.",
+    "check": "Duba",
+    "next": "Mataki na gaba",
+    "restart": "Sake farawa",
+    "less": "Rage {{what}}",
+    "more": "Ƙara {{what}}",
+    "moreTitle": "Ƙarin duniyoyi",
+    "supervisor": {
+      "ask": "Tambayi mai kulawar AI",
+      "aiLabel": "Mai kulawar AI (yana iya yin kuskure)",
+      "errorLabel": "Ba a samun mai kulawa",
+      "failed": "Mai kulawar bai iya amsawa yanzu ba. Dubawar da ke sama tana aiki.",
+      "offline": "Mai kulawar AI yana buƙatar intanet. Dubawar da ke sama tana aiki ba tare da intanet ba.",
+      "unavailable": "Ba a samun mai kulawar AI a wannan sabar tukuna."
+    },
+    "solar": {
+      "title": "Samar da wuta ga asibitin karkara",
+      "brief": "Kai ne injiniyan ƙaramin asibitin da ba shi da wutar jama'a. Dole firijin rigakafi kada ya taɓa kashewa. Tsara na'urar hasken rana da baturi a cikin kasafi.",
+      "loadsCaption": "Na'urorin asibiti",
+      "col": {
+        "device": "Na'ura",
+        "watts": "Watts",
+        "hours": "Lokacin kunnawa"
+      },
+      "loads": {
+        "fridge": "Firijin rigakafi",
+        "lights": "Fitilolin LED (4)",
+        "laptop": "Kwamfutar bayanan asibiti",
+        "phones": "Cajin waya"
+      },
+      "hoursRange": "{{from}}:00–{{to}}:00 (awa {{n}})",
+      "facts": "Kowane panel {{panel}} W ne. Wurin yana samun awanni {{sun}} na cikakken rana a rana. Kashi {{eff}}% na fitowar panel ne kawai ke isa baturi bayan asarar waya da zafi. Ya kamata a yi amfani da {{usable}}% na ƙarfin baturi kawai.",
+      "stage": {
+        "load": "1. Makamashin rana",
+        "panels": "2. Panelolin hasken rana",
+        "battery": "3. Baturi",
+        "cloudy": "4. Rana mai gizagizai",
+        "done": "An gama"
+      },
+      "load": {
+        "task": "Watt-hours (Wh) nawa asibitin ke amfani da su a rana? Ninka watts na kowace na'ura da awanninta, sannan ka haɗa su.",
+        "label": "Makamashin rana (Wh)",
+        "ok": "Daidai: {{wh}} Wh a rana.",
+        "wrong": "Bai yi daidai ba. Ga kowace na'ura, ninka watts da awannin kunnawa, sannan ka haɗa sakamako huɗu.",
+        "watts": "Wannan ya yi kama da jimlar watts. Makamashi shi ne watts × awanni: ninka kowace na'ura da tsawon lokacin aikinta."
+      },
+      "panels": {
+        "task": "Paneloli nawa kake buƙata don rana ɗaya mai haske ta samar da aƙalla makamashin rana ɗaya?",
+        "ok": "Da kyau: {{wh}} Wh a rana ya rufe buƙatar {{load}} Wh.",
+        "short": "Bai isa ba: {{wh}} Wh a rana bai kai {{load}} Wh da asibitin ke amfani da shi ba. Ka tuna: watts × awannin rana × inganci."
+      },
+      "panelsLabel": "Paneloli",
+      "battery": {
+        "task": "Daga 18:00 zuwa 07:00 babu rana. Yaya girman baturin da zai ba asibitin wuta duk dare ya kamata ya kasance?",
+        "ok": "Da kyau: dare yana buƙatar {{night}} Wh kuma baturinka zai iya bayar da {{usable}} Wh cikin aminci.",
+        "short": "Ya yi ƙanƙanta: dare yana buƙatar {{night}} Wh amma baturinka zai iya bayar da {{usable}} Wh kawai cikin aminci. Wani ɓangaren baturi ne kawai ake iya amfani da shi."
+      },
+      "batteryLabel": "Baturi (Wh)",
+      "cloudy": {
+        "task": "Gobe za a yi gizagizai: kashi 35% na hasken rana kawai. Gyara tsarinka don firiji kada ya rasa wuta cikin kwana biyu, kuma kada ka wuce {{budget}}.",
+        "submit": "Gudanar da gwajin kwana biyu",
+        "ok": "Firiji ya ci gaba da aiki kwana biyu, a kan {{cost}}. Ka tsara da kyau.",
+        "down": "Firiji ya rasa wuta na awanni {{hours}}. Ƙara paneloli ko baturi.",
+        "budget": "Firiji yana aiki, amma {{cost}} ya wuce kasafin {{budget}}. Nemo tsari mai araha."
+      },
+      "chartLabel": "Cajin baturi cikin kwana biyu. Firiji ya rasa wuta na awanni {{hours}}.",
+      "day1": "Rana ta 1: rana mai haske",
+      "day2": "Rana ta 2: gizagizai",
+      "hoursN": "Awa {{n}}",
+      "stat": {
+        "generation": "Makamashin rana mai haske",
+        "usable": "Baturin da ake iya amfani da shi",
+        "fridgeDown": "An kashe firiji",
+        "cost": "Kuɗi"
+      },
+      "done": {
+        "title": "Asibitin ya samu wuta",
+        "body": "Tsarinka: paneloli {{panels}} da baturin {{battery}} Wh a kan {{cost}}. An adana wannan sakamako a bayanan koyonka."
+      },
+      "wh": "{{n}} Wh"
+    }
+  },
+  "settings": {
+    "notifications": {
+      "deadlines": "Tunatarwar wa'adi",
+      "deadlinesHint": "Tunatarwa kwana biyu kafin wa'adi.",
+      "weeklyGoal": "Duba burin mako",
+      "mockNote": "Gwaji: ana adana zaɓinka amma ba a aika sanarwa ta gaske.",
+      "weeklyGoalHint": "Taƙaitaccen bayani kowane Lahadi.",
+      "newCourses": "Sababbin kwasa-kwasai dominka",
+      "newCoursesHint": "Idan kwas ya dace da abubuwan da kake sha'awa."
+    },
+    "sections": {
+      "learning": "Koyo",
+      "data": "Data da abubuwan saukewa",
+      "notifications": "Sanarwa",
+      "motion": "Sauƙin amfani",
+      "help": "Taimako da tallafi"
+    },
+    "weeklyGoal": {
+      "label": "Burin mako",
+      "hint": "Lokacin da kake so ka kashe a koyo kowane mako.",
+      "none": "Babu buri"
+    },
+    "wifiOnly": {
+      "label": "Sauke ta Wi-Fi kawai",
+      "hint": "Yana adana datar wayarka. Saukewa yana jira sai kana kan Wi-Fi."
+    },
+    "downloads": {
+      "label": "Sarrafa abubuwan da aka sauke"
+    },
+    "motion": {
+      "label": "Rage motsi",
+      "hint": "Lumen yana bin saitin na'urarka. Kunna wannan don dakatar da duk motsin manhaja."
+    },
+    "help": {
+      "hint": "Tambayoyin kwasa-kwasai, biyan kuɗi da asusunka. Tambayi Lumen yana nan kusa."
+    },
+    "about": "Samfurin Lumen · bayanan gwaji kawai · babu abin da ke fita daga wannan na'ura"
+  },
+  "help": {
+    "title": "Cibiyar taimako",
+    "subtitle": "Tambayi Lumen komai, ko sami amsa mai sauri a ƙasa.",
+    "assistant": {
+      "title": "Tambayi mataimakin Lumen",
+      "body": "Amsoshi nan take game da kwasa-kwasai, kuɗi, ci gabanka, yadda Lumen ke aiki da duk abin da kake son sani.",
+      "action": "Buɗe mataimaki"
+    },
+    "faq": {
+      "title": "Amsoshi masu sauri",
+      "offline": {
+        "q": "Zan iya koyo ba tare da data ba?",
+        "a": "I. Danna “Sauke don amfani ba tare da intanet ba” a darasi yayin da kake kan Wi-Fi. Kunna yanayin Lite don rage amfani da data; akwai sauti kawai idan darasin yana da shi."
+      },
+      "liteMode": {
+        "q": "Me yanayin Lite ke yi?",
+        "a": "Yana adana data: bidiyo ba sa loda sai ka danna, saukewa yana amfani da sauti idan akwai shi, kuma ana kashe ado da motsi. Kunna ko kashe shi da maɓallin Lite a saman allo."
+      },
+      "language": {
+        "q": "Zan iya amfani da Lumen da Hausa, Yorùbá ko Igbo?",
+        "a": "I. Yi amfani da maɓallin harshe a sama, ko zaɓin Harshe a Shafin Kai a waya. Sunayen kwasa-kwasai da dakunan gwaji suna bin harshenka. Ba a sauya yaren sautin bidiyo ba, kuma rubutun da ba a fassara ba zai kasance da Turanci."
+      },
+      "instalments": {
+        "q": "Yaya biyan kashi-kashi ke aiki?",
+        "a": "Ana iya raba kuɗin kwasa-kwasan da suka wuce ₦10,000 zuwa kashi 3 na wata ba tare da ƙarin kuɗi ba. Za ka fara koyo bayan biyan farko."
+      },
+      "certificate": {
+        "q": "Shin raba satifiket kyauta ne?",
+        "a": "I. Sauke su a matsayin hoto ko PDF, raba a WhatsApp, ko ƙara su a bayananka na LinkedIn."
+      },
+      "profilePicture": {
+        "q": "Zan iya ƙara hoton shafin kaina?",
+        "a": "Ba tukuna ba. Alamar shafin kai tana nuna haruffan farkon sunanka."
+      }
+    }
+  },
+  "downloads": {
+    "action": "Sauke don amfani ba tare da intanet ba · {{size}} MB",
+    "actionAudio": "Sauke sauti don amfani ba tare da intanet ba · {{size}} MB",
+    "downloading": "Ana saukewa… {{percent}}%",
+    "progressLabel": "Ci gaban saukewa",
+    "savedLabel": "Akwai ba tare da intanet ba · {{size}} MB",
+    "savedAudio": "Akwai sauti ba tare da intanet ba · {{size}} MB",
+    "saved": "An adana don amfani ba tare da intanet ba · {{size}} MB",
+    "remove": "Cire",
+    "removeNamed": "Cire abin da aka sauke: {{lesson}}",
+    "removed": "An cire abin da aka sauke. An sami sarari.",
+    "needOnline": "Haɗa da intanet don sauke wannan darasi.",
+    "summary_one": "An adana darasi {{count}} · {{size}} MB a wannan na'ura",
+    "summary_other": "An adana darussa {{count}} · {{size}} MB a wannan na'ura",
+    "worksOffline": "Waɗannan suna aiki ba tare da intanet ba.",
+    "empty": {
+      "title": "Babu abin da aka sauke tukuna",
+      "body": "Buɗe darasi ka danna “Sauke don amfani ba tare da intanet ba” don koyo daga baya ba tare da data ba.",
+      "action": "Je zuwa kwasa-kwasana"
+    },
+    "title": "Abubuwan da aka sauke",
+    "intro": "Darussan da aka adana a wannan na'ura. Suna aiki ba tare da intanet ba kuma ba sa cin data.",
+    "kindAudio": "Sauti + rubutu",
+    "rowMeta": "Mako {{week}} · {{kind}} · {{size}} MB",
+    "worksOfflineShort": "Yana aiki ba tare da intanet ba",
+    "open": "Buɗe",
+    "openNamed": "Buɗe {{lesson}}",
+    "tip": {
+      "title": "Adana ƙari don gaba",
+      "body": "Idan kana kan Wi-Fi, sauke mako ɗaya gaba ɗaya. Nau'in sauti kawai ya fi ƙanƙanta kusan sau 10.",
+      "note": "Yana buƙatar haɗi"
+    },
+    "failed": "Saukewar bai ƙare ba. Duba haɗinka ka ka sake gwadawa.",
+    "wifiOnly": "An sa saukewa ta Wi-Fi kawai. Haɗa da Wi-Fi ko canza a Saituna."
+  },
+  "enrol": {
+    "steps": {
+      "confirm": "Tabbatar",
+      "pay": "Biya",
+      "done": "Fara koyo"
+    },
+    "headerTitle": "Yi rajista",
+    "backToCourse": "Koma ga kwas",
+    "backToConfirm": "Koma ga mataki na 1",
+    "summaryMeta": "{{level}} · {{weeks}}",
+    "needOnline": "Ba ka kan intanet. Haɗa da intanet don yin rajista.",
+    "confirm": {
+      "title": "Duba kwas ɗinka",
+      "freeNote": "Wannan kwas kyauta ne. Babu matakin biyan kuɗi: za ka iya fara darasi na 1 nan take.",
+      "instalmentNote": "A mataki na gaba za ka iya biyan duka, ta banki, ko a kashi 3 na wata na {{amount}}.",
+      "paidNote": "A mataki na gaba za ka iya biya da kati ko tura kuɗi ta banki.",
+      "enrolFree": "Yi rajista kyauta",
+      "toPayment": "Ci gaba zuwa biyan kuɗi",
+      "getLessons_one": "Gajeren darasi {{count}} da gwaji, a hankalinka",
+      "getLessons_other": "Gajerun darussa {{count}} da gwaje-gwaje, a hankalinka",
+      "noExtra": "Babu ƙarin kuɗi"
+    },
+    "pay": {
+      "dueToday": "Abin biya yau",
+      "methodTitle": "Yaya kake so ka biya?",
+      "methods": {
+        "card": {
+          "label": "Katin cire kuɗi",
+          "detail": "Verve, Mastercard ko Visa. Biya {{amount}} sau ɗaya."
+        },
+        "transfer": {
+          "label": "Tura kuɗi ta banki",
+          "detail": "Biya {{amount}} daga manhajar bankinka."
+        },
+        "instalments": {
+          "label": "Biya a kashi 3",
+          "detail": "{{first}} yau, sai {{rest}} a wata. Babu ƙarin kuɗi."
+        }
+      },
+      "schedule": {
+        "title": "Tsarin biyanka",
+        "today": "Yau",
+        "note": "Za mu tunatar da kai kwana 3 kafin kowane biya. Za ka ci gaba da samun cikakkiyar dama."
+      },
+      "card": {
+        "title": "Bayanan kati",
+        "useTest": "Yi amfani da katin gwaji",
+        "number": "Lambar kati",
+        "numberPlaceholder": "1234 5678 9012 3456",
+        "expiry": "Ranar ƙarewa",
+        "expiryPlaceholder": "MM/YY",
+        "cvc": "Lambar tsaro",
+        "cvcPlaceholder": "123",
+        "cvcHint": "Lambobi 3 a baya",
+        "demoHint": "Gwaji: ba a motsa kuɗi na gaske. Yi amfani da 4242 4242 4242 4242. Don ganin biya da ya kasa, yi amfani da 4000 0000 0000 0002.",
+        "errors": {
+          "number": "Shigar da lambobi 16 a gaban katinka.",
+          "expiry": "Shigar da ranar ƙarewa kamar 08/27.",
+          "expired": "Wannan katin ya ƙare. Gwada wani.",
+          "cvc": "Shigar da lambar tsaro mai lambobi 3 a baya."
+        }
+      },
+      "transfer": {
+        "title": "Tura {{amount}} zuwa:",
+        "bank": "Banki",
+        "account": "Lambar asusu",
+        "name": "Sunan asusu",
+        "reference": "Lambar shaida",
+        "note": "Yi amfani da lambar shaida don mu gane biyanka. Yawanci yana tabbata cikin minti ɗaya.",
+        "copy": "Kwafi {{label}}",
+        "copyShort": "Kwafi",
+        "copied": "An kwafi {{label}}",
+        "sent": "Na tura kuɗin"
+      },
+      "failed": {
+        "title": "Biyan bai yi nasara ba",
+        "body": "Ba a caje katinka ba. Duba bayanan ka sake gwadawa, ko zaɓi wata hanyar biya."
+      },
+      "pay": "Biya {{amount}}",
+      "payToday": "Biya {{amount}} yau",
+      "paying": "Ana biya…",
+      "confirmingTransfer": "Ana tabbatar da tura kuɗinka…",
+      "secure": "Biya mai tsaro · gwaji kawai",
+      "methodLegend": "Hanyar biya",
+      "summary": {
+        "plan": "Tsari",
+        "planInstalments": "3 × {{amount}}",
+        "planOnce": "Biya sau ɗaya",
+        "extra": "Ƙarin kuɗi"
+      },
+      "unavailable": {
+        "title": "Ba a buɗe rajistar biya ba tukuna",
+        "body": "Ba a kunna biya da kati ko tura kuɗi a wannan shafin ba. Kwasa-kwasan kyauta suna aiki yadda aka saba."
+      },
+      "testMode": {
+        "title": "Yanayin gwaji: ba a motsa kuɗi na gaske",
+        "body": "Biyan kuɗi a nan kwaikwayo ne. Bayanan kati suna nan a na'urarka. Yi amfani da 4000 0000 0000 0002 don ganin biya da aka ƙi."
+      },
+      "network": {
+        "title": "Haɗin ya yanke",
+        "body": "Ba mu tabbatar da biyan ba. Sake gwadawa: ba za a caje ka sau biyu ba."
+      }
+    },
+    "success": {
+      "title": "An yi maka rajista!",
+      "body": "{{course}} yana nan a Koyona.",
+      "firstUp": "Na farko",
+      "start": "Fara darasi na 1",
+      "later": "Zan fara daga baya",
+      "receipt": {
+        "free": "Kwas kyauta. Babu abin biya.",
+        "card": "An biya {{amount}} da kati. Ana tura rasit zuwa {{email}}.",
+        "transfer": "An tabbatar da tura {{amount}}.",
+        "instalments": "An biya {{amount}} yau. Biya na gaba: {{next}} a {{date}}."
+      },
+      "bodyWithReceipt": "{{body}} {{receipt}}",
+      "position": "Darasi na 1 cikin {{total}}",
+      "lessonMetaFull": "{{position}} · {{type}} · minti {{minutes}}",
+      "lessonMetaAudio": "{{position}} · {{type}} · minti {{minutes}} · ko sauti kawai, {{size}} MB",
+      "downloadWeek": "Sauke mako na 1 don amfani ba tare da intanet ba",
+      "weekDownloading": "Ana sauke mako na 1…",
+      "weekSaved": "An adana mako na 1 don amfani ba tare da intanet ba",
+      "weekSize": "Kusan {{size}} MB",
+      "tip": "Alama: darasin minti 10 kowace rana zai gama wannan kwas cikin {{weeks}}."
+    },
+    "leave": "Fita daga rajista",
+    "summaryMetaFull": "{{level}} · {{weeks}} · {{lessons}} · {{instructor}}"
+  },
+  "profile": {
+    "title": "Shafin kai da saituna",
+    "accountTitle": "Asusu",
+    "resetHint": "Sake saita gwajin don dawo da kwasa-kwasai, jerin kwanaki da satifiket na Amina.",
+    "reset": "Sake saita gwaji",
+    "logout": "Fita",
+    "resetConfirm": {
+      "title": "A sake saita gwajin?",
+      "body": "Wannan zai dawo da ci gaban misalin Amina ya kashe yanayin Lite. Za a share duk abin da ka yi a wannan gwajin.",
+      "cancel": "Soke",
+      "confirm": "Sake saita gwaji",
+      "done": "An sake saita gwaji. Ci gaban Amina ya dawo."
+    },
+    "stats": {
+      "courses": "Ana kan koyo",
+      "completed": "An gama",
+      "streak": "Kwanaki a jere"
+    },
+    "demoTitle": "Gwaji",
+    "role": "Mai koyo",
+    "fields": {
+      "name": "Suna",
+      "email": "Imel"
+    }
+  },
+  "progressPage": {
+    "summaryLabel": "Ci gabanka",
+    "complete": "An kammala kwas",
+    "completeBody": "An gama duk sassa. Ka yi ƙoƙari!",
+    "viewCertificate": "Duba satifiket ɗinka",
+    "findNext": "Nemo kwas ɗinka na gaba",
+    "remaining_one": "Ya rage · mako {{count}}",
+    "remaining_other": "Ya rage · makonni {{count}}",
+    "completed_one": "An gama · mako {{count}}",
+    "completed_other": "An gama · makonni {{count}}",
+    "lessonsLeft": "An gama darussa {{done}} cikin {{total}} · kusan minti {{minutes}} ya rage",
+    "nextActivity": "Aiki na gaba",
+    "nextLesson": "Darasi {{number}} · {{title}}",
+    "nextMetaThen": "{{type}} · minti {{minutes}} · sai {{lesson}} (wa'adi {{date}})",
+    "dueTag": "Wa'adi {{date}}",
+    "weekDone_one": "Darasi {{count}} · an gama",
+    "weekDone_other": "Darussa {{count}} · an gama",
+    "sideLabel": "Satifiket, kwanaki a jere da saukewa",
+    "certTitle": "Satifiket ɗinka",
+    "certLocked": "Zai buɗe idan ka gama Mako {{week}}. Za ka iya raba shi a WhatsApp da LinkedIn.",
+    "streakNext": "Gama darasi {{number}} yau don ya zama {{count}}.",
+    "offlineTitle": "An adana don amfani ba tare da intanet ba",
+    "offlineSaved_one": "Akwai darasi {{count}} a wannan na'ura ({{size}} MB). Yana aiki ba tare da intanet ba.",
+    "offlineSaved_other": "Akwai darussa {{count}} a wannan na'ura ({{size}} MB). Suna aiki ba tare da intanet ba.",
+    "offlineNone": "Ba a adana komai daga wannan kwas ba tukuna. Sauke darasi don koyo ba tare da data ba.",
+    "manageDownloads": "Sarrafa abubuwan da aka sauke"
+  },
+  "complete": {
+    "title": "An kammala kwas!",
+    "bodyCertificate": "Ka gama {{course}}. Satifiket ɗinka yana shirye don saukewa da rabawa.",
+    "body": "Ka gama {{course}}. Ka yi ƙoƙari. Ci gaba.",
+    "viewCertificate": "Duba ka raba satifiket",
+    "backToLearning": "Koma zuwa Koyona",
+    "unlocked": "An buɗe satifiket",
+    "momentum": "Ci gaba"
+  },
+  "sync": {
+    "upToDate": "An adana komai a asusunka",
+    "syncing": "Ana adana ci gabanka…",
+    "pending_one": "Canji {{count}} yana jiran adanawa",
+    "pending_other": "Canje-canje {{count}} suna jiran adanawa",
+    "offline_one": "Babu intanet: an adana canji {{count}} a wannan na'ura",
+    "offline_other": "Babu intanet: an adana canje-canje {{count}} a wannan na'ura",
+    "error": "Ba a samu Lumen ba. Za mu ci gaba da gwadawa.",
+    "expired": "Sake shiga don adana ci gabanka na ba tare da intanet ba",
+    "last": "Adanawar ƙarshe {{date}}, {{time}}",
+    "now": "Daidaita yanzu"
+  },
+  "privacy": {
+    "title": "Sirri da bayananka",
+    "needsInternet": "Wannan yana buƙatar haɗin intanet.",
+    "personalise": {
+      "label": "Daidaita taimakon AI da kai",
+      "hint": "Bari malamin ya yi amfani da ci gabanka da tarihin atisaye. Idan a kashe: abin da ka buga kawai yake gani."
+    },
+    "memory": {
+      "label": "Bayanan koyonka",
+      "hint": "Duba ka goge abin da Lumen ya koya game da yadda kake koyo"
+    },
+    "export": "Sauke bayanaina",
+    "delete": {
+      "button": "Goge asusu",
+      "title": "A goge asusunka?",
+      "body": "Wannan zai goge ci gabanka, bayanan karatu, satifiket, tattaunawa da bayanan koyo har abada. Ba za a iya mayarwa ba.",
+      "typeLabel": "Buga DELETE don tabbatarwa",
+      "confirm": "Goge har abada",
+      "done": "An goge asusunka."
+    }
+  },
+  "badges": {
+    "unlockedToast": "An buɗe lamba: {{name}}!",
+    "first-course": {
+      "name": "Kwas na Farko",
+      "description": "Gama kwas ɗinka na farko."
+    },
+    "streak-7": {
+      "name": "Kwanaki 7 a Jere",
+      "description": "Koyi wani abu kwana 7 a jere."
+    },
+    "night-owl": {
+      "name": "Mai Karatun Dare",
+      "description": "Gama darasi bayan ƙarfe 9 na dare."
+    },
+    "data-saver": {
+      "name": "Mai Adana Data",
+      "description": "Adana 10 MB da yanayin Lite."
+    },
+    "offline-ready": {
+      "name": "A Shirye Ba Tare da Intanet Ba",
+      "description": "Sauke darussa 3 don amfani ba tare da intanet ba."
+    },
+    "quiz-ace": {
+      "name": "Gwarzon Gwaji",
+      "description": "Amsa duk tambayoyin gwaji daidai."
+    }
+  },
+  "achievements": {
+    "summary": "{{certificates}} · {{badges}}",
+    "certificateCount_one": "Satifiket {{count}}",
+    "certificateCount_other": "Satifiket {{count}}",
+    "badgeCount": "Lambobi {{count}} cikin {{total}}",
+    "certificates": "Satifiket",
+    "badges": "Lambobin yabo",
+    "issued": "An bayar {{date}}",
+    "viewShare": "Duba ka raba",
+    "unlocked": "An buɗe",
+    "locked": "A kulle",
+    "progress": "{{current}} cikin {{target}}",
+    "empty": {
+      "title": "Satifiket ɗinka na farko yana jira",
+      "body": "Gama duk wani kwas mai satifiket don samun ɗaya. Har da kwasa-kwasan kyauta.",
+      "closeBody_one": "Sashe {{count}} ya rage maka a {{course}}. Wannan kusan minti {{minutes}} ne na koyo.",
+      "closeBody_other": "Sassa {{count}} suka rage maka a {{course}}. Wannan kusan minti {{minutes}} ne na koyo.",
+      "continue": "Ci gaba",
+      "find": "Nemo kwas kyauta mai satifiket"
+    },
+    "certLine": "{{name}} · {{id}}",
+    "badgesIntro": "Samu su ta koyo, adana data da ci gaba da kwanaki a jere",
+    "next": {
+      "title": "Satifiket na gaba",
+      "body_one": "Sashe {{count}} ya rage maka. Wannan kusan minti {{minutes}} ne na koyo.",
+      "body_other": "Sassa {{count}} suka rage maka. Wannan kusan minti {{minutes}} ne na koyo.",
+      "cta": "Ci gaba"
+    }
+  },
+  "certificate": {
+    "title": "Satifiket ɗinka",
+    "artLabel": "Satifiket na kammalawa: {{name}} ya gama {{course}} a {{date}}. Lambar satifiket {{id}}.",
+    "heading": "Satifiket na kammalawa",
+    "certifies": "Wannan yana tabbatar da cewa",
+    "completed": "ya kammala cikin nasara",
+    "instructor": "Mai koyarwa",
+    "idLabel": "Lambar satifiket",
+    "dateLabel": "Ranar bayarwa",
+    "detail": "{{hours}} · {{level}}",
+    "shareTitle": "Raba nasararka",
+    "whatsapp": "Raba a WhatsApp",
+    "linkedin": "Ƙara a bayanan LinkedIn",
+    "copy": "Kwafi mahaɗi",
+    "more": "Ƙarin hanyoyin rabawa",
+    "downloadTitle": "Sauke",
+    "png": "Hoto",
+    "pdf": "PDF",
+    "pdfHint": "Hoto yana adana PNG. PDF yana buɗe allon bugawa: zaɓi \"Save as PDF\".",
+    "downloaded": "An adana satifiket · {{size}} KB",
+    "downloadFailed": "Ba a iya ƙirƙirar hoton ba. Gwada PDF maimakon haka.",
+    "copied": "An kwafi mahaɗi. Manna shi ko'ina don rabawa.",
+    "copyFailed": "Ba a iya kwafi ba. Ga mahaɗin: {{url}}",
+    "share": {
+      "message": "Na sami satifiket a \"{{course}}\" a Lumen! 🎉 {{url}}"
+    },
+    "notFound": {
+      "title": "Ba mu sami wannan satifiket ba",
+      "body": "Wataƙila na wani asusu ne. Duk satifiket ɗinka suna a Nasarori.",
+      "action": "Je zuwa Nasarori"
+    },
+    "earned": "An samu {{date}}",
+    "momentum": "Ci gaba",
+    "nextUp": "Na gaba: {{course}}",
+    "nextMeta": "Yana ginuwa kan abin da ka koya · {{weeks}}",
+    "pending": {
+      "title": "Ana jiran daidaitawa",
+      "body": "Ka gama kwas a wannan na'ura. Satifiket ɗinka zai sami lambar da aka tabbatar da zarar kana kan intanet; sai ka iya rabawa da saukewa."
+    }
+  },
+  "placeholder": {
+    "screens": {
+      "home": "Gida",
+      "explore": "Bincika kwasa-kwasai",
+      "learning": "Karatuna",
+      "achievements": "Nasarori",
+      "help": "Cibiyar taimako",
+      "learn": "Darasi",
+      "profile": "Shafin kai da saituna",
+      "enrol": "Rajista"
+    },
+    "body": "Za a gina wannan fuska a Mataki {{phase}}. Tushen yana shirye. Buɗe jagorar salo don ganin duk sassa.",
+    "action": "Buɗe jagorar salo"
+  },
+  "styleguide": {
+    "eyebrow": "Tsarin zane",
+    "sections": {
+      "colours": "Launi",
+      "type": "Buga",
+      "inputs": "Abubuwan shigarwa",
+      "progress": "Ci gaba"
+    },
+    "colors": {
+      "roles": {
+        "white": {
+          "name": "Fari"
+        },
+        "lineOutline": {
+          "name": "Tsari"
+        }
+      }
+    },
+    "type": {
+      "roles": {
+        "h1": {
+          "sample": "Karatuna"
+        },
+        "h2": {
+          "sample": "Kwasa-kwasanka"
+        }
+      }
+    },
+    "buttons": {
+      "primary": "Fara darasi na 1",
+      "iconOnly": "Tacewa",
+      "disabled": "Biya {{amount}}",
+      "loading": "Ana biya…",
+      "onIndigo": "Fara koyo"
+    },
+    "inputs": {
+      "title": "Abubuwan shigarwa",
+      "search": "Nemi kwasa-kwasai"
+    },
+    "chips": {
+      "filters": {
+        "level": "Mafari"
+      }
+    },
+    "badges": {
+      "title": "Lambobin yabo",
+      "success": "An gama"
+    },
+    "progress": {
+      "title": "Ci gaba",
+      "ringLabel": "Ci gaban kwas",
+      "weeklyGoal": "Burin mako"
+    },
+    "banners": {
+      "dangerTitle": "Biyan bai yi nasara ba"
+    },
+    "overlays": {
+      "sheetTitle": "Tacewa",
+      "sheetApply_one": "Nuna kwas {{count}}",
+      "sheetApply_other": "Nuna kwasa-kwasai {{count}}"
+    }
+  },
+  "landing": {
+    "getStarted": "Fara",
+    "startFree": "Fara kyauta yau",
+    "preview": {
+      "next": "Matakinka na gaba",
+      "saved": "An adana {{mb}} MB"
+    },
+    "eyebrow": "Fara kyauta · Yana aiki da 3G",
+    "title": "Nemo da sauri, fara yau, ci gaba har ka gama.",
+    "subtitle": "Gajerun kwasa-kwasai na aiki ga ɗalibai, waɗanda suka bar makaranta da ƙwararru masu aiki. An gina don cin data kaɗan.",
+    "cta": "Fara, kyauta ne",
+    "ctaNote": "Ba a buƙatar kati. Bai kai minti ɗaya ba.",
+    "whyTitle": "Me ya sa Lumen",
+    "points": {
+      "find": {
+        "title": "Nemo kwas cikin ƙasa da minti ɗaya",
+        "body": "Nemo abin da kake so ka yi, kamar \"samun aiki\" ko \"fara kasuwanci\". Ana nuna kuɗi tun farko."
+      },
+      "start": {
+        "title": "Yi rajista da dannawa 3",
+        "body": "Kwasa-kwasan kyauta suna farawa nan take. Ana iya raba na biya zuwa kashi 3."
+      },
+      "finish": {
+        "title": "Koyaushe ka san matakinka na gaba",
+        "body": "Darasi na gaba, lokacin da ya rage da ci gabanka suna nan kusa."
+      },
+      "data": {
+        "title": "Yana cin data kaɗan",
+        "body": "Yanayin Lite da darussan ba tare da intanet ba suna rage kuɗin koyo da datar waya."
+      }
+    },
+    "browse": "Bincika kwasa-kwasai",
+    "browseFirst": "Fara da binciken kwasa-kwasai",
+    "browseAll": "Bincika duk kwasa-kwasai"
+  },
+  "assistant": {
+    "send": "Tura",
+    "conversation": "Tattaunawa",
+    "actions": {
+      "view": "Duba",
+      "enrol": "Yi rajista",
+      "continue": "Ci gaba",
+      "continueLesson": "Ci gaba da darasi {{number}}",
+      "viewProgress": "Duba ci gaba",
+      "start": "Fara yanzu"
+    },
+    "fee": {
+      "certificate": "Satifiket",
+      "full": "Biya duka",
+      "instalments": "Ko biya a kashi 3",
+      "included": "Yana ciki",
+      "notIncluded": "Ba ya ciki"
+    },
+    "title": "Tambayi Lumen",
+    "name": "Mataimakin Lumen",
+    "you": "Kai",
+    "fabLabel": "Tambayi Lumen",
+    "fabAria": "Tambayi mataimakin Lumen",
+    "inputLabel": "Aika saƙo ga mataimaki",
+    "placeholder": "Buga tambayarka",
+    "welcome": "Sannu {{name}}! Zan iya nemo kwasa-kwasai, bayyana kuɗi, duba ci gabanka da yi maka rajista.",
+    "demoNote": "Yi tambaya game da kwasa-kwasai, ci gabanka, yadda Lumen ke aiki ko wani abu da kake son sani. Amsoshin kwasa-kwasai suna aiki ba tare da intanet ba; sauran suna buƙatar intanet.",
+    "typing": "Lumen yana rubutu…",
+    "tryAsking": "Gwada tambaya",
+    "clear": "Goge tattaunawa",
+    "prompts": {
+      "findData": "Nemo kwas na bayanai ga masu farawa da bai kai makonni 4 ba",
+      "progressIn": "Ina na kai a {{course}}?",
+      "progress": "Yaya nake yi?",
+      "costThis": "Nawa ne kuɗin wannan kwas?",
+      "costPython": "Nawa ne kuɗin Tushen Python?",
+      "next": "Me zan yi na gaba?",
+      "free": "Nuna mini kwasa-kwasan kyauta masu satifiket"
+    },
+    "filters": {
+      "under_one": "ƙasa da mako {{count}}",
+      "under_other": "ƙasa da makonni {{count}}",
+      "atMost_one": "mako {{count}} ko ƙasa",
+      "atMost_other": "makonni {{count}} ko ƙasa",
+      "paid": "mai biya",
+      "certificate": "mai satifiket"
+    },
+    "replies": {
+      "search": {
+        "found_one": "Na sami kwas {{count}} da ya dace: {{filters}}.",
+        "found_other": "Na sami kwasa-kwasai {{count}} da suka dace: {{filters}}. Ga mafi dacewa.",
+        "foundAny_one": "Ga kwas {{count}} da zai iya yi maka.",
+        "foundAny_other": "Ga wasu kwasa-kwasai da za su iya yi maka.",
+        "relaxed": "Babu abin da ya dace ƙwarai ({{filters}}), don haka ga mafi kusa.",
+        "relaxedAny": "Ban sami abin da ya dace ƙwarai ba, ga kwasa-kwasan da suka yi fice."
+      },
+      "fee": {
+        "which": "Wane kwas? Danna ɗaya a ƙasa, ko tambaya kamar \"Nawa ne kuɗin Tushen Python?\"",
+        "free": "Labari mai daɗi: {{course}} kyauta ne. Babu abin biya.",
+        "paid": "Ga kuɗin {{course}}. Babu ɓoyayyen kuɗi.",
+        "instalments": "Ga kuɗin {{course}}. Za ka iya biyan duka ko raba shi a kashi 3 na wata ba tare da ƙarin kuɗi ba."
+      },
+      "progress": {
+        "one": "A {{course}} ka gama sassa {{done}} cikin {{total}}. {{left}}.",
+        "complete": "Ka gama {{course}}. Ka yi ƙoƙari! Satifiket ɗinka yana a Nasarori.",
+        "notEnrolled": "Ba ka fara {{course}} ba tukuna. Kana so ka yi rajista?",
+        "all_one": "Kana da kwas {{count}} da kake koyo:",
+        "all_other": "Kana da kwasa-kwasai {{count}} da kake koyo:",
+        "none": "Ba ka fara kwas ba tukuna. Na nemo maka ɗaya?"
+      },
+      "next": {
+        "deadline": "Aikinka mafi gaggawa: \"{{lesson}}\" a {{course}} zai kai wa'adi nan ba da daɗewa ba.",
+        "continue": "Ci gaba da {{course}} daga inda ka tsaya. Darasi na gaba yana ɗaukar kusan minti {{minutes}}.",
+        "none": "Fara kwas, zan riƙa nuna maka mataki na gaba. Kana son shawara?"
+      },
+      "human": "Lumen ba shi da masu ba da shawara na mutane. Ina nan don taimako: tambaye ni game da kwasa-kwasai, kuɗi, ci gabanka ko yadda Lumen ke aiki.",
+      "greeting": "Sannu {{name}}! Me kake son koya yau?",
+      "thanks": "Babu komai! Akwai wani abu?",
+      "fallback": "Ban tabbata game da wannan ba tukuna. Zan iya taimaka wajen nemo kwasa-kwasai, kuɗi, ci gabanka da abin yi na gaba.",
+      "error": "Na samu matsala. Sake gwadawa.",
+      "enrolConfirm": "Zaɓi mai kyau. Tabbatar don fara {{course}} nan take. Kyauta ne.",
+      "enrolled": "An gama! An yi maka rajista a {{course}}.",
+      "notNow": "Babu matsala. Zai kasance nan idan ka shirya."
+    },
+    "next": {
+      "meta": "{{course}} · Darasi {{number}} · minti {{minutes}}"
+    },
+    "confirm": {
+      "meta": "Kyauta · {{weeks}} · {{lessons}}",
+      "yes": "Tabbatar da rajista",
+      "no": "Ba yanzu ba"
+    },
+    "enrolledShort": "An yi maka rajista",
+    "pages": {
+      "settings": "Buɗe saituna",
+      "profile": "Buɗe shafin kanka",
+      "downloads": "Buɗe abubuwan saukewa",
+      "achievements": "Buɗe Nasarori",
+      "learning": "Buɗe Koyona",
+      "explore": "Bincika kwasa-kwasai",
+      "help": "Buɗe Taimako",
+      "studio": "Buɗe Ɗakin Koyo",
+      "labs": "Buɗe Dakunan gwaji",
+      "paths": "Buɗe Hanyoyin koyo",
+      "teachBack": "Buɗe Koyar da Abin da Ka Koya",
+      "learningProfile": "Buɗe bayanan koyonka"
+    },
+    "welcomeTitle": "Ta yaya zan taimaka, {{name}}?",
+    "subtitle": "Kwasa-kwasai, Lumen da duk abin da kake son sani",
+    "close": "Rufe Tambayi Lumen",
+    "courseMeta": "{{weeks}} · ★ {{rating}}",
+    "courseMetaCert": "{{weeks}} · ★ {{rating}} · Satifiket",
+    "source": {
+      "ai": "Amsar AI daga bayanan Lumen",
+      "aiGeneral": "Amsar AI ta gama gari, ba daga bayanan Lumen ba: tabbatar da muhimman bayanai",
+      "local": "Mataimaki a na'ura (yana aiki ba tare da intanet ba). Cikakkun amsoshin AI suna buƙatar intanet.",
+      "busy": "AI na Lumen yana da aiki da yawa, don haka mataimakin na'ura ya amsa. Sake gwadawa cikin kusan daƙiƙa {{seconds}} don cikakkiyar amsa.",
+      "limit": "Ka kai iyakar AI ta yau, don haka mataimakin na'ura ya amsa. Cikakkun amsoshin AI za su dawo gobe.",
+      "down": "AI na Lumen ba ya amsawa yanzu, don haka mataimakin na'ura ya amsa."
+    }
+  },
+  "dev": {
+    "jump": {
+      "home": "Gida",
+      "course": "Bayanin kwas",
+      "dashboard": "Karatuna",
+      "progress": "Ci gaban kwas",
+      "achievements": "Nasarori",
+      "certificate": "Satifiket",
+      "help": "Cibiyar taimako",
+      "profile": "Shafin kai da saituna",
+      "styleguide": "Tsarin zane"
+    }
+  },
+  "admin": {
+    "title": "Gudanarwa",
+    "role": {
+      "admin": "Gudanarwa"
+    },
+    "lesson": "Darasi",
+    "usage": {
+      "cost": "Kuɗi"
+    }
+  },
+  "verify": {
+    "checking": "Ana duba satifiket…",
+    "valid": "Satifiket na Lumen da aka tabbatar",
+    "recipient": "An ba",
+    "issued": "An bayar",
+    "number": "Lambar satifiket",
+    "about": "Menene Lumen?",
+    "missing": {
+      "title": "Babu satifiket mai wannan lamba",
+      "body": "Ba mu sami satifiket {{id}} ba. Duba lambar ko nemi mahaɗin daga mai shi."
+    },
+    "offline": {
+      "title": "Ba a iya dubawa yanzu",
+      "body": "Tabbatar da satifiket yana buƙatar haɗin intanet."
     }
   }
 }

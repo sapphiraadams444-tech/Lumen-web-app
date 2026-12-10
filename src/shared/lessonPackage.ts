@@ -2,7 +2,7 @@
  * A lesson package is everything needed to study one lesson with no network:
  * text, transcript, quiz and any structured blocks. The server stores it in
  * lessons.content; the download manager saves it to IndexedDB.
- * Course content stays in the course's language (not translated by the UI).
+ * Stored content stays canonical; the UI translates a presentation copy.
  */
 
 export interface QuizQuestion {

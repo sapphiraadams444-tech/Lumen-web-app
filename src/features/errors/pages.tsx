@@ -1,9 +1,12 @@
 import { useRouteError } from 'react-router';
+import { useState } from 'react';
 import { Compass, Hammer, RefreshCw, WifiOff } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Button, ButtonLink } from '../../components/ui/Button';
 import { useOnline } from '../../state/network';
+import { NetworkError } from '../../lib/api';
+import { isPageLoadFailure, refreshAppShell } from '../../lib/pageLoad';
 
 type PlaceholderScreen = 'home' | 'explore' | 'learning' | 'achievements' | 'profile' | 'help' | 'enrol' | 'learn';
 
@@ -50,8 +53,9 @@ export function RouteError() {
   const { t } = useTranslation();
   const error = useRouteError();
   const online = useOnline();
-  const chunkFailed = error instanceof Error && /dynamically imported module|Failed to fetch|Loading chunk/i.test(error.message);
-  const network = !online || chunkFailed;
+  const [refreshing, setRefreshing] = useState(false);
+  const chunkFailed = isPageLoadFailure(error);
+  const network = !online || error instanceof NetworkError;
 
   return (
     <div className="mx-auto max-w-content px-4 py-10">
@@ -59,10 +63,13 @@ export function RouteError() {
         icon={network ? WifiOff : RefreshCw}
         tone="error"
         headingLevel="h1"
-        title={network ? t('errors.network.title') : t('errors.generic.title')}
-        body={network ? t('errors.network.body') : t('errors.generic.body')}
+        title={network ? t('errors.network.title') : chunkFailed ? t('errors.pageFiles.title') : t('errors.generic.title')}
+        body={network ? t('errors.network.body') : chunkFailed ? t('errors.pageFiles.body') : t('errors.generic.body')}
         action={
-          <Button variant="primary" icon={RefreshCw} onClick={() => window.location.reload()}>
+          <Button variant="primary" icon={RefreshCw} loading={refreshing} onClick={() => {
+            setRefreshing(true);
+            void refreshAppShell().finally(() => window.location.reload());
+          }}>
             {t('errors.retry')}
           </Button>
         }

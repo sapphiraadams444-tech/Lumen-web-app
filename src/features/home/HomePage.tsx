@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Search } from '../../components/ui/icons';
 import { useTranslation } from 'react-i18next';
@@ -40,7 +40,9 @@ export default function HomePage() {
   const { status, retry } = useSimulatedLoad('home');
   const name = state.account?.name ?? '';
 
-  const { continuing, recommended, free } = useMemo(() => ({ continuing: inProgressCourses(state)[0], recommended: recommendedFor(state), free: freeCourses(state) }), [state]);
+  const continuing = inProgressCourses(state)[0];
+  const recommended = recommendedFor(state);
+  const free = freeCourses(state);
   const interestNames = state.interests.map((id) => t(`categories.${id}`));
 
   const onSearch = (e: FormEvent) => {

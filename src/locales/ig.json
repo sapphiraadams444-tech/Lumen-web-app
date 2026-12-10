@@ -96,7 +96,8 @@
       "meta": "{{remaining}} · ihe dị ka nkeji {{minutes}}",
       "resume": "Gaa n'ihu",
       "mobileTitle": "Gaa n'ihu na {{course}}"
-    }
+    },
+    "courseCount_one": "kọọsụ {{count}}"
   },
   "continue": {
     "cta": "Gaa n'ihu n'ihe ọmụmụ",
@@ -117,7 +118,10 @@
     "complete": "Emechaala ihe niile. Asambodo gị dị njikere.",
     "hoursOf": "awa {{done}} n'ime {{total}}",
     "summaryLine": "{{done}} · {{left}}",
-    "upNext": "Nke na-esote"
+    "upNext": "Nke na-esote",
+    "modulesUnit_one": "modulu",
+    "leftWithTime_one": "Modulu {{count}} fọdụrụ · ihe dị ka nkeji {{minutes}}",
+    "toCertificate_one": "Modulu {{count}} fọdụrụ ka ị nweta asambodo gị"
   },
   "dashboard": {
     "hero": {
@@ -159,7 +163,9 @@
       "days_other": "Usoro ụbọchị {{count}}",
       "doneToday": "Ị mụọla taa. Ka ọ dị echi!",
       "keepItGoing": "Mechaa otu ihe ọmụmụ taa ka usoro ahụ ghara ịkwụsị.",
-      "big_other": "ụbọchị {{count}}"
+      "big_other": "ụbọchị {{count}}",
+      "days_one": "Usoro ụbọchị {{count}}",
+      "big_one": "ụbọchị {{count}}"
     },
     "data": {
       "mb": "{{mb}} MB",
@@ -174,7 +180,9 @@
       "line": "{{course}} · {{when}} · nkeji {{minutes}}",
       "dueToday": "ọ ga-agwụ taa",
       "dueIn_other": "ọ ga-agwụ n'ụbọchị {{count}}",
-      "nothingElse": "Ọ dịghị ihe ọzọ ga-agwụ. Mụta n'ọsọ nke gị."
+      "nothingElse": "Ọ dịghị ihe ọzọ ga-agwụ. Mụta n'ọsọ nke gị.",
+      "inDays_one": "Ọ ga-agwụ n'ụbọchị {{count}}",
+      "dueIn_one": "ọ ga-agwụ n'ụbọchị {{count}}"
     },
     "next": {
       "title": "Nzọụkwụ ọzọ a tụrụ aro",
@@ -191,7 +199,8 @@
       "left_other": "{{count}} fọdụrụ, ihe dị ka {{duration}}",
       "completed": "{{category}} · emechara {{date}}",
       "resume": "Gaa n'ihu",
-      "view": "Lee"
+      "view": "Lee",
+      "left_one": "{{count}} fọdụrụ, ihe dị ka {{duration}}"
     }
   },
   "onboarding": {
@@ -209,7 +218,8 @@
       "title": "Gịnị ka ị chọrọ ịmụta?",
       "body": "Họrọ ole ị chọrọ. Anyị ga-atụ aro kọọsụ ndị dabara.",
       "selected_other": "Ahọrọla isiokwu {{count}}",
-      "none": "Ọ dịbeghị ihe ahọrọ. Ị nwere ike ịwụfe nke a."
+      "none": "Ọ dịbeghị ihe ahọrọ. Ị nwere ike ịwụfe nke a.",
+      "selected_one": "Ahọrọla isiokwu {{count}}"
     },
     "goal": {
       "title": "Oge ole ka ị nwere ike inye kwa izu?",
@@ -229,7 +239,8 @@
           "detail": "Ihe dịka nkeji 45 kwa ụbọchị"
         }
       },
-      "note": "Ị jighị n'aka? Ị nwere ike ịgbanwe nke a mgbe ọ bụla na profaịlụ gị."
+      "note": "Ị jighị n'aka? Ị nwere ike ịgbanwe nke a mgbe ọ bụla na profaịlụ gị.",
+      "hours_one": "Awa {{count}}"
     },
     "back": "Azụ",
     "next": "Ọzọ",
@@ -250,7 +261,77 @@
     "proof": {
       "courses_other": "Kọọsụ {{count}}",
       "free": "Malite n’efu",
-      "offline": "Ọ na-arụ ọrụ na-enweghị ịntanetị"
+      "offline": "Ọ na-arụ ọrụ na-enweghị ịntanetị",
+      "courses_one": "Kọọsụ {{count}}"
+    },
+    "login": {
+      "link": "Banye",
+      "submit": "Banye",
+      "title": "Nnọọ ọzọ",
+      "subtitle": "Banye ka ị gaa n'ihu ebe ị kwụsịrị.",
+      "submitting": "Na-abanye…",
+      "noAccount": "Ị bụ onye ọhụrụ na Lumen?",
+      "welcome": "Nnọọ ọzọ, {{name}}!",
+      "pitch": "Ihe ọmụmụ gị ọzọ na-eche.",
+      "pitchBody": "Gaa n'ihu ebe ị kwụsịrị na ngwaọrụ ọ bụla. Ọganihu na usoro ụbọchị dị na akaụntụ gị; nbudata na-anọ na ngwaọrụ ị chekwara ha.",
+      "welcomeBack": "Nnọọ ọzọ!"
+    },
+    "server": {
+      "generic": "Enwere nsogbu n'akụkụ anyị. Nwaa ọzọ n'oge na-adịghị anya.",
+      "offline": "Ị nọghị na ịntanetị. Jikọọ ka ị banye ma ọ bụ mepụta akaụntụ.",
+      "rateLimited": "Mgbalị akarịala. Chere nkeji ole na ole ma nwaa ọzọ.",
+      "invalid_credentials": "Ozi ịntanetị na okwuntughe ahụ ekwekọghị.",
+      "email_taken": "Akaụntụ nwere ozi ịntanetị a adịlarị. Banye kama ya.",
+      "reset_invalid": "Njikọ ntụgharị a agwụla ma ọ bụ e jirila ya. Rịọ nke ọhụrụ.",
+      "passwordCommon": "Okwuntughe ahụ bụ nke a na-ejikarị. Họrọ nke siri ike ịkọ.",
+      "passwordDigits": "Jiri mkpụrụedemede na nọmba na okwuntughe gị.",
+      "invalid": "Lelee nkọwa ma nwaa ọzọ."
+    },
+    "signup": {
+      "link": "Mepụta akaụntụ",
+      "title": "Mepụta akaụntụ n'efu gị",
+      "subtitle": "Malite mmụta n'ime ihe na-erughị otu nkeji.",
+      "submit": "Mepụta akaụntụ",
+      "submitting": "Na-emepụta akaụntụ gị…",
+      "haveAccount": "Ị nweelarị akaụntụ?",
+      "terms": "Anyị na-echekwa naanị aha mbụ na ozi ịntanetị gị. Ị nwere ike ibudata ma ọ bụ hichapụ data gị mgbe ọ bụla na Ntọala.",
+      "pitch": "Malite mmụta n'ime ihe na-erughị otu nkeji.",
+      "pitchBody": "Kọọsụ n'efu nwere asambodo ị ga-ekesa na WhatsApp na LinkedIn. Achọghị kaadị."
+    },
+    "demo": {
+      "title": "Akaụntụ ule",
+      "body": "Nke a bụ ule. Jiri onye mmụta ule, Amina, ka ị hụ kọọsụ a ka na-amụ.",
+      "fill": "Dejupụta nkọwa ule"
+    },
+    "fields": {
+      "name": "Aha mbụ",
+      "email": "Adreesị ozi ịntanetị",
+      "emailHint": "Anyị ga-eziga asambodo gị ebe a.",
+      "password": "Okwuntughe",
+      "passwordHint": "Ma ọ dịkarịa ala mkpụrụedemede {{min}}.",
+      "showPassword": "Gosi okwuntughe"
+    },
+    "errors": {
+      "nameRequired": "Tinye aha mbụ gị ka anyị mara ihe anyị ga-akpọ gị.",
+      "emailRequired": "Tinye adreesị ozi ịntanetị gị.",
+      "emailInvalid": "Tinye ozi ịntanetị dịka amina@gmail.com.",
+      "passwordRequired": "Tinye okwuntughe gị.",
+      "passwordShort": "Jiri ma ọ dịkarịa ala mkpụrụedemede {{min}}."
+    },
+    "forgot": {
+      "link": "Ị chefuru okwuntughe?",
+      "title": "Tọgharịa okwuntughe gị",
+      "subtitle": "Tinye ozi ịntanetị gị, anyị ga-eziga njikọ ka ị họrọ okwuntughe ọhụrụ.",
+      "submit": "Ziga njikọ ntụgharị",
+      "back": "Laghachi na nbanye",
+      "sentTitle": "Lelee ozi ịntanetị gị",
+      "sentBody": "Ọ bụrụ na akaụntụ na-eji ozi ịntanetị ahụ, njikọ ntụgharị na-abịa. Ọ na-arụ ọrụ nkeji 30."
+    },
+    "reset": {
+      "title": "Họrọ okwuntughe ọhụrụ",
+      "subtitle": "Nke a ga-ewepụ gị na ngwaọrụ ndị ọzọ niile.",
+      "submit": "Chekwaa okwuntughe ọhụrụ",
+      "newLink": "Ị chọrọ njikọ ọhụrụ?"
     }
   },
   "offline": {
@@ -289,7 +370,8 @@
       "preview": "Lee ya n'efu",
       "previewAria": "Lee \"{{lesson}}\" n'efu",
       "previewNote": " · ihe ọmụmụ mbụ bụ n'efu ilele",
-      "locked": "Akpọchiri ya ruo mgbe ị debanyere aha"
+      "locked": "Akpọchiri ya ruo mgbe ị debanyere aha",
+      "summary_one": "Ihe ọmụmụ {{count}} · {{duration}}"
     },
     "lessonType": {
       "video": "Vidiyo",
@@ -299,7 +381,10 @@
     "hoursShort_other": "awa {{count}}",
     "comingSoon": "Ọ na-abịa n’oge adịghị anya",
     "comingSoonNote": "A na-akwadebe kọọsụ a. Lelee kọọsụ n’efu ka ị na-eche.",
-    "videoComingSoon": "Vidiyo na-abịa n’oge adịghị anya"
+    "videoComingSoon": "Vidiyo na-abịa n’oge adịghị anya",
+    "weeks_one": "izu {{count}}",
+    "ratingLabel_one": "Ọkwa {{rating}} n'ime 5 site na nyocha {{formattedCount}}",
+    "hoursShort_one": "awa {{count}}"
   },
   "categories": {
     "tech-data": "Teknụzụ na Data",
@@ -360,10 +445,13 @@
       "price": "Ọnụahịa",
       "priceUnder": "N'okpuru {{amount}}",
       "certificate": "Asambodo",
-      "withCertificate": "Ọ na-enye asambodo"
+      "withCertificate": "Ọ na-enye asambodo",
+      "show_one": "Gosi kọọsụ {{count}}"
     },
     "countFor_other": "kọọsụ {{count}} maka “{{query}}”",
-    "askPrompt": "Ị maghị nke ị ga-ahọrọ? Jụọ Lumen ihe dịka “kọọsụ data maka onye mbido n'okpuru izu 4”."
+    "askPrompt": "Ị maghị nke ị ga-ahọrọ? Jụọ Lumen ihe dịka “kọọsụ data maka onye mbido n'okpuru izu 4”.",
+    "count_one": "kọọsụ {{count}}",
+    "countFor_one": "kọọsụ {{count}} maka “{{query}}”"
   },
   "errors": {
     "retry": "Nwaa ọzọ",
@@ -380,13 +468,19 @@
       "title": "Anyị ahụghị peeji ahụ",
       "body": "Njikọ ahụ nwere ike ịbụ nke ochie ma ọ bụ e dehiere ya. Ka anyị duhachi gị n'ụzọ.",
       "action": "Gaa n'ụlọ"
+    },
+    "pageFiles": {
+      "title": "Faịlụ ibe a emepeghị",
+      "body": "O nwere ike ịbụ na emelitere Lumen ugbu a, ma ọ bụ na njikọ gị anaghị akwụsi ike. Nwaa ọzọ ka i mepee ibe kachasị ọhụrụ. Ọganihu gị echekwara dị nchebe."
     }
   },
   "duration": {
     "minutes_other": "nkeji {{count}}",
     "hours_other": "awa {{count}}",
     "hoursMinutes": "awa {{hours}} nkeji {{minutes}}",
-    "minutesShort": "{{count}}nk"
+    "minutesShort": "{{count}}nk",
+    "minutes_one": "nkeji {{count}}",
+    "hours_one": "awa {{count}}"
   },
   "titles": {
     "pattern": "{{page}} · Lumen",
@@ -420,10 +514,1400 @@
     "verify": "Nyochaa asambodo"
   },
   "lesson": {
-    "videoNotes": "Ihe ndetu ihe ọmụmụ",
-    "generatedVideo": "Vidiyo ihe ọmụmụ AI mepụtara · Gemini Notebook",
+    "videoNotes": "Ihe edere maka ọmụmụ",
+    "generatedVideo": "Vidio ihe ọmụmụ AI mere · Gemini Notebook",
     "player": {
-      "pending": "Vidiyo na-abịa n’oge adịghị anya · {{minutes}}. Ị nwere ike ịgụ ihe ndetu ihe ọmụmụ n’okpuru."
+      "pending": "Vidio na-abịa n'oge na-adịghị anya · {{minutes}}. Ị nwere ike ịgụ ihe edere n'okpuru.",
+      "play": "Kpọọ",
+      "pause": "Kwụtụ",
+      "progress": "Ọganihu nkpọgharị",
+      "finished": "Emechara. Kaa ihe ọmụmụ akara na o mechara mgbe ị dị njikere.",
+      "audioNote": "Ụda + ihe edere · {{minutes}} · {{size}} MB",
+      "switchAudio": "Gee naanị ụda · {{size}} MB",
+      "switchVideo": "Lee vidio kama nke ahụ · {{size}} MB",
+      "saving": "Naanị ụda na-echekwa {{size}} MB na ihe ọmụmụ a.",
+      "videoLabel": "Ihe ọmụmụ vidio · {{minutes}} · {{size}} MB",
+      "liteHeld": "Ọnọdụ Lite: ebughị vidio · {{minutes}} · {{size}} MB",
+      "loadVideo": "Bubata vidio · {{size}} MB"
+    },
+    "close": "Mechie ihe ọmụmụ",
+    "position": "Ihe ọmụmụ {{number}} n'ime {{total}}",
+    "eyebrow": "Izu {{week}} · {{module}}",
+    "completed": "Emechara",
+    "doneNote": "Emechara ihe ọmụmụ",
+    "transcript": "Ihe e dere n'okwu ọnụ",
+    "quiz": {
+      "questionLabel": "Ajụjụ {{number}} n'ime {{total}}",
+      "score": "Ị zara {{score}} n'ime {{total}} nke ọma.",
+      "perfect": "Ọ dị mma! Kaa ya akara na o mechara ka ị gaa n'ihu.",
+      "keepGoing": "Gụọ ihe edere n'okpuru, kaa ya akara na o mechara ma ọ bụ nwaa ọzọ.",
+      "retry": "Nwaa ọzọ",
+      "answerAll_one": "Zaa ajụjụ {{count}} ọzọ tupu ị gaa n'ihu.",
+      "answerAll_other": "Zaa ajụjụ {{count}} ọzọ tupu ị gaa n'ihu.",
+      "correctAnswer": "Azịza ziri ezi",
+      "yourAnswer": "Azịza gị",
+      "meta_one": "Ajụjụ {{count}} · ihe dị ka nkeji {{minutes}} · ị nwere ike ịnwale ọzọ",
+      "meta_other": "Ajụjụ {{count}} · ihe dị ka nkeji {{minutes}} · ị nwere ike ịnwale ọzọ"
+    },
+    "actions": {
+      "check": "Lelee azịza",
+      "complete": "Kaa akara na o mechara",
+      "next": "Ihe ọmụmụ ọzọ",
+      "previous": "Nke gara aga",
+      "finish": "Hụ ihe ị ritere",
+      "previousAria": "Ihe ọmụmụ gara aga"
+    },
+    "offline": {
+      "title": "Ebudatabeghị ihe ọmụmụ a",
+      "body": "Jikọọ na ịntanetị ka ị mepee ya, ma ọ bụ họrọ ihe ọmụmụ ị chekwara."
+    },
+    "toast": {
+      "moduleDone": "Emechara izu {{week}}! {{left}}"
+    },
+    "outline": {
+      "completed": "Emechara izu {{done}} n'ime {{total}}",
+      "title": "Ndepụta kọọsụ",
+      "button": "Ndepụta"
+    },
+    "headerMobile": "{{course}} · {{position}}",
+    "headerDesktop": "{{course}} · Izu {{week}} · {{module}}",
+    "positionQuiz": "{{position}} · {{type}}",
+    "lessonsDone": "Emechara ihe ọmụmụ {{done}} n'ime {{total}}",
+    "meta": "{{type}} · nkeji {{minutes}}",
+    "nextUp": "Ọzọ: {{title}} · nkeji {{minutes}}",
+    "weekDoneAfter": "Izu {{week}} ga-agwụ mgbe nke a gasịrị",
+    "preview": {
+      "notice": "Ị na-ele ihe ọmụmụ mbụ nke {{course}} n'efu. Debanye aha ka ị chekwaa ọganihu gị ma mepee ihe ọmụmụ niile.",
+      "hint": "Ọ masịrị gị? Debanye aha ka ị gaa n'ihu."
+    },
+    "loading": "Na-emepe ihe ọmụmụ…",
+    "locked": {
+      "title": "Debanye aha ka ị mepee ihe ọmụmụ a",
+      "body": "Ọ bụrụ na ị debanyere aha na-enweghị ịntanetị, ọ ga-emepe ozugbo ndebanye aha gị mekọrịtara."
+    },
+    "loadError": {
+      "title": "Ihe ọmụmụ a ebughị",
+      "body": "Enwere nsogbu n'akụkụ anyị. Nwaa ọzọ n'oge na-adịghị anya."
+    },
+    "savedOnDevice": "E mepere site na ngwaọrụ a",
+    "capabilities": {
+      "offline": "Ọ na-arụ ọrụ na-enweghị ịntanetị",
+      "simulator": "Nṅomi na-arụ ọrụ na-enweghị ịntanetị",
+      "internet": "Ọ chọrọ ịntanetị: {{what}}",
+      "hardware": "Akụrụngwa ezigbo (ma ị chọrọ): {{what}}",
+      "label": "Ihe ihe ọmụmụ a chọrọ"
+    },
+    "tabs": {
+      "label": "Akụkụ ihe ọmụmụ",
+      "overview": "Nchịkọta",
+      "wiring": "Njikọ waya",
+      "code": "Koodu",
+      "specs": "Nkọwa teknụzụ",
+      "practice": "Omume"
+    },
+    "exercise": {
+      "title": "Nwaa ya n'onwe gị",
+      "hint": "Gosi ntụnye",
+      "solution": "Gosi ngwọta"
+    },
+    "safety": "Nchekwa:"
+  },
+  "studio": {
+    "pack": {
+      "gateTitle": "Dee ya, nzọụkwụ n’otu n’otu",
+      "gateBody": "Budata ngwugwu ọdịde aka otu ugboro iji dee ma lelee mgbakọ na mwepụ gị na ngwaọrụ a. Ị ka nwere ike iji igodo dee mgbe niile.",
+      "downloadPack": "Budata ngwugwu ọdịde aka",
+      "checking": "A na-elele ngwugwu ọdịde aka…",
+      "downloadingLabel": "A na-ebudata ngwugwu…",
+      "preparing": "A na-akwadebe ọdịde aka…",
+      "preparingBody": "E budatala ya. A na-emeghe ihe na-agụ ọdịde ma na-eme ka bọọdụ gị dị njikere.",
+      "progress": "Nbudata ngwugwu ọdịde aka",
+      "once": "{{size}} MB · Budata otu ugboro, jiri ya na-enweghị ịntanetị",
+      "keepTyping": "Jiri igodo gaa n’ihu ide",
+      "onDevice": "A na-agụ ọdịde na ngwaọrụ gị. Ọ na-arụ ọrụ na-enweghị ịntanetị.",
+      "offline": "Jikọọ ịntanetị iji budata ngwugwu ahụ. Ị nwere ike iji igodo gaa n’ihu ide ma lelee ọrụ gị na-enweghị ịntanetị.",
+      "retry": "Nwaa ọzọ",
+      "failed": "Enweghị ike ibudata ma ọ bụ mepee ngwugwu ọdịde aka. Ị nwere ike ịnwale ọzọ.",
+      "ready": "Ngwugwu ọdịde aka adịla njikere. A na-agụ ọdịde gị na ngwaọrụ a, ọbụna na-enweghị ịntanetị.",
+      "remove": "Wepụ",
+      "downloading": "A na-ebudata ngwugwu ọdịde aka: {{done}} n’ime {{total}} MB",
+      "offer": "Budata ngwugwu ihe aka dere iji gụọ algebra na calculus (fraction, power, root, integral, limit) na ngwaọrụ a, ọbụna na-enweghị ịntanetị.",
+      "download": "Budata ({{size}} MB)",
+      "downloadPlain": "Budata"
+    },
+    "title": "Ụlọ Mmụta Na-aga n'Ihu",
+    "subtitle": "Mee mgbakọ na mwepụ otu nzọụkwụ n'ahịrị ọ bụla. Lumen na-enyocha ha na ngwaọrụ gị ma gbaa mmejọ mbụ gburugburu.",
+    "pick": "Họrọ ajụjụ",
+    "task": {
+      "solve": "Dozie {{expr}}",
+      "simplify": "Mee ka {{expr}} dị mfe"
+    },
+    "offlineNote": "Nyocha na-arụ ọrụ na-enweghị ịntanetị.",
+    "modeLabel": "Otu ị si ede ọrụ gị",
+    "modes": {
+      "type": "Pịnye",
+      "write": "Jiri aka dee"
+    },
+    "rows": "Ọrụ gị, otu nzọụkwụ n'ahịrị ọ bụla",
+    "rowLabel": "Nzọụkwụ {{n}}",
+    "stepOk": "Nzọụkwụ ziri ezi",
+    "stepWrong": "Enwere mmejọ na nzọụkwụ",
+    "addRow": "Tinye ahịrị",
+    "tools": "Ngwa bọọdụ",
+    "pen": "Mkpịsị odee",
+    "eraser": "Ngwa ihichapụ",
+    "clear": "Hichapụ bọọdụ",
+    "boardLabel": "Bọọdụ: dee nzọụkwụ ọ bụla n'ahịrị ya, n'ebe ọ bụla na bọọdụ",
+    "read": "Gụọ ihe m ji aka dee",
+    "readNote": "Ọ na-ezigara AI otu foto bọọdụ mgbe ị pịrị ya. A naghị eziga ihe ọ bụla mgbe ị na-ede.",
+    "aiOff": "A kabeghị ịgụ ihe aka dere na saịtị a. Pịnye nzọụkwụ gị ka ị lelee ha.",
+    "readOffline": "Ịgụ ihe aka dere chọrọ ịntanetị. Mgbe ị nọghị na ịntanetị, pịnye nzọụkwụ gị: nyochaa ka na-arụ ọrụ.",
+    "readDone": "Anyị agụla bọọdụ gị. Lelee na ahịrị ọ bụla bụ ihe i bu n'obi, pịa Lelee ọrụ m.",
+    "readFailed": "Anyị enweghị ike ịgụ bọọdụ ahụ. Gbalịa ide ka ọ bawanye, ma ọ bụ pịnye nzọụkwụ gị.",
+    "writeThenRead": "Dee otu nzọụkwụ n'ahịrị ọ bụla n'ebe ọ bụla na bọọdụ, pịa Nyefee. Ị nwere ike idozi ahịrị a gụrụ n'ụzọ na-ezighị ezi.",
+    "check": "Lelee ọrụ m",
+    "hint": "Ntụnye",
+    "aiHint": "Rịọ AI ntụnye",
+    "aiFallback": "Ntụnye AI ebughị, lee ntụnye dị na Lumen.",
+    "hintLocal": "Ntụnye {{level}} n'ime 3",
+    "hintAi": "Ntụnye AI {{level}} n'ime 3",
+    "result": {
+      "solved": "Nzọụkwụ niile ziri ezi, a dozikwala ajụjụ ahụ.",
+      "answer": "Azịza: x = {{answer}}",
+      "firstError": "Ahịrị {{n}} bụ nzọụkwụ mbụ nwere mmejọ",
+      "unfinished": "Nzọụkwụ niile ruo ugbu a ziri ezi. Gaa n'ihu ruo azịza ikpeazụ.",
+      "empty": "Dee ma ọ dịkarịa ala otu nzọụkwụ, lelee ya."
+    },
+    "hints": {
+      "none": "Ihe niile ziri ezi. Nwaa ajụjụ ọzọ.",
+      "unfinished": {
+        "solve": "Hapụ x naanị ya: ahịrị ikpeazụ kwesịrị ịbụ x = otu nọmba.",
+        "simplify": "Mepee akara mgbodo ma jikọta term ndị yiri onwe ha ruo mgbe ọ dịghị ihe ọzọ a ga-ejikọta."
+      },
+      "level1": "Lee ahịrị {{n}} nke ọma. Ọ hà ka ahịrị dị n'elu ya n'ezie?",
+      "level3": "Ahịrị {{n}} bụ ebe ọ gbanwere. {{check}}",
+      "substitute": "Tinye azịza ahịrị 1 na ahịrị {{n}}: akụkụ abụọ ka kwesịrị ịha nhata.",
+      "tryNumber": "Nwaa x = 2 na ahịrị dị n'elu na nke a: ị kwesịrị inweta otu nọmba.",
+      "kind": {
+        "syntax": "A pụghị ịgụ ahịrị a dịka mgbakọ. Lelee ma nọmba ma ọ bụ akara ọ dịghị.",
+        "not_equation": "N'ajụjụ idozi, ahịrị ọ bụla chọrọ akara =.",
+        "sign_error": "Akara gbanwere na mmejọ. Mgbe term gafere n'akụkụ ọzọ, + na-aghọ −, − na-aghọkwa +.",
+        "one_side_only": "E mere mmụba ma ọ bụ nkewa naanị n'otu akụkụ. Ihe ị mere n'otu akụkụ, mee ya n'akụkụ ọzọ.",
+        "not_equivalent": "Ahịrị a ahaghị ka nke gara aga. Mee nzọụkwụ ahụ ọzọ nwayọọ.",
+        "unsupported": "Ụlọ a na-enyocha idogba ahịrị. Debe x na ike 1."
+      }
+    },
+    "privacy": "Ọrụ gị na-adị na ngwaọrụ a na akaụntụ gị. A na-ezigara ya AI naanị mgbe ị pịrị bọtịnụ AI.",
+    "submit": "Nyefee",
+    "submitNote": "A na-agụ ihe ị dere na ngwaọrụ a mgbe ị na-ede. Nyefee na-enyocha ya; a na-ezigara AI otu foto naanị ma ọ bụrụ na ọgụgụ adịghị n'aka.",
+    "submitNoteOffline": "A na-agụ ihe ị dere na ngwaọrụ a mgbe ị na-ede, ọbụna na-enweghị ịntanetị. Nyefee na-enyocha ya.",
+    "liveReading": "A na-agụ na ngwaọrụ a",
+    "liveEmpty": "Malite ide: ahịrị ọ bụla ga-apụta ebe a dịka ederede.",
+    "readFailedLocal": "AI enweghị ike ịgụ bọọdụ, ya mere e ji ọgụgụ ngwaọrụ a lelee ọrụ gị. Dozie ahịrị ọ bụla a gụrụ na mmejọ n'okpuru.",
+    "readUnsureOffline": "Ụfọdụ akara siri ike ịgụ (e mere ka ha pụta ìhè). Lelee ahịrị n'okpuru ma dozie ha ma ọ dị mkpa.",
+    "board": {
+      "howTo": "Dee n'ebe ọ bụla dịka n'akwụkwọ: a na-enye ahịrị ọ bụla nọmba dịka ị malitere ha, otú ahụ ka a na-agụ ma nyochaa ha. Ị nwere ike ide ọtụtụ ajụjụ n'otu ibe. Otu mkpịsị aka, òké ma ọ bụ mkpịsị odee na-ede; abụọ na-akwaga ma na-ebuwanye.",
+      "hand": "Kwaga bọọdụ",
+      "undo": "Weghachi ihe ikpeazụ",
+      "zoomIn": "Mee ka ọ bawanye",
+      "zoomOut": "Mee ka ọ belata",
+      "resetZoom": "Laghachi na 100%",
+      "zoomLevel": "{{pct}}%",
+      "fit": "Gosi ọrụ m niile",
+      "fullscreen": "Ihuenyo zuru ezu",
+      "exitFullscreen": "Pụọ na ihuenyo zuru ezu"
+    }
+  },
+  "app": {
+    "documentTitle": "Lumen: mụta ihe ọ bụla, ọbụna na 3G",
+    "name": "Lumen"
+  },
+  "learning": {
+    "tabs": {
+      "inProgress": "A ka na-amụ",
+      "completed": "Emechara",
+      "downloads": "Ebudatala"
+    }
+  },
+  "labs": {
+    "title": "Ụlọ nyocha",
+    "subtitle": "Mụta site n'ime ihe: ụfọdụ na-arụ ọrụ na-enweghị ịntanetị, ndị ọzọ chọrọ ịntanetị maka enyemaka AI.",
+    "open": "Mepee",
+    "comingSoon": "Ọ na-abịa n'oge na-adịghị anya",
+    "offline": "Ọ na-arụ ọrụ na-enweghị ịntanetị",
+    "needsInternet": "Ọ chọrọ ịntanetị",
+    "studio": {
+      "title": "Ụlọ Mmụta Na-aga n'Ihu",
+      "body": "Dozie mgbakọ na mwepụ nzọụkwụ n'otu n'otu. A na-enyocha nzọụkwụ ọ bụla na ngwaọrụ gị."
+    },
+    "worlds": {
+      "title": "Ụwa Mmụta",
+      "body": "Mee mkpebi n'ọrụ e mere ka ọ dị ka nke ezigbo ndụ. Ụwa mbụ: jiri anyanwụ nye ụlọ ọgwụ ime obodo ọkụ."
+    },
+    "teach": {
+      "title": "Kụzie Ihe Ị Mụtara",
+      "body": "Kọwa isiokwu nye nwa akwụkwọ AI. Ọ ga-achọpụta ebe nghọta gị erubeghị."
+    },
+    "paths": {
+      "title": "Ụzọ mmụta",
+      "body": "Gwa Lumen ihe ị chọrọ ime ka ị nweta atụmatụ nzọụkwụ site na kọọsụ Lumen."
+    },
+    "memory": {
+      "title": "Profaịlụ mmụta gị",
+      "body": "Hụ ihe Lumen mụtara gbasara ebe ị ma nke ọma na mmejọ ị na-eme ugboro ugboro."
+    },
+    "groups": {
+      "title": "Otu ọmụmụ",
+      "body": "Mụta na ụmụ klas gị, kesaa ihe edere ma gbaa ibe unu ume."
+    },
+    "arduino": {
+      "title": "Ngwa nṅomi Arduino",
+      "body": "Dee sketch ma hụ ka bọọdụ nṅomi si azaghachi na kọọsụ Arduino."
+    },
+    "learnMore": "Mụtakwuo",
+    "cloud": {
+      "offlineTitle": "Ị nọghị na ịntanetị",
+      "offlineBody": "Akụkụ a na-eji AI na sava Lumen, ya mere ọ chọrọ ịntanetị. Ihe niile ị budatara ka na-arụ ọrụ.",
+      "noAiTitle": "A kabeghị enyemaka AI",
+      "noAiBody": "A hazibeghị ọrụ AI Lumen na sava a, ya mere ọ gaghị aza ugbu a.",
+      "failed": "Enwere nsogbu. Biko nwaa ọzọ.",
+      "limit": "Ị eruola oke AI nke taa. Ọ ga-amalite ọzọ echi."
+    }
+  },
+  "sim": {
+    "title": "Ngwa nṅomi (na-arụ ọrụ na-enweghị ịntanetị)",
+    "run": "Gbaa",
+    "stop": "Kwụsị",
+    "reset": "Weghachite koodu",
+    "codeLabel": "Koodu sketch (ị nwere ike idezi ya)",
+    "errorLine": "Ahịrị {{line}}: {{message}}",
+    "board": "Bọọdụ nṅomi",
+    "ledPin": "LED · pin {{pin}}",
+    "on": "Ọ na-enwu, ìhè {{percent}}%",
+    "off": "Ọ gbanyụrụ",
+    "rgb": "RGB LED",
+    "rgbValue": "Agba: ọbara ọbara {{r}}, akwụkwọ ndụ {{g}}, anụnụ anụnụ {{b}}",
+    "buttonPin": "Bọtịnụ · pin {{pin}}",
+    "hold": "Pịa ma jide",
+    "pot": "Igodo ntụgharị",
+    "distance": "Ogologo",
+    "cm": "cm",
+    "sliderLabel": "{{label}}: {{value}} {{unit}}",
+    "hz": "{{hz}} Hz",
+    "silent": "Ọ dị jụụ",
+    "buzzer": "Ngwa ụda",
+    "servo": "Servo · {{angle}}°",
+    "lcd": "LCD 16×2",
+    "serial": "Ihuenyo Serial",
+    "serialEmpty": "E bipụtabeghị ihe ọ bụla. Pịa Gbaa.",
+    "note": "Ngwa nṅomi na-arụ ọrụ na ngwaọrụ gị na-enweghị ịntanetị. Oge na nkọwa eletrik nke bọọdụ ezigbo nwere ike ịdị iche: nwalee ya n'akụrụngwa tupu ị dabere na sekit."
+  },
+  "courseDetails": {
+    "back": "Laghachi na nsonaazụ",
+    "fee": "Ego kọọsụ",
+    "lessons_one": "Ihe ọmụmụ {{count}}",
+    "lessons_other": "Ihe ọmụmụ {{count}}",
+    "objectives": "Ihe ị ga-amụta",
+    "content": "Ihe dị na kọọsụ",
+    "contentSummary": "{{weeks}} · {{lessons}} · {{duration}}",
+    "instructor": "Onye nkuzi gị",
+    "reviews": {
+      "title": "Ihe ndị na-amụ na-ekwu",
+      "basedOn_one": "dabere na ntụle {{formatted}}",
+      "basedOn_other": "dabere na ntụle {{formatted}}",
+      "stars_one": "Kpakpando {{count}} n'ime 5",
+      "stars_other": "Kpakpando {{count}} n'ime 5",
+      "quote": "“{{text}}”",
+      "byline": "{{author}} · {{date}}"
+    },
+    "enrolCardLabel": "Debanye aha na kọọsụ a",
+    "yourProgress": "Ọganihu gị",
+    "cta": {
+      "enrol": "Debanye aha ugbu a",
+      "enrolFree": "Debanye aha n'efu",
+      "continue": "Gaa n'ihu na mmụta",
+      "certificate": "Hụ asambodo gị"
+    },
+    "included": {
+      "title": "Ihe ị ga-enweta",
+      "lessons_one": "Ihe ọmụmụ {{count}} · {{duration}}",
+      "lessons_other": "Ihe ọmụmụ {{count}} · {{duration}}",
+      "pace_one": "Izu {{count}}, dịka ị chọrọ",
+      "pace_other": "Izu {{count}}, dịka ị chọrọ",
+      "offline": "Budata ihe ọmụmụ ka ị mụta na-enweghị ịntanetị",
+      "certificate": "Asambodo ị ga-ekesa na WhatsApp na LinkedIn"
+    },
+    "notFound": {
+      "title": "Anyị ahụghị kọọsụ ahụ",
+      "body": "O nwere ike ịkwaga, ma ọ bụ njikọ ahụ ezighị ezi. Gbalịa ịchọ ya.",
+      "action": "Chọgharịa kọọsụ"
+    },
+    "freeForever": "enweghị ego ị ga-akwụ, mgbe ọ bụla",
+    "noPaymentStep": "enweghị nzọụkwụ ịkwụ ụgwọ",
+    "freeNote": "Enweghị nzọụkwụ ịkwụ ụgwọ. Ị nwere ike ịmalite ihe ọmụmụ 1 ozugbo.",
+    "paidNote": "Ị ga-ahọrọ ụzọ ịkwụ ụgwọ na nzọụkwụ ọzọ. Enweghị ego agbakwunyere.",
+    "instalmentsShort": "ma ọ bụ 3 × {{amount}} · enweghị ego agbakwunyere",
+    "weeksHours": "{{weeks}} · {{hours}}",
+    "hours_one": "Awa {{count}}",
+    "hours_other": "Awa {{count}}",
+    "ratingLine_one": "★ {{rating}} (ntụle {{formatted}})",
+    "ratingLine_other": "★ {{rating}} (ntụle {{formatted}})"
+  },
+  "bench": {
+    "stageLabel": "Tebụl ọrụ 3D maka {{title}}",
+    "hint": "Dọrọ ka ị tụgharịa · Shift/dọrọ aka nri ma ọ bụ WASD ka ị kwaga · Pịgharịa ka ị bugharịa nso · R / F ka ị hulata",
+    "hintTouch": "Otu mkpịsị aka na-atụgharị tebụl · abụọ na-ebuwanye ma na-akwaga ya",
+    "interactHint": "Pịa akụkụ iji ha rụọ ọrụ: jide bọtịnụ, dọrọ igodo ntụgharị.",
+    "view": {
+      "toolbar": "Njikwa nlele",
+      "left": "Tụgharịa aka ekpe (Q)",
+      "right": "Tụgharịa aka nri (E)",
+      "zoomIn": "Mee ka ọ bawanye",
+      "zoomOut": "Mee ka ọ belata",
+      "reset": "Weghachite nlele",
+      "flow": "Gosi eruba ọkụ eletrik",
+      "schematic": "Gosi eserese sekit",
+      "labels": "Gosi aha",
+      "tiltUp": "Hulata elu (R)",
+      "tiltDown": "Hulata ala (F)",
+      "full": "Ihuenyo zuru ezu",
+      "exitFull": "Pụọ na ihuenyo zuru ezu"
+    },
+    "schematic": "Eserese sekit",
+    "closeSchematic": "Mechie eserese sekit",
+    "inputs": "Ntinye",
+    "outputs": "Mpụpụta bọọdụ",
+    "ledState": "LED pin {{pin}}: {{state}}",
+    "lcdState": "LCD: {{text}}",
+    "lcdOff": "LCD: ọ gbanyụrụ",
+    "flowNote": "A na-egosi eruba ọkụ mgbe sketch na-agba: ntụpọ na-aga n'elu waya na-ebu ọkụ.",
+    "codeNote": "Dezie ma gbaa sketch a na “Nwaa ya n'onwe gị” n'okpuru tebụl.",
+    "info": "Nduzi ihe ọmụmụ",
+    "try": {
+      "title": "Nwaa ya n'onwe gị",
+      "run": "Gbaa",
+      "stop": "Kwụsị",
+      "reset": "Weghachite koodu",
+      "copy": "Detuo koodu",
+      "copied": "E depụtala ya",
+      "expand": "Gbasaa ndezi",
+      "collapse": "Belata ndezi",
+      "codeLabel": "Koodu sketch (ị nwere ike idezi ya)",
+      "serial": "Ihuenyo Serial",
+      "clear": "Hichapụ",
+      "empty": "E bipụtabeghị ihe ọ bụla.",
+      "ready": "Ọ dị njikere. Pịa Gbaa ka ị malite sketch.",
+      "running": "Ọ na-agba · sekọnd {{seconds}} nke oge sketch",
+      "stopped": "Akwụsịla",
+      "failed": "Akwụsịla: dozie njehie ma gbaa ya ọzọ",
+      "offline": "Ọ na-arụ ọrụ na ngwaọrụ gị. Ọ chọghị ịntanetị."
+    },
+    "lessons": {
+      "title": "Ihe ọmụmụ",
+      "progress": "Emechara {{done}} n'ime {{total}}",
+      "number": "Ihe ọmụmụ {{number}}",
+      "done": "Emechara",
+      "current": "Ị nọ ebe a",
+      "label": "Ihe ọmụmụ dị na kọọsụ a"
+    },
+    "callouts": {
+      "usb": {
+        "title": "Ọdụ USB",
+        "body": "Ọkụ na sketch ọhụrụ na-esi na kọmputa gị abịa ebe a."
+      },
+      "mcu": {
+        "title": "Microcontroller",
+        "body": "Chip na-agba sketch gị: setup() otu ugboro, mesịa loop() mgbe niile."
+      },
+      "digital": {
+        "title": "Pin dijitalụ 0–13",
+        "body": "Pin ọ bụla bụ ON (5 V) ma ọ bụ OFF (0 V). Ndị nwere akara ~ nwekwara ike ibelata ìhè."
+      },
+      "jack": {
+        "title": "Ọdụ ọkụ",
+        "body": "7–12 V site na batrị ma ọ bụ adaọta mgbe ejikọghị USB."
+      },
+      "power": {
+        "title": "Pin ọkụ",
+        "body": "5V, 3.3V na GND na-enye akụkụ breadboard ọkụ."
+      },
+      "analog": {
+        "title": "Pin analog A0–A5",
+        "body": "Gụọ voltaji dịka nọmba site na 0 ruo 1023."
+      },
+      "reset": {
+        "title": "Bọtịnụ mbido ọzọ",
+        "body": "Ọ na-amalite sketch gị ọzọ site na mmalite."
+      },
+      "builtin": {
+        "title": "LED dị na bọọdụ",
+        "body": "E ji L kaa ya akara. E jikọtara ya na pin 13 na bọọdụ ahụ."
+      },
+      "pin": {
+        "title": "Pin {{pin}}",
+        "body": "Sketch gị na-achịkwa pin a. Waya na-ebuga ya na breadboard."
+      },
+      "gnd": {
+        "title": "Ahịrị GND",
+        "body": "Sekit ọ bụla na-alaghachi ebe a. Waya ojii bụ ground."
+      },
+      "led": {
+        "title": "LED na pin {{pin}}",
+        "body": "Ụkwụ ogologo (+) na pin, ụkwụ mkpụmkpụ (−) na GND."
+      },
+      "resistor": {
+        "title": "Resistor {{ohms}}",
+        "body": "Ọ na-ebelata eruba ọkụ ka akụkụ ahụ ghara imebi."
+      },
+      "rgb": {
+        "title": "RGB LED",
+        "body": "LED atọ n'otu: ọbara ọbara na {{r}}, akwụkwọ ndụ na {{g}}, anụnụ anụnụ na {{b}}."
+      },
+      "button": {
+        "title": "Bọtịnụ na pin {{pin}}",
+        "body": "Pịa ma jide: pin na-agụ LOW mgbe a pịrị ya."
+      },
+      "pot": {
+        "title": "Igodo ntụgharị na {{pin}}",
+        "body": "Dọrọ ya n'akụkụ ka ị tụgharịa ya. Ụkwụ etiti na-aga na {{pin}}."
+      },
+      "ldr": {
+        "title": "Sensọ ìhè na {{pin}}",
+        "body": "Ìhè ka ukwuu na-enye ọgụgụ ka elu. Gbanwee ya na njikwa mmịfe."
+      },
+      "tmp36": {
+        "title": "Sensọ okpomọkụ na {{pin}}",
+        "body": "Akụkụ dị larịị chere gị ihu: 5 V, akara, GND."
+      },
+      "soil": {
+        "title": "Sensọ mmiri ala na {{pin}}",
+        "body": "Ọ na-enye ọgụgụ na-agbanwe dịka mmiri dị n'ala."
+      },
+      "ultrasonic": {
+        "title": "Sensọ ogologo",
+        "body": "Trig na pin {{trig}}, Echo na pin {{echo}}. Dọrọ blọk oroma ka ị kwaga ihe ahụ."
+      },
+      "lcd": {
+        "title": "LCD 16×2",
+        "body": "Ihuenyo I2C: SDA na A4, SCL na A5."
+      },
+      "buzzer": {
+        "title": "Ngwa ụda na pin {{pin}}",
+        "body": "tone() na-eme ka ọ daa ụda. Ọ na-enwu mgbe ọ na-akpọ."
+      },
+      "servo": {
+        "title": "Servo na pin {{pin}}",
+        "body": "Ọ na-atụgharị aka ya ruo akụkụ ị dere, 0–180°."
+      },
+      "unplugged": {
+        "title": "Ejikọghị",
+        "body": "Waya a si na bọọdụ pụọ, ya mere bọọdụ enweghị ike iru akụkụ a."
+      }
+    },
+    "parts": {
+      "title": "Akụkụ gị",
+      "note": "Gbanwee ihe dị na tebụl ma hụ ihe ga-eme: wepụ waya, kwaga akụkụ na pin ọzọ, ma ọ bụ tinye akụkụ ọhụrụ. Sketch gị ga-aga n'ihu na sekit ọhụrụ.",
+      "reset": "Laghachi na akụkụ ihe ọmụmụ",
+      "empty": "Tebụl tọgbọ chakoo. Tinye akụkụ n'okpuru.",
+      "add": "Tinye akụkụ",
+      "noRoom": "Enweghị ohere: breadboard ma ọ bụ pin ọ chọrọ ejupụtala, ma ọ bụ ụdị ya adịlarị.",
+      "pin": "Pin",
+      "colour": "Agba",
+      "trig": "Trig",
+      "echo": "Echo",
+      "lcdPins": "SDA A4 · SCL A5",
+      "plugged": "Ejikọtara",
+      "unplugged": "Ejikọghị",
+      "remove": "Wepụ {{part}}",
+      "celsius": "°C",
+      "floating": "{{label}}: ejikọghị ya, ya mere pin na-agụ mkpọtụ na-enweghị usoro",
+      "kinds": {
+        "led": "LED",
+        "rgb": "RGB LED",
+        "button": "Bọtịnụ mkpị",
+        "pot": "Igodo ntụgharị (potentiometer)",
+        "light": "Sensọ ìhè",
+        "temp": "Sensọ okpomọkụ",
+        "soil": "Sensọ mmiri ala",
+        "buzzer": "Ngwa ụda",
+        "servo": "Moto servo",
+        "ultrasonic": "Sensọ ogologo",
+        "lcd": "Ihuenyo LCD"
+      },
+      "colours": {
+        "red": "Ọbara ọbara",
+        "yellow": "Edo",
+        "green": "Akwụkwọ ndụ",
+        "blue": "Anụnụ anụnụ",
+        "white": "Ọcha"
+      }
+    }
+  },
+  "teach": {
+    "title": "Kụzie Ihe Ị Mụtara",
+    "subtitle": "Jiri okwu nke gị kọwaa isiokwu nye nwa akwụkwọ AI. Ịkụziri ndị ọzọ na-enyere gị ịmata ihe ị ghọtara nke ọma.",
+    "concept": "Isiokwu ị ga-akụzi",
+    "conceptHint": "Dịka ọmụmaatụ: iwu Ohm, ma ọ bụ ihe function bụ",
+    "course": "Kọọsụ metụtara ya (ma ị chọrọ)",
+    "noCourse": "Enweghị kọọsụ",
+    "explain": "Kọwaara nwa akwụkwọ",
+    "reply": "Nzaghachi gị",
+    "send": "Ziga",
+    "newTopic": "Isiokwu ọhụrụ",
+    "conversation": "Mkparịta ụka",
+    "studentLabel": "Nwa akwụkwọ AI",
+    "assessment": "Otu i si kọwaa nke ọma",
+    "understanding": "Nghọta i gosiri: {{n}}%",
+    "correct": "Ihe i mere nke ọma",
+    "gaps": "Ihe ị ga-elele ọzọ",
+    "aiNote": "AI dere ntụle a ma ọ nwere ike imehie. A na-echekwa ya na profaịlụ mmụta gị."
+  },
+  "paths": {
+    "title": "Ụzọ mmụta",
+    "subtitle": "Gwa Lumen ihe ị chọrọ ime. Ị ga-enweta atụmatụ n'usoro sitere na kọọsụ Lumen.",
+    "goal": "Ebumnuche gị",
+    "goalHint": "Dịka ọmụmaatụ: Achọrọ m iji Arduino wuo sensọ na-eji ọkụ anyanwụ",
+    "create": "Wuo ụzọ m",
+    "offline": "Iwulite ụzọ chọrọ ịntanetị. Ụzọ echekwara ga-apụta mgbe ị laghachiri na ịntanetị.",
+    "rulesNote": "A kabeghị AI, ya mere Lumen ga-eji okwu ọchụchọ jikọta ebumnuche gị na kọọsụ.",
+    "sourceAi": "E ji AI hazie ya, jikọta ya na kọọsụ Lumen ezigbo",
+    "sourceRules": "E ji okwu ọchụchọ jikọta ya na kọọsụ Lumen",
+    "supplement": "Mgbakwunye: ọ bụghị kọọsụ Lumen",
+    "delete": "Hichapụ",
+    "none": "Ị kabeghị iwulite ụzọ.",
+    "status": {
+      "todo": "Amalitebeghị",
+      "inProgress": "Ọ ka na-aga",
+      "done": "Emechara"
+    },
+    "step": "{{n}}."
+  },
+  "memory": {
+    "title": "Profaịlụ mmụta gị",
+    "subtitle": "Ihe Lumen mụtara site na ajụjụ, ihe ọmụmụ na omume gị. Naanị gị ga-ahụ ya.",
+    "privacyTitle": "Ọ dị gị n'aka",
+    "privacyBody": "Lumen na-eji nchịkọta a hazie enyemaka AI. Ọ naghị agụnye ihe edere gị, aha ma ọ bụ ozi ịntanetị.",
+    "personalisationOff": "Nhazi AI maka gị agbanyụrụ, ya mere enyemaka AI anaghị eji profaịlụ a.",
+    "settingsLink": "Gbanwee na ntọala",
+    "offlineTitle": "Jikọọ ka ị hụ profaịlụ gị",
+    "offlineBody": "Profaịlụ mmụta gị dị na sava Lumen. A na-echekwa omume gị mgbe ị nọghị na ịntanetị, a ga-agbakwunye ya mgbe ị jikọtara ọzọ.",
+    "emptyTitle": "Ọ dịghị ihe ebe a ugbu a",
+    "emptyBody": "Zaa ajụjụ, mechaa ihe ọmụmụ ma ọ bụ mee omume n'Ụlọ Mmụta ka profaịlụ gị malite iju.",
+    "mastery": "Nkà",
+    "patterns": "Ụkpụrụ Lumen chọpụtara",
+    "evidence_one": "Dabere n'ihe akaebe {{count}}",
+    "evidence_other": "Dabere n'ihe akaebe {{count}}",
+    "times_one": "Ugboro {{count}}",
+    "times_other": "Ugboro {{count}}",
+    "kind": {
+      "misconception": "A chọpụtara mmejọ",
+      "strength": "Ebe ị ma nke ọma"
+    },
+    "skill": {
+      "world": "Ụlọ ọgwụ ọkụ anyanwụ: {{skill}}"
+    },
+    "clear": "Hichapụ profaịlụ mmụta m",
+    "confirmClear": "Nke a na-ehichapụ nkà na ụkpụrụ gị. Kọọsụ na ọganihu gị ga-adị.",
+    "clearYes": "Ee, hichapụ ya",
+    "percent": "{{n}}%"
+  },
+  "groups": {
+    "title": "Otu ọmụmụ",
+    "body": "Otu ọmụmụ na-abịa n'oge na-adịghị anya. Ị ga-enwe ike iso ụmụ klas mụta, kesaa ihe edere ma gbaa ibe unu ume.",
+    "back": "Laghachi n'ụlọ nyocha"
+  },
+  "notes": {
+    "title": "Ihe m dere",
+    "label": "Tinye ihe edere",
+    "editLabel": "Dezie ihe edere",
+    "hint": "A na-echekwa ya ozugbo na ekwentị a, na akaụntụ gị mgbe ị nọ na ịntanetị. Naanị gị ga-ahụ ihe edere gị.",
+    "save": "Chekwaa ihe edere",
+    "edit": "Dezie",
+    "delete": "Hichapụ",
+    "onDevice": "Echekwara na ngwaọrụ a, na-eche mmekọrịta",
+    "synced": "Emekọrịtala · {{date}}",
+    "savedOnline": "Echekwara.",
+    "savedOffline": "Echekwara na ngwaọrụ a. Ọ ga-emekọrịta mgbe ị laghachiri na ịntanetị."
+  },
+  "worlds": {
+    "title": "Ụwa Mmụta",
+    "subtitle": "Mee mkpebi n'ọrụ nṅomi. A na-agbakọ nsonaazụ niile na ekwentị gị, ya mere ọ na-arụ ọrụ na-enweghị ịntanetị.",
+    "check": "Lelee",
+    "next": "Ọkwa ọzọ",
+    "restart": "Malite ọzọ",
+    "less": "Belata {{what}}",
+    "more": "Tinyekwuo {{what}}",
+    "moreTitle": "Ụwa ndị ọzọ",
+    "supervisor": {
+      "ask": "Jụọ onye nlekọta AI",
+      "aiLabel": "Onye nlekọta AI (ọ nwere ike imehie)",
+      "errorLabel": "Onye nlekọta adịghị",
+      "failed": "Onye nlekọta enweghị ike ịza ugbu a. Nyocha dị n'elu ka na-arụ ọrụ.",
+      "offline": "Onye nlekọta AI chọrọ ịntanetị. Nyocha dị n'elu na-arụ ọrụ na-enweghị ịntanetị.",
+      "unavailable": "Onye nlekọta AI adịbeghị na sava a."
+    },
+    "solar": {
+      "title": "Nye ụlọ ọgwụ ime obodo ọkụ",
+      "brief": "Ị bụ injinia maka obere ụlọ ọgwụ na-enweghị ọkụ obodo. Friji ọgwụ mgbochi agaghị akwụsị. Chepụta usoro anyanwụ na batrị n'ime mmefu e nyere.",
+      "loadsCaption": "Ngwa dị n'ụlọ ọgwụ",
+      "col": {
+        "device": "Ngwa",
+        "watts": "Watt",
+        "hours": "Mgbe ọ na-arụ ọrụ"
+      },
+      "loads": {
+        "fridge": "Friji ọgwụ mgbochi",
+        "lights": "Ọkụ LED (4)",
+        "laptop": "Laptọọpụ ndekọ",
+        "phones": "Ịchaji ekwentị"
+      },
+      "hoursRange": "{{from}}:00–{{to}}:00 (awa {{n}})",
+      "facts": "Panel ọ bụla bụ {{panel}} W. Ebe ahụ na-enweta awa {{sun}} nke anyanwụ siri ike kwa ụbọchị. Naanị {{eff}}% nke mpụta panel na-eru batrị mgbe mfu waya na okpomọkụ gasịrị. E kwesịrị iji naanị {{usable}}% nke ike batrị.",
+      "stage": {
+        "load": "1. Ike ụbọchị",
+        "panels": "2. Panel anyanwụ",
+        "battery": "3. Batrị",
+        "cloudy": "4. Ụbọchị igwe ojii",
+        "done": "Emechara"
+      },
+      "load": {
+        "task": "Watt-hour (Wh) ole ka ụlọ ọgwụ na-eji n'otu ụbọchị? Mụbaa watt ngwa ọ bụla na awa ya, wee gbakọta ha.",
+        "label": "Ike ụbọchị (Wh)",
+        "ok": "O ziri ezi: {{wh}} Wh kwa ụbọchị.",
+        "wrong": "O zighị ezi. Maka ngwa ọ bụla, mụbaa watt na awa ọ na-arụ ọrụ, wee gbakọta nsonaazụ anọ.",
+        "watts": "Nke ahụ yiri ngụkọta watt. Ike bụ watt × awa: mụbaa ngwa ọ bụla na ogologo oge ọ na-agba."
+      },
+      "panels": {
+        "task": "Panel ole ka ị chọrọ ka otu ụbọchị anyanwụ mepụta ma ọ dịkarịa ala ike ụbọchị?",
+        "ok": "Ọ dị mma: {{wh}} Wh kwa ụbọchị zuru mkpa {{load}} Wh.",
+        "short": "O zughi: {{wh}} Wh kwa ụbọchị erughị {{load}} Wh ụlọ ọgwụ na-eji. Cheta: watt × awa anyanwụ × arụmọrụ."
+      },
+      "panelsLabel": "Panel",
+      "battery": {
+        "task": "Site na 18:00 ruo 07:00 enweghị anyanwụ. Batrị kwesịrị ibu ole ka ọ nye ụlọ ọgwụ ọkụ abalị niile?",
+        "ok": "Ọ dị mma: abalị chọrọ {{night}} Wh ma batrị gị nwere ike inye {{usable}} Wh na nchekwa.",
+        "short": "Ọ pere mpe: abalị chọrọ {{night}} Wh mana batrị gị nwere ike inye naanị {{usable}} Wh na nchekwa. Naanị akụkụ batrị ka a na-eji."
+      },
+      "batteryLabel": "Batrị (Wh)",
+      "cloudy": {
+        "task": "Echi ga-enwe igwe ojii: naanị 35% anyanwụ nkịtị. Hazie usoro gị ka friji ghara ịkwụsị n'ụbọchị abụọ, ma nọgide n'ime {{budget}}.",
+        "submit": "Gbaa ule ụbọchị abụọ",
+        "ok": "Friji rụrụ ọrụ ụbọchị abụọ, maka {{cost}}. I mere nke ọma.",
+        "down": "Friji kwụsịrị awa {{hours}}. Tinyekwuo panel ma ọ bụ batrị.",
+        "budget": "Friji na-arụ ọrụ, mana {{cost}} karịrị mmefu {{budget}}. Chọta usoro dị ọnụ ala."
+      },
+      "chartLabel": "Chaji batrị n'ụbọchị abụọ. Friji kwụsịrị awa {{hours}}.",
+      "day1": "Ụbọchị 1: anyanwụ",
+      "day2": "Ụbọchị 2: igwe ojii",
+      "hoursN": "Awa {{n}}",
+      "stat": {
+        "generation": "Ike anyanwụ ụbọchị na-enwu",
+        "usable": "Ike batrị a ga-eji",
+        "fridgeDown": "Friji kwụsịrị",
+        "cost": "Ọnụ ahịa"
+      },
+      "done": {
+        "title": "Ụlọ ọgwụ enwetala ọkụ",
+        "body": "Usoro gị: panel {{panels}} na batrị {{battery}} Wh maka {{cost}}. Echekwara nsonaazụ a na profaịlụ mmụta gị."
+      },
+      "wh": "{{n}} Wh"
+    }
+  },
+  "settings": {
+    "notifications": {
+      "deadlines": "Ncheta oge ngwụcha",
+      "deadlinesHint": "Ncheta ụbọchị abụọ tupu oge eruo.",
+      "weeklyGoal": "Nyocha ebumnuche izu",
+      "mockNote": "Nṅomi: a na-echekwa nhọrọ gị mana a naghị eziga ọkwa ezigbo.",
+      "weeklyGoalHint": "Obere nchịkọta kwa Sọnde.",
+      "newCourses": "Kọọsụ ọhụrụ maka gị",
+      "newCoursesHint": "Mgbe kọọsụ dabara na mmasị gị."
+    },
+    "sections": {
+      "learning": "Mmụta",
+      "data": "Data na nbudata",
+      "notifications": "Ọkwa",
+      "motion": "Ịnweta dị mfe",
+      "help": "Enyemaka na nkwado"
+    },
+    "weeklyGoal": {
+      "label": "Ebumnuche izu",
+      "hint": "Oge ị chọrọ iji mụta kwa izu.",
+      "none": "Enweghị ebumnuche"
+    },
+    "wifiOnly": {
+      "label": "Budata naanị na Wi-Fi",
+      "hint": "Ọ na-echekwa data ekwentị gị. Nbudata na-eche ruo mgbe ị nọ na Wi-Fi."
+    },
+    "downloads": {
+      "label": "Jikwaa nbudata"
+    },
+    "motion": {
+      "label": "Belata mmegharị",
+      "hint": "Lumen na-agbaso ntọala ngwaọrụ gị. Gbanye nke a ka ị kwụsị mmegharị niile na ngwa."
+    },
+    "help": {
+      "hint": "Ajụjụ gbasara kọọsụ, ịkwụ ụgwọ na akaụntụ gị. Jụọ Lumen dịkwa nso."
+    },
+    "about": "Nṅomi Lumen · naanị data ule · ọ dịghị ihe na-apụ na ngwaọrụ a"
+  },
+  "help": {
+    "title": "Ebe enyemaka",
+    "subtitle": "Jụọ Lumen ihe ọ bụla, ma ọ bụ chọta azịza ngwa ngwa n'okpuru.",
+    "assistant": {
+      "title": "Jụọ onye enyemaka Lumen",
+      "body": "Azịza ozugbo gbasara kọọsụ, ego, ọganihu gị, otu Lumen si arụ ọrụ na ihe ọzọ ị chọrọ ịma.",
+      "action": "Mepee onye enyemaka"
+    },
+    "faq": {
+      "title": "Azịza ngwa ngwa",
+      "offline": {
+        "q": "Enwere m ike ịmụta na-enweghị data?",
+        "a": "Ee. Pịa “Budata maka iji na-enweghị ịntanetị” na ihe ọmụmụ mgbe ị nọ na Wi-Fi. Gbanye ọnọdụ Lite iji chekwaa data; naanị ụda dị ma ihe ọmụmụ nwere ya."
+      },
+      "liteMode": {
+        "q": "Gịnị ka ọnọdụ Lite na-eme?",
+        "a": "Ọ na-echekwa data: vidio anaghị ebute ruo mgbe ị pịrị ya, nbudata na-eji ụda ma ọ dị, a na-agbanyụkwa ịchọ mma na mmegharị. Jiri bọtịnụ Lite dị n'elu gbanye ma ọ bụ gbanyụọ ya."
+      },
+      "language": {
+        "q": "Enwere m ike iji Lumen na Hausa, Yorùbá ma ọ bụ Igbo?",
+        "a": "Ee. Jiri bọtịnụ asụsụ dị n'elu, ma ọ bụ nhọrọ Asụsụ na Profaịlụ na ekwentị. Aha kọọsụ na ụlọ nyocha na-agbaso asụsụ gị. Asụsụ ụda vidio anaghị agbanwe, ederede a na-atụgharịbeghị ga-anọ na Bekee."
+      },
+      "instalments": {
+        "q": "Olee otú ịkwụ ụgwọ nke nta nke nta si arụ ọrụ?",
+        "a": "Enwere ike ịkewa ụgwọ kọọsụ karịrị ₦10,000 n'ọnwa 3 na-enweghị mgbakwunye. Ị ga-amalite mmụta mgbe ị kwụrụ nke mbụ."
+      },
+      "certificate": {
+        "q": "Ịkesa asambodo ò bụ n'efu?",
+        "a": "Ee. Budata ha dịka foto ma ọ bụ PDF, kesaa na WhatsApp, ma ọ bụ tinye na profaịlụ LinkedIn gị."
+      },
+      "profilePicture": {
+        "q": "Enwere m ike itinye foto profaịlụ?",
+        "a": "Ọ kabeghị. Avatar gị na-egosi mkpụrụedemede mbụ aha gị."
+      }
+    }
+  },
+  "downloads": {
+    "action": "Budata maka iji na-enweghị ịntanetị · {{size}} MB",
+    "actionAudio": "Budata ụda maka iji na-enweghị ịntanetị · {{size}} MB",
+    "downloading": "Na-ebudata… {{percent}}%",
+    "progressLabel": "Ọganihu nbudata",
+    "savedLabel": "Ọ dị na-enweghị ịntanetị · {{size}} MB",
+    "savedAudio": "Ụda dị na-enweghị ịntanetị · {{size}} MB",
+    "saved": "Echekwara maka iji na-enweghị ịntanetị · {{size}} MB",
+    "remove": "Wepụ",
+    "removeNamed": "Wepụ nbudata: {{lesson}}",
+    "removed": "E wepụla nbudata. Oghere adịla.",
+    "needOnline": "Jikọọ na ịntanetị ka ị budata ihe ọmụmụ a.",
+    "summary_one": "Echekwara ihe ọmụmụ {{count}} · {{size}} MB na ngwaọrụ a",
+    "summary_other": "Echekwara ihe ọmụmụ {{count}} · {{size}} MB na ngwaọrụ a",
+    "worksOffline": "Ndị a na-arụ ọrụ na-enweghị ịntanetị.",
+    "empty": {
+      "title": "Enweghị nbudata ugbu a",
+      "body": "Mepee ihe ọmụmụ ma pịa “Budata maka iji na-enweghị ịntanetị” ka ị mụta emechaa na-ejighị data.",
+      "action": "Gaa na kọọsụ m"
+    },
+    "title": "Nbudata",
+    "intro": "Ihe ọmụmụ echekwara na ngwaọrụ a. Ha na-arụ ọrụ na-enweghị ịntanetị ma ha anaghị eri data.",
+    "kindAudio": "Ụda + ihe edere",
+    "rowMeta": "Izu {{week}} · {{kind}} · {{size}} MB",
+    "worksOfflineShort": "Ọ na-arụ ọrụ na-enweghị ịntanetị",
+    "open": "Mepee",
+    "openNamed": "Mepee {{lesson}}",
+    "tip": {
+      "title": "Chekwakwuo maka emechaa",
+      "body": "Mgbe ị nọ na Wi-Fi, budata izu zuru ezu otu mgbe. Ụdị naanị ụda pere mpe ihe dị ka ugboro 10.",
+      "note": "Ọ chọrọ njikọ"
+    },
+    "failed": "Nbudata agwụghị. Lelee njikọ gị ma nwaa ọzọ.",
+    "wifiOnly": "A tọọla nbudata naanị na Wi-Fi. Jikọọ na Wi-Fi ma ọ bụ gbanwee na Ntọala."
+  },
+  "enrol": {
+    "steps": {
+      "confirm": "Kwenye",
+      "pay": "Kwụọ ụgwọ",
+      "done": "Malite mmụta"
+    },
+    "headerTitle": "Debanye aha",
+    "backToCourse": "Laghachi na kọọsụ",
+    "backToConfirm": "Laghachi na nzọụkwụ 1",
+    "summaryMeta": "{{level}} · {{weeks}}",
+    "needOnline": "Ị nọghị na ịntanetị. Jikọọ na ịntanetị ka ị debanye aha.",
+    "confirm": {
+      "title": "Lelee kọọsụ gị",
+      "freeNote": "Kọọsụ a bụ n'efu. Enweghị nzọụkwụ ịkwụ ụgwọ: ị nwere ike ịmalite ihe ọmụmụ 1 ozugbo.",
+      "instalmentNote": "Na nzọụkwụ ọzọ ị nwere ike ịkwụ ihe niile, site na mbufe ụlọ akụ, ma ọ bụ ugboro 3 kwa ọnwa nke {{amount}}.",
+      "paidNote": "Na nzọụkwụ ọzọ ị nwere ike ịkwụ na kaadị ma ọ bụ mbufe ụlọ akụ.",
+      "enrolFree": "Debanye aha n'efu",
+      "toPayment": "Gaa n'ihu n'ịkwụ ụgwọ",
+      "getLessons_one": "Obere ihe ọmụmụ {{count}} na ajụjụ, dịka ị chọrọ",
+      "getLessons_other": "Obere ihe ọmụmụ {{count}} na ajụjụ, dịka ị chọrọ",
+      "noExtra": "Enweghị ego agbakwunyere"
+    },
+    "pay": {
+      "dueToday": "Ụgwọ taa",
+      "methodTitle": "Kedu otu ị chọrọ ịkwụ ụgwọ?",
+      "methods": {
+        "card": {
+          "label": "Kaadị debit",
+          "detail": "Verve, Mastercard ma ọ bụ Visa. Kwụọ {{amount}} otu ugboro."
+        },
+        "transfer": {
+          "label": "Mbufe ụlọ akụ",
+          "detail": "Kwụọ {{amount}} site na ngwa ụlọ akụ gị."
+        },
+        "instalments": {
+          "label": "Kwụọ ugboro 3",
+          "detail": "{{first}} taa, wee {{rest}} kwa ọnwa. Enweghị ego agbakwunyere."
+        }
+      },
+      "schedule": {
+        "title": "Atụmatụ ịkwụ ụgwọ gị",
+        "today": "Taa",
+        "note": "Anyị ga-echetara gị ụbọchị 3 tupu ụgwọ ọ bụla. Ị ga-enwe ohere niile mgbe niile."
+      },
+      "card": {
+        "title": "Nkọwa kaadị",
+        "useTest": "Jiri kaadị ule",
+        "number": "Nọmba kaadị",
+        "numberPlaceholder": "1234 5678 9012 3456",
+        "expiry": "Ụbọchị ngwụcha",
+        "expiryPlaceholder": "MM/YY",
+        "cvc": "Koodu nche",
+        "cvcPlaceholder": "123",
+        "cvcHint": "Nọmba 3 dị n'azụ",
+        "demoHint": "Ule: enweghị ezigbo ego na-agagharị. Jiri 4242 4242 4242 4242. Iji hụ ụgwọ dara ada, jiri 4000 0000 0000 0002.",
+        "errors": {
+          "number": "Tinye nọmba 16 dị n'ihu kaadị gị.",
+          "expiry": "Tinye ụbọchị ngwụcha dịka 08/27.",
+          "expired": "Kaadị a agwụla. Nwaa ọzọ.",
+          "cvc": "Tinye koodu nọmba 3 dị n'azụ."
+        }
+      },
+      "transfer": {
+        "title": "Bufee {{amount}} na:",
+        "bank": "Ụlọ akụ",
+        "account": "Nọmba akaụntụ",
+        "name": "Aha akaụntụ",
+        "reference": "Nọmba ntụaka",
+        "note": "Jiri nọmba ntụaka ka anyị mata ụgwọ gị. Ọ na-ekwenyekarị n'ime otu nkeji.",
+        "copy": "Detuo {{label}}",
+        "copyShort": "Detuo",
+        "copied": "E depụtala {{label}}",
+        "sent": "Ebufeela m ego"
+      },
+      "failed": {
+        "title": "Ịkwụ ụgwọ agaghị nke ọma",
+        "body": "E wepụghị ego na kaadị gị. Lelee nkọwa ma nwaa ọzọ, ma ọ bụ họrọ ụzọ ọzọ."
+      },
+      "pay": "Kwụọ {{amount}}",
+      "payToday": "Kwụọ {{amount}} taa",
+      "paying": "Na-akwụ ụgwọ…",
+      "confirmingTransfer": "Na-ekwenye mbufe ego gị…",
+      "secure": "Ụgwọ dị nchebe · naanị ule",
+      "methodLegend": "Ụzọ ịkwụ ụgwọ",
+      "summary": {
+        "plan": "Atụmatụ",
+        "planInstalments": "3 × {{amount}}",
+        "planOnce": "Kwụọ otu ugboro",
+        "extra": "Ego agbakwunyere"
+      },
+      "unavailable": {
+        "title": "Ndebanye aha akwụ ụgwọ emeghebeghị",
+        "body": "A kabeghị ịkwụ na kaadị na mbufe ego na saịtị a. Kọọsụ n'efu na-arụ ọrụ dịka ọ dị."
+      },
+      "testMode": {
+        "title": "Ọnọdụ ule: enweghị ezigbo ego na-agagharị",
+        "body": "Ụgwọ ebe a bụ nṅomi. Nkọwa kaadị na-anọ na ngwaọrụ gị. Jiri 4000 0000 0000 0002 ka ị hụ ụgwọ a jụrụ."
+      },
+      "network": {
+        "title": "Njikọ kwụsịrị",
+        "body": "Anyị enweghị ike ikwenye ụgwọ ahụ. Nwaa ọzọ: a gaghị ewe gị ego ugboro abụọ."
+      }
+    },
+    "success": {
+      "title": "Ị debanyela aha!",
+      "body": "{{course}} dị ugbu a na Mmụta m.",
+      "firstUp": "Nke mbụ",
+      "start": "Malite ihe ọmụmụ 1",
+      "later": "M ga-amalite emechaa",
+      "receipt": {
+        "free": "Kọọsụ n'efu. Enweghị ego ị ga-akwụ.",
+        "card": "Akwụgoro {{amount}} na kaadị. Risit na-aga na {{email}}.",
+        "transfer": "Ekwenyela mbufe {{amount}}.",
+        "instalments": "Akwụgoro {{amount}} taa. Ụgwọ ọzọ: {{next}} na {{date}}."
+      },
+      "bodyWithReceipt": "{{body}} {{receipt}}",
+      "position": "Ihe ọmụmụ 1 n'ime {{total}}",
+      "lessonMetaFull": "{{position}} · {{type}} · nkeji {{minutes}}",
+      "lessonMetaAudio": "{{position}} · {{type}} · nkeji {{minutes}} · ma ọ bụ naanị ụda, {{size}} MB",
+      "downloadWeek": "Budata izu 1 maka iji na-enweghị ịntanetị",
+      "weekDownloading": "Na-ebudata izu 1…",
+      "weekSaved": "Echekwara izu 1 maka iji na-enweghị ịntanetị",
+      "weekSize": "Ihe dị ka {{size}} MB",
+      "tip": "Ntụnye: ihe ọmụmụ nkeji 10 kwa ụbọchị ga-emecha kọọsụ a n'ime {{weeks}}."
+    },
+    "leave": "Pụọ na ndebanye aha",
+    "summaryMetaFull": "{{level}} · {{weeks}} · {{lessons}} · {{instructor}}"
+  },
+  "profile": {
+    "title": "Profaịlụ na ntọala",
+    "accountTitle": "Akaụntụ",
+    "resetHint": "Tọgharịa ule ka kọọsụ, usoro ụbọchị na asambodo Amina laghachi.",
+    "reset": "Tọgharịa ule",
+    "logout": "Pụọ",
+    "resetConfirm": {
+      "title": "Tọgharịa ule?",
+      "body": "Nke a ga-eweghachite ọganihu ihe atụ Amina ma gbanyụọ Lite. A ga-ehichapụ ihe niile i mere n'ule a.",
+      "cancel": "Kagbuo",
+      "confirm": "Tọgharịa ule",
+      "done": "Atọgharịala ule. Ọganihu Amina alaghachila."
+    },
+    "stats": {
+      "courses": "A ka na-amụ",
+      "completed": "Emechara",
+      "streak": "Ụbọchị n'usoro"
+    },
+    "demoTitle": "Ule",
+    "role": "Onye mmụta",
+    "fields": {
+      "name": "Aha",
+      "email": "Ozi ịntanetị"
+    }
+  },
+  "progressPage": {
+    "summaryLabel": "Ọganihu gị",
+    "complete": "Emechara kọọsụ",
+    "completeBody": "Emechara modulu niile. I mere nke ọma!",
+    "viewCertificate": "Hụ asambodo gị",
+    "findNext": "Chọta kọọsụ gị ọzọ",
+    "remaining_one": "Fọdụrụ · izu {{count}}",
+    "remaining_other": "Fọdụrụ · izu {{count}}",
+    "completed_one": "Emechara · izu {{count}}",
+    "completed_other": "Emechara · izu {{count}}",
+    "lessonsLeft": "Emechara ihe ọmụmụ {{done}} n'ime {{total}} · ihe dị ka nkeji {{minutes}} fọdụrụ",
+    "nextActivity": "Omume ọzọ",
+    "nextLesson": "Ihe ọmụmụ {{number}} · {{title}}",
+    "nextMetaThen": "{{type}} · nkeji {{minutes}} · wee {{lesson}} (oge ngwụcha {{date}})",
+    "dueTag": "Oge ngwụcha {{date}}",
+    "weekDone_one": "Ihe ọmụmụ {{count}} · emecharala",
+    "weekDone_other": "Ihe ọmụmụ {{count}} · emecharala",
+    "sideLabel": "Asambodo, usoro ụbọchị na nbudata",
+    "certTitle": "Asambodo gị",
+    "certLocked": "Ọ ga-emeghe mgbe i mechara Izu {{week}}. Ị ga-ekesali ya na WhatsApp na LinkedIn.",
+    "streakNext": "Mechaa ihe ọmụmụ {{number}} taa ka ọ bụrụ {{count}}.",
+    "offlineTitle": "Echekwara maka iji na-enweghị ịntanetị",
+    "offlineSaved_one": "Ihe ọmụmụ {{count}} dị na ngwaọrụ a ({{size}} MB). Ọ na-arụ ọrụ na-enweghị ịntanetị.",
+    "offlineSaved_other": "Ihe ọmụmụ {{count}} dị na ngwaọrụ a ({{size}} MB). Ha na-arụ ọrụ na-enweghị ịntanetị.",
+    "offlineNone": "Echekwabeghị ihe na kọọsụ a. Budata ihe ọmụmụ ka ị mụta na-ejighị data.",
+    "manageDownloads": "Jikwaa nbudata"
+  },
+  "complete": {
+    "title": "Emechara kọọsụ!",
+    "bodyCertificate": "Ị mechara {{course}}. Asambodo gị dị njikere ibudata na ikesa.",
+    "body": "Ị mechara {{course}}. I mere nke ọma. Gaa n'ihu.",
+    "viewCertificate": "Hụ ma kesaa asambodo",
+    "backToLearning": "Laghachi na Mmụta m",
+    "unlocked": "Emegheela asambodo",
+    "momentum": "Gaa n'ihu"
+  },
+  "sync": {
+    "upToDate": "Echekwara ihe niile na akaụntụ gị",
+    "syncing": "Na-echekwa ọganihu gị…",
+    "pending_one": "Mgbanwe {{count}} na-eche nchekwa",
+    "pending_other": "Mgbanwe {{count}} na-eche nchekwa",
+    "offline_one": "Enweghị ịntanetị: echekwara mgbanwe {{count}} na ngwaọrụ a",
+    "offline_other": "Enweghị ịntanetị: echekwara mgbanwe {{count}} na ngwaọrụ a",
+    "error": "Enweghị ike iru Lumen. Anyị ga-aga n'ihu ịnwale.",
+    "expired": "Banye ọzọ ka ị chekwaa ọganihu mgbe ị nọghị na ịntanetị",
+    "last": "Echekwara ikpeazụ {{date}}, {{time}}",
+    "now": "Mekọrịta ugbu a"
+  },
+  "privacy": {
+    "title": "Nzuzo na data gị",
+    "needsInternet": "Nke a chọrọ njikọ ịntanetị.",
+    "personalise": {
+      "label": "Hazie enyemaka AI maka gị",
+      "hint": "Kwe ka onye nkuzi jiri ọganihu na akụkọ omume gị. Mgbe ọ gbanyụrụ: ọ na-ahụ naanị ihe ị pịnyere."
+    },
+    "memory": {
+      "label": "Profaịlụ mmụta gị",
+      "hint": "Hụ ma hichapụ ihe Lumen mụtara gbasara otu i si amụta"
+    },
+    "export": "Budata data m",
+    "delete": {
+      "button": "Hichapụ akaụntụ",
+      "title": "Hichapụ akaụntụ gị?",
+      "body": "Nke a ga-ehichapụ ọganihu, ihe edere, asambodo, mkparịta ụka na profaịlụ mmụta gị kpamkpam. A gaghị eweghachi ya.",
+      "typeLabel": "Pịnye DELETE iji kwenye",
+      "confirm": "Hichapụ kpamkpam",
+      "done": "Ehichapụla akaụntụ gị."
+    }
+  },
+  "badges": {
+    "unlockedToast": "Emegheela baajị: {{name}}!",
+    "first-course": {
+      "name": "Kọọsụ Mbụ",
+      "description": "Mechaa kọọsụ mbụ gị."
+    },
+    "streak-7": {
+      "name": "Ụbọchị 7 n'Usoro",
+      "description": "Mụta ihe ụbọchị 7 n'usoro."
+    },
+    "night-owl": {
+      "name": "Onye Mmụta Abalị",
+      "description": "Mechaa ihe ọmụmụ mgbe elekere 9 abalị gasịrị."
+    },
+    "data-saver": {
+      "name": "Onye Nchekwa Data",
+      "description": "Chekwaa 10 MB na ọnọdụ Lite."
+    },
+    "offline-ready": {
+      "name": "Njikere na-enweghị Ịntanetị",
+      "description": "Budata ihe ọmụmụ 3 maka iji na-enweghị ịntanetị."
+    },
+    "quiz-ace": {
+      "name": "Ọkachamara Ajụjụ",
+      "description": "Zaa ajụjụ ule niile nke ọma."
+    }
+  },
+  "achievements": {
+    "summary": "{{certificates}} · {{badges}}",
+    "certificateCount_one": "Asambodo {{count}}",
+    "certificateCount_other": "Asambodo {{count}}",
+    "badgeCount": "Baajị {{count}} n'ime {{total}}",
+    "certificates": "Asambodo",
+    "badges": "Baajị",
+    "issued": "E nyere {{date}}",
+    "viewShare": "Hụ ma kesaa",
+    "unlocked": "Emegheela",
+    "locked": "Akpọchiri",
+    "progress": "{{current}} n'ime {{target}}",
+    "empty": {
+      "title": "Asambodo mbụ gị na-eche",
+      "body": "Mechaa kọọsụ ọ bụla nwere asambodo ka ị nweta otu. Kọọsụ n'efu sokwa.",
+      "closeBody_one": "Modulu {{count}} fọdụrụ na {{course}}. Nke ahụ bụ ihe dị ka nkeji {{minutes}} mmụta.",
+      "closeBody_other": "Modulu {{count}} fọdụrụ na {{course}}. Nke ahụ bụ ihe dị ka nkeji {{minutes}} mmụta.",
+      "continue": "Gaa n'ihu",
+      "find": "Chọta kọọsụ n'efu nwere asambodo"
+    },
+    "certLine": "{{name}} · {{id}}",
+    "badgesIntro": "Nweta ha site n'ịmụ ihe, ichekwa data na ịga n'ihu n'usoro ụbọchị",
+    "next": {
+      "title": "Asambodo ọzọ",
+      "body_one": "Modulu {{count}} fọdụrụ. Nke ahụ bụ ihe dị ka nkeji {{minutes}} mmụta.",
+      "body_other": "Modulu {{count}} fọdụrụ. Nke ahụ bụ ihe dị ka nkeji {{minutes}} mmụta.",
+      "cta": "Gaa n'ihu"
+    }
+  },
+  "certificate": {
+    "title": "Asambodo gị",
+    "artLabel": "Asambodo mmecha: {{name}} mechara {{course}} na {{date}}. Nọmba asambodo {{id}}.",
+    "heading": "Asambodo mmecha",
+    "certifies": "Nke a na-egosi na",
+    "completed": "emechala nke ọma",
+    "instructor": "Onye nkuzi",
+    "idLabel": "Nọmba asambodo",
+    "dateLabel": "Ụbọchị e nyere",
+    "detail": "{{hours}} · {{level}}",
+    "shareTitle": "Kesaa ihe ị rụzuru",
+    "whatsapp": "Kesaa na WhatsApp",
+    "linkedin": "Tinye na profaịlụ LinkedIn",
+    "copy": "Detuo njikọ",
+    "more": "Ụzọ ikesa ndị ọzọ",
+    "downloadTitle": "Budata",
+    "png": "Foto",
+    "pdf": "PDF",
+    "pdfHint": "Foto na-echekwa PNG. PDF na-emepe ihuenyo mbipụta: họrọ \"Save as PDF\".",
+    "downloaded": "Echekwara asambodo · {{size}} KB",
+    "downloadFailed": "Enweghị ike ịmepụta foto. Nwaa PDF kama ya.",
+    "copied": "E depụtala njikọ. Mado ya ebe ọ bụla iji kesaa.",
+    "copyFailed": "Enweghị ike idetuo. Lee njikọ: {{url}}",
+    "share": {
+      "message": "Enwetala m asambodo m na \"{{course}}\" na Lumen! 🎉 {{url}}"
+    },
+    "notFound": {
+      "title": "Anyị ahụghị asambodo ahụ",
+      "body": "Ọ nwere ike ịbụ nke akaụntụ ọzọ. Asambodo gị niile dị na Ihe ị rụzuru.",
+      "action": "Gaa na Ihe ị rụzuru"
+    },
+    "earned": "E nwetara {{date}}",
+    "momentum": "Gaa n'ihu",
+    "nextUp": "Ọzọ: {{course}}",
+    "nextMeta": "Ọ na-ewuli n'ihe ị mụtara · {{weeks}}",
+    "pending": {
+      "title": "Na-eche mmekọrịta",
+      "body": "Ị mechara kọọsụ na ngwaọrụ a. Asambodo gị ga-enweta nọmba a kwadoro ozugbo ị nọ na ịntanetị; mgbe ahụ ị ga-ekesali ma budata ya."
+    }
+  },
+  "placeholder": {
+    "screens": {
+      "home": "Ụlọ",
+      "explore": "Chọgharịa kọọsụ",
+      "learning": "Ọmụmụ m",
+      "achievements": "Ihe ndị m rụzuru",
+      "help": "Ebe enyemaka",
+      "learn": "Ihe ọmụmụ",
+      "profile": "Profaịlụ na ntọala",
+      "enrol": "Ndebanye aha"
+    },
+    "body": "A ga-ewu ihuenyo a na Ọkwa {{phase}}. Ntọala dị njikere. Mepee nduzi ụdị ka ị hụ akụkụ niile.",
+    "action": "Mepee nduzi ụdị"
+  },
+  "styleguide": {
+    "eyebrow": "Usoro imewe",
+    "sections": {
+      "colours": "Agba",
+      "type": "Pịnye",
+      "inputs": "Ntinye",
+      "progress": "Ọganihu"
+    },
+    "colors": {
+      "roles": {
+        "white": {
+          "name": "Ọcha"
+        },
+        "lineOutline": {
+          "name": "Ndepụta"
+        }
+      }
+    },
+    "type": {
+      "roles": {
+        "h1": {
+          "sample": "Ọmụmụ m"
+        },
+        "h2": {
+          "sample": "Kọọsụ gị"
+        }
+      }
+    },
+    "buttons": {
+      "primary": "Malite ihe ọmụmụ 1",
+      "iconOnly": "Nzacha",
+      "disabled": "Kwụọ {{amount}}",
+      "loading": "Na-akwụ ụgwọ…",
+      "onIndigo": "Malite mmụta"
+    },
+    "inputs": {
+      "title": "Ntinye",
+      "search": "Chọọ kọọsụ"
+    },
+    "chips": {
+      "filters": {
+        "level": "Onye mbido"
+      }
+    },
+    "badges": {
+      "title": "Baajị",
+      "success": "Emechara"
+    },
+    "progress": {
+      "title": "Ọganihu",
+      "ringLabel": "Ọganihu kọọsụ",
+      "weeklyGoal": "Ebumnuche izu"
+    },
+    "banners": {
+      "dangerTitle": "Ịkwụ ụgwọ agaghị nke ọma"
+    },
+    "overlays": {
+      "sheetTitle": "Nzacha",
+      "sheetApply_other": "Gosi kọọsụ {{count}}"
+    }
+  },
+  "landing": {
+    "getStarted": "Malite",
+    "startFree": "Malite n'efu taa",
+    "preview": {
+      "next": "Nzọụkwụ gị ọzọ",
+      "saved": "Echekwara {{mb}} MB"
+    },
+    "eyebrow": "Malite n'efu · Ọ na-arụ ọrụ na 3G",
+    "title": "Chọta ya ngwa ngwa, malite taa, gaa n'ihu ruo ngwụcha.",
+    "subtitle": "Obere kọọsụ bara uru maka ụmụ akwụkwọ, ndị gụsịrị akwụkwọ na ndị ọrụ na-enweghị oge. E mere ya ka ọ na-eri obere data.",
+    "cta": "Malite, ọ bụ n'efu",
+    "ctaNote": "Achọghị kaadị. Ọ na-ewe ihe na-erughị otu nkeji.",
+    "whyTitle": "Ihe mere Lumen ji dị mma",
+    "points": {
+      "find": {
+        "title": "Chọta kọọsụ n'ime ihe na-erughị otu nkeji",
+        "body": "Chọọ ihe ị chọrọ ime, dịka \"nweta ọrụ\" ma ọ bụ \"malite azụmahịa\". A na-egosi ego site na mbido."
+      },
+      "start": {
+        "title": "Debanye aha na mkpị 3",
+        "body": "Kọọsụ n'efu na-amalite ozugbo. Enwere ike ịkewa ndị akwụ ụgwọ ugboro 3."
+      },
+      "finish": {
+        "title": "Mara nzọụkwụ gị ọzọ mgbe niile",
+        "body": "Ihe ọmụmụ gị ọzọ, oge fọdụrụ na ọganihu gị dị nso mgbe niile."
+      },
+      "data": {
+        "title": "Ọ na-eri obere data",
+        "body": "Ọnọdụ Lite na ihe ọmụmụ na-enweghị ịntanetị na-ebelata ego mmụta na data ekwentị."
+      }
+    },
+    "browse": "Chọgharịa kọọsụ",
+    "browseFirst": "Chọgharịa kọọsụ mbụ",
+    "browseAll": "Chọgharịa kọọsụ niile"
+  },
+  "assistant": {
+    "send": "Ziga",
+    "conversation": "Mkparịta ụka",
+    "actions": {
+      "view": "Hụ",
+      "enrol": "Debanye aha",
+      "continue": "Gaa n'ihu",
+      "continueLesson": "Gaa n'ihu na ihe ọmụmụ {{number}}",
+      "viewProgress": "Hụ ọganihu",
+      "start": "Malite ugbu a"
+    },
+    "fee": {
+      "certificate": "Asambodo",
+      "full": "Kwụọ ihe niile",
+      "instalments": "Ma ọ bụ kwụọ ugboro 3",
+      "included": "Ọ gụnyere",
+      "notIncluded": "Ọ gụnyeghị"
+    },
+    "title": "Jụọ Lumen",
+    "name": "Onye enyemaka Lumen",
+    "you": "Gị",
+    "fabLabel": "Jụọ Lumen",
+    "fabAria": "Jụọ onye enyemaka Lumen",
+    "inputLabel": "Zigara onye enyemaka ozi",
+    "placeholder": "Pịnye ajụjụ gị",
+    "welcome": "Ndeewo {{name}}! Enwere m ike ịchọta kọọsụ, kọwaa ego, lelee ọganihu gị ma debanye gị aha.",
+    "demoNote": "Jụọ gbasara kọọsụ, ọganihu gị, otu Lumen si arụ ọrụ ma ọ bụ ihe ọzọ ị chọrọ ịma. Azịza kọọsụ na-arụ ọrụ na-enweghị ịntanetị; ndị ọzọ chọrọ ịntanetị.",
+    "typing": "Lumen na-ede…",
+    "tryAsking": "Gbalịa ịjụ",
+    "clear": "Hichapụ mkparịta ụka",
+    "prompts": {
+      "findData": "Chọta kọọsụ data maka ndị mbido nke na-erughị izu 4",
+      "progressIn": "Eruola m ebee na {{course}}?",
+      "progress": "Kedu ka m si eme?",
+      "costThis": "Ego ole ka kọọsụ a bụ?",
+      "costPython": "Ego ole ka Ntọala Python bụ?",
+      "next": "Gịnị ka m ga-eme ọzọ?",
+      "free": "Gosi m kọọsụ n'efu nwere asambodo"
+    },
+    "filters": {
+      "under_one": "n'okpuru izu {{count}}",
+      "under_other": "n'okpuru izu {{count}}",
+      "atMost_one": "izu {{count}} ma ọ bụ obere",
+      "atMost_other": "izu {{count}} ma ọ bụ obere",
+      "paid": "akwụ ụgwọ",
+      "certificate": "nwere asambodo"
+    },
+    "replies": {
+      "search": {
+        "found_one": "Ahụrụ m kọọsụ {{count}} dabara: {{filters}}.",
+        "found_other": "Ahụrụ m kọọsụ {{count}} dabara: {{filters}}. Lee ndị kacha dabara.",
+        "foundAny_one": "Lee kọọsụ {{count}} nwere ike ịmasị gị.",
+        "foundAny_other": "Lee kọọsụ ụfọdụ nwere ike ịmasị gị.",
+        "relaxed": "Enweghị nke dabara kpọmkwem ({{filters}}), ya mere lee ndị kacha nso.",
+        "relaxedAny": "Ahụghị m nke dabara kpọmkwem, lee kọọsụ ndị ama ama."
+      },
+      "fee": {
+        "which": "Kedu kọọsụ? Pịa otu n'okpuru, ma ọ bụ jụọ dịka \"Ego ole ka Ntọala Python bụ?\"",
+        "free": "Ozi ọma: {{course}} bụ n'efu. Enweghị ego ị ga-akwụ.",
+        "paid": "Lee ego {{course}}. Enweghị ụgwọ zoro ezo.",
+        "instalments": "Lee ego {{course}}. Ị nwere ike ịkwụ ihe niile ma ọ bụ kewaa ya n'ọnwa 3 na-enweghị ego agbakwunyere."
+      },
+      "progress": {
+        "one": "Na {{course}} i mechara modulu {{done}} n'ime {{total}}. {{left}}.",
+        "complete": "Ị mechara {{course}}. I mere nke ọma! Asambodo gị dị na Ihe ị rụzuru.",
+        "notEnrolled": "Ị malitebeghị {{course}}. Ị chọrọ idebanye aha?",
+        "all_one": "Ị nwere kọọsụ {{count}} ị ka na-amụ:",
+        "all_other": "Ị nwere kọọsụ {{count}} ị ka na-amụ:",
+        "none": "Ị malitebeghị kọọsụ. Ka m chọtara gị otu?"
+      },
+      "next": {
+        "deadline": "Ọrụ gị kacha ngwa: \"{{lesson}}\" na {{course}} na-eru oge ngwụcha.",
+        "continue": "Gaa n'ihu na {{course}} ebe ị kwụsịrị. Ihe ọmụmụ ọzọ na-ewe ihe dị ka nkeji {{minutes}}.",
+        "none": "Malite kọọsụ, m ga na-egosi gị nzọụkwụ ọzọ. Ị chọrọ ntụnye?"
+      },
+      "human": "Lumen enweghị ndị ndụmọdụ mmadụ. Anọ m ebe a inyere gị aka: jụọ gbasara kọọsụ, ego, ọganihu gị ma ọ bụ otu Lumen si arụ ọrụ.",
+      "greeting": "Ndeewo {{name}}! Gịnị ka ị chọrọ ịmụta taa?",
+      "thanks": "Nnọọ! Ọ dị ihe ọzọ?",
+      "fallback": "Amabeghị m nke ahụ nke ọma. Enwere m ike inyere gị ịchọta kọọsụ, ego, ọganihu gị na ihe ị ga-eme ọzọ.",
+      "error": "Enwere nsogbu n'akụkụ m. Nwaa ọzọ.",
+      "enrolConfirm": "Nhọrọ ọma. Kwenye ka ị malite {{course}} ozugbo. Ọ bụ n'efu.",
+      "enrolled": "Emechara! Edebanyela gị aha na {{course}}.",
+      "notNow": "Enweghị nsogbu. Ọ ga-adị ebe a mgbe ị dị njikere."
+    },
+    "next": {
+      "meta": "{{course}} · Ihe ọmụmụ {{number}} · nkeji {{minutes}}"
+    },
+    "confirm": {
+      "meta": "N'efu · {{weeks}} · {{lessons}}",
+      "yes": "Kwenye ndebanye aha",
+      "no": "Ọ bụghị ugbu a"
+    },
+    "enrolledShort": "Ị debanyela aha",
+    "pages": {
+      "settings": "Mepee ntọala",
+      "profile": "Mepee profaịlụ gị",
+      "downloads": "Mepee Nbudata",
+      "achievements": "Mepee Ihe ị rụzuru",
+      "learning": "Mepee Mmụta m",
+      "explore": "Chọgharịa kọọsụ",
+      "help": "Mepee Enyemaka",
+      "studio": "Mepee Ụlọ Mmụta",
+      "labs": "Mepee Ụlọ nyocha",
+      "paths": "Mepee Ụzọ mmụta",
+      "teachBack": "Mepee Kụzie Ihe Ị Mụtara",
+      "learningProfile": "Mepee profaịlụ mmụta gị"
+    },
+    "welcomeTitle": "Kedu otu m ga-esi nyere gị aka, {{name}}?",
+    "subtitle": "Kọọsụ, Lumen na ihe ọzọ ị chọrọ ịma",
+    "close": "Mechie Jụọ Lumen",
+    "courseMeta": "{{weeks}} · ★ {{rating}}",
+    "courseMetaCert": "{{weeks}} · ★ {{rating}} · Asambodo",
+    "source": {
+      "ai": "Azịza AI site na ndekọ Lumen",
+      "aiGeneral": "Azịza AI izugbe, ọ bụghị site na ndekọ Lumen: lelee nkọwa dị mkpa",
+      "local": "Onye enyemaka na ngwaọrụ (na-arụ ọrụ na-enweghị ịntanetị). Azịza AI zuru ezu chọrọ ịntanetị.",
+      "busy": "AI Lumen na-arụsi ọrụ ike, ya mere onye enyemaka ngwaọrụ zara. Nwaa ọzọ n'ihe dị ka sekọnd {{seconds}} maka azịza zuru ezu.",
+      "limit": "Ị eruola oke AI nke taa, ya mere onye enyemaka ngwaọrụ zara. Azịza AI zuru ezu ga-alaghachi echi.",
+      "down": "AI Lumen anaghị aza ugbu a, ya mere onye enyemaka ngwaọrụ zara."
+    }
+  },
+  "dev": {
+    "jump": {
+      "home": "Ụlọ",
+      "course": "Nkọwa kọọsụ",
+      "dashboard": "Ọmụmụ m",
+      "progress": "Ọganihu kọọsụ",
+      "achievements": "Ihe ndị m rụzuru",
+      "certificate": "Asambodo",
+      "help": "Ebe enyemaka",
+      "profile": "Profaịlụ na ntọala",
+      "styleguide": "Usoro imewe"
+    }
+  },
+  "admin": {
+    "title": "Nchịkwa",
+    "role": {
+      "admin": "Nchịkwa"
+    },
+    "lesson": "Ihe ọmụmụ",
+    "usage": {
+      "cost": "Ọnụ ahịa"
+    }
+  },
+  "verify": {
+    "checking": "Na-enyocha asambodo…",
+    "valid": "Asambodo Lumen a kwadoro",
+    "recipient": "E nyere",
+    "issued": "E nyere",
+    "number": "Nọmba asambodo",
+    "about": "Gịnị bụ Lumen?",
+    "missing": {
+      "title": "Enweghị asambodo nwere nọmba a",
+      "body": "Anyị ahụghị asambodo {{id}}. Lelee nọmba, ma ọ bụ rịọ onye nwe ya njikọ."
+    },
+    "offline": {
+      "title": "Enweghị ike ịlele ugbu a",
+      "body": "Ikwado asambodo chọrọ njikọ ịntanetị."
     }
   }
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Chalkboard, Check, CloudCheck, Download, Lightbulb, Plus, Sparkles, XCircle } from '../../components/ui/icons';
+import { Chalkboard, Check, CloudCheck, Lightbulb, Plus, Sparkles, XCircle } from '../../components/ui/icons';
 import { Button } from '../../components/ui/Button';
 import { Chip } from '../../components/ui/Chip';
 import { Banner } from '../../components/ui/Banner';
@@ -16,14 +16,16 @@ import { useFullscreen } from '../../lib/fullscreen';
 import { checkWorking, EXERCISES, type CheckResult, type Exercise, type StepStatus } from './checker';
 import { groupLines, readLine, type Line, type ReadRow, type Stroke } from './ink';
 import { Board, type BoardHandle } from './Board';
-import { downloadPack, packInstalled, packSize, readRow, removePack, type RowRead } from './mfr/client';
+import type { RowRead } from './mfr/client';
+import { HandwritingPackGate, type Pack } from './HandwritingPackGate';
+
+// Type mode stays independent of optional model files, workers and their configuration.
+const handwriting = () => import('./mfr/client');
 
 const ROWS = 8;
 /** Below this, the handwriting model was unsure of some symbol in the line. */
 const MODEL_SURE = 0.5;
 
-type Pack = { state: 'checking' | 'missing' | 'downloading' | 'ready' | 'error'; size?: number | null; done?: number; total?: number };
-const mb = (bytes: number) => Math.max(1, Math.round(bytes / 1e6));
 /** The quick recogniser judges sizes against the line's own height (lines are free-form, not ruled). */
 const lineHeight = (l: Line) => Math.max(56, l.box.maxY - l.box.minY);
 
@@ -87,6 +89,9 @@ export default function StudioPage() {
 
   /* Handwriting pack: the on-device model that reads algebra and calculus as LaTeX. */
   const [pack, setPack] = useState<Pack>({ state: 'checking' });
+  const [boardVersion, setBoardVersion] = useState(0);
+  const packOperation = useRef(false);
+  const generation = useRef(0);
   /** Model readings by line key (the line's strokes); a line is read again only when its ink changes. */
   const modelCache = useRef(new Map<string, RowRead>());
   const [modelReads, setModelReads] = useState<ReadonlyMap<string, RowRead>>(new Map());
@@ -96,23 +101,61 @@ export default function StudioPage() {
   const packReady = pack.state === 'ready';
 
   useEffect(() => {
+    if (mode !== 'write' || packOperation.current) return;
     let live = true;
-    void packInstalled().then(async (ok) => {
-      if (!live) return;
-      if (ok) return setPack({ state: 'ready' });
-      setPack({ state: 'missing' });
-      const size = await packSize();
-      if (live) setPack((p) => (p.state === 'missing' ? { ...p, size } : p));
-    });
+    void (async () => {
+      try {
+        const client = await handwriting();
+        const ok = await client.packInstalled();
+        if (!live || packOperation.current) return;
+        if (ok) return setPack((p) => p.state === 'ready' ? p : { state: 'cached' });
+        setPack({ state: 'missing' });
+        const size = await client.packSize();
+        if (live && !packOperation.current) setPack((p) => p.state === 'missing' ? { ...p, size } : p);
+      } catch { if (live && !packOperation.current) setPack({ state: 'error' }); }
+    })();
     return () => {
       live = false;
     };
-  }, [online]);
+  }, [online, mode]);
+
+  useEffect(() => () => {
+    generation.current++;
+    window.clearTimeout(timer.current);
+    // Let the last debounced ink save finish; it only writes to IndexedDB.
+  }, []);
+
+  const finishPreparing = () => {
+    const restoreFocus = Boolean(document.activeElement?.closest('[data-handwriting-gate]'));
+    modelCache.current.clear();
+    setModelReads(new Map());
+    setBoardVersion((v) => v + 1);
+    setPack({ state: 'ready' });
+    if (restoreFocus) requestAnimationFrame(() => {
+      const tab = document.getElementById('studio-tab-write');
+      if (tab?.getAttribute('aria-selected') === 'true') tab.focus();
+    });
+  };
+
+  useEffect(() => {
+    if (pack.state !== 'cached' || mode !== 'write' || packOperation.current) return;
+    packOperation.current = true;
+    const current = ++generation.current;
+    setPack({ state: 'initializing' });
+    void handwriting().then((client) => client.initialisePack()).then(() => {
+      if (current === generation.current) finishPreparing();
+    }).catch(() => {
+      if (current === generation.current) setPack({ state: 'error' });
+    }).finally(() => { packOperation.current = false; });
+    // The operation survives a tab switch so Type remains usable during warm-up.
+  }, [pack.state, mode]);
 
   /** Read every line the model has not seen yet, one at a time (the newest board state wins). */
   const runModel = () => {
     window.clearTimeout(timer.current);
+    const version = generation.current;
     queue.current = queue.current.then(async () => {
+      if (version !== generation.current) return;
       const current = groupLines(strokes.current);
       const keys = new Set(current.map(lineKey));
       for (const k of [...modelCache.current.keys()]) if (!keys.has(k)) modelCache.current.delete(k);
@@ -120,9 +163,15 @@ export default function StudioPage() {
         const key = lineKey(l);
         if (modelCache.current.has(key)) continue;
         try {
-          modelCache.current.set(key, await readRow(l.strokes));
+          const client = await handwriting();
+          const row = await client.readRow(l.strokes);
+          if (version !== generation.current) return;
+          modelCache.current.set(key, row);
         } catch {
-          setPack({ state: 'error' });
+          if (version === generation.current) {
+            setPack({ state: 'error' });
+            setFullscreen(false);
+          }
           return;
         }
         setModelReads(new Map(modelCache.current));
@@ -130,21 +179,48 @@ export default function StudioPage() {
     });
     return queue.current;
   };
+
+  useEffect(() => {
+    if (!packReady || mode !== 'write') return;
+    const frame = requestAnimationFrame(() => board.current?.fit());
+    void runModel();
+    return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [packReady, mode, boardVersion]);
   const getPack = async () => {
-    setPack({ state: 'downloading', done: 0, total: 1 });
+    if (packOperation.current) return;
+    packOperation.current = true;
+    const current = ++generation.current;
+    setPack({ state: 'downloading', done: 0, total: pack.size ?? undefined });
     try {
-      await downloadPack((done, total) => setPack({ state: 'downloading', done, total }));
-      setPack({ state: 'ready' });
-      setTimeout(() => void runModel(), 0);
+      const client = await handwriting();
+      await client.downloadPack((done, total) => { if (current === generation.current) setPack({ state: 'downloading', done, total }); });
+      if (current !== generation.current) return;
+      setPack({ state: 'initializing' });
+      await client.initialisePack();
+      if (current === generation.current) finishPreparing();
     } catch {
-      setPack({ state: 'error' });
-    }
+      if (current === generation.current) setPack({ state: 'error' });
+    } finally { packOperation.current = false; }
   };
   const dropPack = async () => {
-    await removePack();
-    modelCache.current.clear();
-    setModelReads(new Map());
-    setPack({ state: 'missing', size: await packSize() });
+    if (packOperation.current) return;
+    packOperation.current = true;
+    const current = ++generation.current;
+    setPack({ state: 'checking' });
+    setFullscreen(false);
+    try {
+      const client = await handwriting();
+      await client.removePack();
+      if (current !== generation.current) return;
+      modelCache.current.clear();
+      setModelReads(new Map());
+      setPack({ state: 'missing' });
+      void client.packSize().then((size) => {
+        if (current === generation.current && !packOperation.current) setPack({ state: 'missing', size });
+      });
+    } catch { if (current === generation.current) setPack({ state: 'error' }); }
+    finally { packOperation.current = false; }
   };
 
   /** After any change to the ink: regroup the lines, read them on the device, and keep the ink on the device. */
@@ -307,6 +383,7 @@ export default function StudioPage() {
 
   /** Submit: check what the device read, line by line in writing order; ask the AI only if that reading is unsure. */
   const submit = async () => {
+    if (!packReady) return;
     setNotice(null);
     const ls = groupLines(strokes.current);
     const rows = ls.map((l) => readLine(l.strokes, lineHeight(l)));
@@ -416,122 +493,118 @@ export default function StudioPage() {
         />
 
         {mode === 'type' ? (
-          <ol className="flex flex-col gap-2" aria-label={t('studio.rows')}>
-            {lines.map((line, i) => {
-              const idx = filledIndex.get(i);
-              const st = idx !== undefined ? status(idx) : null;
-              const isFirstError = result !== null && idx !== undefined && idx === result.firstError;
-              return (
-                <li key={i} className="flex items-center gap-3">
-                  <span aria-hidden className="w-5 shrink-0 text-right text-sm font-bold text-ink-muted">
-                    {i + 1}
-                  </span>
-                  <input
-                    value={line}
-                    onChange={(e) => {
-                      const next = [...lines];
-                      next[i] = e.target.value;
-                      setLines(next);
-                      setResult(null);
-                    }}
-                    aria-label={t('studio.rowLabel', { n: i + 1 })}
-                    aria-invalid={isFirstError || undefined}
-                    inputMode="text"
-                    autoCapitalize="off"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    className={cn(
-                      'min-h-12 min-w-0 flex-1 rounded-lg border-1.5 bg-surface px-3 font-mono text-lg',
-                      isFirstError ? 'border-danger ring-4 ring-danger/30' : st?.ok ? 'border-success' : 'border-line-outline',
-                    )}
-                  />
-                  <span className="w-5 shrink-0">
-                    {st?.ok && <Check aria-label={t('studio.stepOk')} className="h-5 w-5 text-success" />}
-                    {st && !st.ok && <XCircle aria-label={t('studio.stepWrong')} className="h-5 w-5 text-danger" />}
-                  </span>
-                </li>
-              );
-            })}
-            <li>
-              <Button size="sm" variant="tertiary" icon={Plus} onClick={() => setLines([...lines, ''])}>
-                {t('studio.addRow')}
-              </Button>
-            </li>
-          </ol>
+          <div role="tabpanel" id="studio-panel-type" aria-labelledby="studio-tab-type">
+            <ol className="flex flex-col gap-2" aria-label={t('studio.rows')}>
+              {lines.map((line, i) => {
+                const idx = filledIndex.get(i);
+                const st = idx !== undefined ? status(idx) : null;
+                const isFirstError = result !== null && idx !== undefined && idx === result.firstError;
+                return (
+                  <li key={i} className="flex items-center gap-3">
+                    <span aria-hidden className="w-5 shrink-0 text-right text-sm font-bold text-ink-muted">
+                      {i + 1}
+                    </span>
+                    <input
+                      value={line}
+                      onChange={(e) => {
+                        const next = [...lines];
+                        next[i] = e.target.value;
+                        setLines(next);
+                        setResult(null);
+                      }}
+                      aria-label={t('studio.rowLabel', { n: i + 1 })}
+                      aria-invalid={isFirstError || undefined}
+                      inputMode="text"
+                      autoCapitalize="off"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      className={cn(
+                        'min-h-12 min-w-0 flex-1 rounded-lg border-1.5 bg-surface px-3 font-mono text-lg',
+                        isFirstError ? 'border-danger ring-4 ring-danger/30' : st?.ok ? 'border-success' : 'border-line-outline',
+                      )}
+                    />
+                    <span className="w-5 shrink-0">
+                      {st?.ok && <Check aria-label={t('studio.stepOk')} className="h-5 w-5 text-success" />}
+                      {st && !st.ok && <XCircle aria-label={t('studio.stepWrong')} className="h-5 w-5 text-danger" />}
+                    </span>
+                  </li>
+                );
+              })}
+              <li>
+                <Button size="sm" variant="tertiary" icon={Plus} onClick={() => setLines([...lines, ''])}>
+                  {t('studio.addRow')}
+                </Button>
+              </li>
+            </ol>
+          </div>
         ) : (
-          <div className="flex flex-col gap-3">
-            {pack.state === 'ready' ? (
-              <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-                <CloudCheck aria-hidden className="h-4 w-4 text-success" />
-                <span>{t('studio.pack.ready')}</span>
-                <Button size="sm" variant="tertiary" onClick={() => void dropPack()}>
-                  {t('studio.pack.remove')}
-                </Button>
-              </div>
-            ) : pack.state === 'downloading' ? (
-              <div className="flex flex-col gap-1.5 rounded-lg bg-surface-sunken p-3" role="status">
-                <p className="text-sm font-semibold">{t('studio.pack.downloading', { done: mb(pack.done ?? 0), total: mb(pack.total ?? 1) })}</p>
-                <div className="h-2 overflow-hidden rounded-full bg-line-outline/40">
-                  <div className="h-full rounded-full bg-primary transition-[width]" style={{ width: `${Math.round(((pack.done ?? 0) / (pack.total ?? 1)) * 100)}%` }} />
-                </div>
-              </div>
-            ) : (pack.state === 'missing' || pack.state === 'error') && online && pack.size !== null ? (
-              <div className="flex flex-wrap items-center gap-3 rounded-lg bg-surface-sunken p-3">
-                <p className="flex-1 text-sm">{pack.state === 'error' ? t('studio.pack.failed') : t('studio.pack.offer')}</p>
-                <Button size="sm" icon={Download} onClick={() => void getPack()}>
-                  {pack.size ? t('studio.pack.download', { size: mb(pack.size) }) : t('studio.pack.downloadPlain')}
-                </Button>
-              </div>
-            ) : null}
-            <p className="text-sm text-ink-muted">{t('studio.board.howTo')}</p>
-            <div
-              className={cn(full ? 'fixed inset-0 z-overlay flex flex-col bg-surface-canvas' : 'flex flex-col gap-3')}
-              role={full ? 'dialog' : undefined}
-              aria-modal={full || undefined}
-              aria-label={full ? task : undefined}
-            >
-              {full && (
-                <div className="flex items-center gap-3 bg-surface px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] shadow-sm">
-                  <p className="min-w-0 flex-1 font-display text-lg font-extrabold leading-6 md:text-xl">{task}</p>
-                  <Button size="sm" variant="primary" icon={Check} loading={busy === 'read'} disabled={!hasInk} onClick={() => void submit()}>
-                    {t('studio.submit')}
+          <div role="tabpanel" id="studio-panel-write" aria-labelledby="studio-tab-write" className="flex flex-col gap-3">
+            {!packReady ? (
+              <HandwritingPackGate pack={pack} online={online} onDownload={() => void getPack()} onType={() => {
+                setMode('type');
+                requestAnimationFrame(() => document.getElementById('studio-tab-type')?.focus());
+              }} />
+            ) : (
+              <>
+                <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+                  <CloudCheck aria-hidden className="h-4 w-4 text-success" />
+                  <span>{t('studio.pack.ready')}</span>
+                  <Button size="sm" variant="tertiary" onClick={() => void dropPack()}>
+                    {t('studio.pack.remove')}
                   </Button>
                 </div>
-              )}
-              <Board
-                handle={board}
-                ink={getInk}
-                onInk={setInk}
-                lines={inkLines}
-                fullscreen={full}
-                onFullscreen={setFullscreen}
-                className={full ? 'min-h-0 flex-1 rounded-none' : 'h-[min(68vh,560px)] min-h-[360px]'}
-              />
-              {full ? (
-                <div aria-live="polite" className="max-h-28 overflow-y-auto bg-surface px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
-                  {readingList(true)}
-                </div>
-              ) : (
-                <>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <Button variant="primary" icon={Check} loading={busy === 'read'} disabled={!hasInk} onClick={() => void submit()}>
+              <p className="text-sm text-ink-muted">{t('studio.board.howTo')}</p>
+              <div
+                className={cn(full ? 'fixed inset-0 z-overlay flex flex-col bg-surface-canvas' : 'flex flex-col gap-3')}
+                role={full ? 'dialog' : undefined}
+                aria-modal={full || undefined}
+                aria-label={full ? task : undefined}
+              >
+                {full && (
+                  <div className="flex items-center gap-3 bg-surface px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] shadow-sm">
+                    <p className="min-w-0 flex-1 font-display text-lg font-extrabold leading-6 md:text-xl">{task}</p>
+                    <Button size="sm" variant="primary" icon={Check} loading={busy === 'read'} disabled={!hasInk} onClick={() => void submit()}>
                       {t('studio.submit')}
                     </Button>
-                    <p className="text-sm text-ink-muted">{aiReady ? t('studio.submitNote') : t('studio.submitNoteOffline')}</p>
                   </div>
-                  <div aria-live="polite" className="flex flex-col gap-1 rounded-lg bg-surface-sunken p-3">
-                    <p className="text-xs font-bold text-ink-muted">{t('studio.liveReading')}</p>
-                    {readingList(false)}
+                )}
+                <Board
+                  key={boardVersion}
+                  handle={board}
+                  ink={getInk}
+                  onInk={setInk}
+                  lines={inkLines}
+                  fullscreen={full}
+                  onFullscreen={setFullscreen}
+                  className={full ? 'min-h-0 flex-1 rounded-none' : 'h-[min(68vh,560px)] min-h-[360px]'}
+                />
+                {full ? (
+                  <div aria-live="polite" className="max-h-28 overflow-y-auto bg-surface px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
+                    {readingList(true)}
                   </div>
-                </>
-              )}
-            </div>
+                ) : (
+                  <>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <Button variant="primary" icon={Check} loading={busy === 'read'} disabled={!hasInk} onClick={() => void submit()}>
+                        {t('studio.submit')}
+                      </Button>
+                      <p className="text-sm text-ink-muted">{aiReady ? t('studio.submitNote') : t('studio.submitNoteOffline')}</p>
+                    </div>
+                    <div aria-live="polite" className="flex flex-col gap-1 rounded-lg bg-surface-sunken p-3">
+                      <p className="text-xs font-bold text-ink-muted">{t('studio.liveReading')}</p>
+                      {readingList(false)}
+                    </div>
+                  </>
+                )}
+              </div>
+              </>
+            )}
           </div>
         )}
 
         {notice && <Banner tone="info" title={notice} onDismiss={() => setNotice(null)} />}
 
-        <div className="flex flex-wrap gap-2">
+        {(mode === 'type' || packReady) && <div className="flex flex-wrap gap-2">
           <Button variant="primary" icon={Check} onClick={() => check()} disabled={mode === 'write'}>
             {t('studio.check')}
           </Button>
@@ -543,8 +616,8 @@ export default function StudioPage() {
               {t('studio.aiHint')}
             </Button>
           )}
-        </div>
-        {mode === 'write' && <p className="text-sm text-ink-muted">{t('studio.writeThenRead')}</p>}
+        </div>}
+        {mode === 'write' && packReady && <p className="text-sm text-ink-muted">{t('studio.writeThenRead')}</p>}
 
         {result && (
           <div role="status">

@@ -1,9 +1,9 @@
 import type { ContentLanguage } from '../i18n/languages';
 
 /**
- * Course CONTENT (titles, objectives, modules, reviews, bios) stays in the
- * course's original language and lives here, not in the locale files.
- * Everything else the UI says (category names, levels, labels) goes through t().
+ * Course records are canonical source content. The browser projects translated
+ * titles, outlines and lesson text without changing IDs, code, media or reviews.
+ * Interface labels (category names, levels, controls) go through t().
  */
 
 export type CategoryId = 'tech-data' | 'design' | 'business' | 'communication' | 'career' | 'finance' | 'engineering';

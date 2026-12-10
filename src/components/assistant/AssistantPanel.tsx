@@ -16,6 +16,7 @@ import { Button } from '../ui/Button';
 import { IconButton } from '../ui/IconButton';
 import { ReplyCard } from './ReplyCards';
 import { cn } from '../../lib/cn';
+import { localizeSavedReference } from '../../i18n/content';
 
 const COURSE_ROUTES = ['/courses/:courseId', '/learn/:courseId/*', '/enrol/:courseId/*', '/enrol/:courseId', '/learning/:courseId/*', '/learning/:courseId'];
 
@@ -30,14 +31,14 @@ function useCurrentCourseId(): string | undefined {
 
 /** Resolves a reply's locale key; nested keys translate, lists join with the locale's "and". */
 function useResolveText() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const f = useFormat();
   // Reply keys are data (chosen at runtime), so this one lookup is deliberately untyped.
   const tKey = t as unknown as (key: string, params?: Record<string, unknown>) => string;
   const resolve = (p: TextParam): string | number => {
     if (Array.isArray(p)) return f.list(p.map((x) => String(resolve(x))));
     if (typeof p === 'object') return tKey(p.key, p.params);
-    return p;
+    return typeof p === 'string' ? localizeSavedReference(p, i18n.language) : p;
   };
   return (text: LocalizedText) => tKey(text.key, Object.fromEntries(Object.entries(text.params ?? {}).map(([k, v]) => [k, resolve(v)])));
 }

@@ -1,9 +1,11 @@
+import { useTranslation } from 'react-i18next';
+import { contentText } from '../../i18n/content';
 import type { ReactNode } from 'react';
 
 /**
  * Lesson diagrams drawn as SVG on the device: crisp at any zoom, a few hundred bytes each,
- * and they work offline with no image download. Labels are technical names (pins, units),
- * not interface copy, so they stay the same in every language.
+ * and they work offline with no image download. Explanatory labels are translated;
+ * printed pin names, electrical identifiers and units remain literal.
  */
 const L = {
   gnd: 'GND',
@@ -52,11 +54,14 @@ function Frame({ children, label, viewBox = '0 0 320 180' }: { children: ReactNo
   );
 }
 
-const T = ({ x, y, children, anchor = 'start', bold, light }: { x: number; y: number; children: string; anchor?: 'start' | 'middle' | 'end'; bold?: boolean; light?: boolean }) => (
-  <text x={x} y={y} textAnchor={anchor} fontWeight={bold ? 700 : 500} fill={light ? '#fff' : 'currentColor'}>
-    {children}
-  </text>
-);
+function T({ x, y, children, anchor = 'start', bold, light }: { x: number; y: number; children: string; anchor?: 'start' | 'middle' | 'end'; bold?: boolean; light?: boolean }) {
+  const { i18n } = useTranslation();
+  return (
+    <text x={x} y={y} textAnchor={anchor} fontWeight={bold ? 700 : 500} fill={light ? '#fff' : 'currentColor'}>
+      {contentText(children, i18n.language)}
+    </text>
+  );
+}
 
 function Uno() {
   return (

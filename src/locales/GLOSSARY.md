@@ -24,5 +24,20 @@
 - Keep every key and every `{{placeholder}}` exactly as in `en.json`.
 - Plurals: Hausa uses `_one` and `_other`; Yorùbá and Igbo only need `_other`.
 - Language names in the picker are always written in their own language (English, Hausa, Yorùbá, Igbo) and are not translated.
-- Course content (titles, lessons, reviews) stays in its original language; only the interface is translated.
+- Translate course titles, summaries, objectives, outlines and written lesson text using the source-matched dictionaries in `content/`. Keep proper names, user reviews, code, pin identifiers and media URLs unchanged. Interface language does not change a video's spoken language.
 - Use full diacritics: ẹ ọ ṣ (Yorùbá), ị ọ ụ ṅ (Igbo), ɓ ɗ ƙ (Hausa), and tone marks where they change meaning.
+
+## Content translations
+
+`content/ha.json`, `content/yo.json` and `content/ig.json` are draft display translations of
+the bundled catalogue, Arduino written lessons and free Data Analysis lesson notes. They
+match canonical source text; newly edited copy without a matching translation falls back
+to English. Generated lesson paragraphs use source templates with named placeholders.
+
+Translate a presentation copy only. Never store a translated package over a downloaded
+source package, change a course/lesson/quiz ID, reorder quiz answers, translate executable
+code, or claim that translated interface text changes a video's audio language. Simulator
+part labels are translated when rendered because circuit logic uses their canonical values.
+
+Learner interface keys are covered in all three draft bundles. Administration, developer
+tools and the styleguide retain English fallback. Native-speaker review is still required.

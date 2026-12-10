@@ -1,3 +1,4 @@
+import { contentText } from '../../i18n/content';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Play, RotateCcw, Pause, AlertTriangle, Cpu } from '../../components/ui/icons';
@@ -37,7 +38,8 @@ interface Props {
  * Everything runs on the device; nothing is sent to a server.
  */
 export function ArduinoSimulator({ sketch, parts, onRun, initialCode }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const partLabel = (label: string | undefined) => label === undefined ? undefined : contentText(label, i18n.language);
   const id = useId();
   const [code, setCode] = useState(initialCode ?? sketch);
   const [running, setRunning] = useState(false);
@@ -174,7 +176,7 @@ export function ArduinoSimulator({ sketch, parts, onRun, initialCode }: Props) {
                       className="h-8 w-8 rounded-full border-2 border-ink/30 transition-[box-shadow,opacity] duration-fast"
                       style={{ background: LED_COLOURS[p.color], opacity: 0.25 + 0.75 * on, boxShadow: on > 0 ? `0 0 ${8 + 16 * on}px ${LED_COLOURS[p.color]}` : 'none' }}
                     />
-                    <figcaption className="text-xs font-semibold">{p.label ?? t('sim.ledPin', { pin: p.pin })}</figcaption>
+                    <figcaption className="text-xs font-semibold">{partLabel(p.label) ?? t('sim.ledPin', { pin: p.pin })}</figcaption>
                     <span className="sr-only">{on > 0 ? t('sim.on', { percent: Math.round(on * 100) }) : t('sim.off')}</span>
                   </figure>
                 );
@@ -184,7 +186,7 @@ export function ArduinoSimulator({ sketch, parts, onRun, initialCode }: Props) {
                 return (
                   <figure key={key} className="flex min-w-24 flex-col items-center gap-1 rounded-lg bg-surface-sunken p-3">
                     <span aria-hidden className="h-8 w-8 rounded-full border-2 border-ink/30" style={{ background: `rgb(${r},${g},${bl})`, boxShadow: r + g + bl > 0 ? `0 0 14px rgb(${r},${g},${bl})` : 'none' }} />
-                    <figcaption className="text-xs font-semibold">{p.label ?? t('sim.rgb')}</figcaption>
+                    <figcaption className="text-xs font-semibold">{partLabel(p.label) ?? t('sim.rgb')}</figcaption>
                     <span className="sr-only">{t('sim.rgbValue', { r, g, b: bl })}</span>
                   </figure>
                 );
@@ -205,7 +207,7 @@ export function ArduinoSimulator({ sketch, parts, onRun, initialCode }: Props) {
                       pressed.includes(p.pin) ? 'border-accent bg-accent-soft' : 'border-line-outline bg-surface-sunken',
                     )}
                   >
-                    {p.label ?? t('sim.buttonPin', { pin: p.pin })}
+                    {partLabel(p.label) ?? t('sim.buttonPin', { pin: p.pin })}
                     <span className="font-normal text-ink-muted">{t('sim.hold')}</span>
                   </button>
                 );
@@ -215,7 +217,7 @@ export function ArduinoSimulator({ sketch, parts, onRun, initialCode }: Props) {
                 const isSensor = p.kind === 'sensor';
                 const min = isSensor ? p.min : p.kind === 'pot' ? 0 : 2;
                 const max = isSensor ? p.max : p.kind === 'pot' ? 1023 : 400;
-                const label = p.kind === 'pot' ? (p.label ?? t('sim.pot')) : p.kind === 'ultrasonic' ? (p.label ?? t('sim.distance')) : p.label;
+                const label = p.kind === 'pot' ? (partLabel(p.label) ?? t('sim.pot')) : p.kind === 'ultrasonic' ? (partLabel(p.label) ?? t('sim.distance')) : partLabel(p.label)!;
                 const unit = isSensor ? (p.unit ?? '') : p.kind === 'ultrasonic' ? t('sim.cm') : '';
                 return (
                   <label key={key} className="flex min-w-48 flex-1 flex-col gap-1 rounded-lg bg-surface-sunken p-3 text-xs font-semibold">
@@ -241,7 +243,7 @@ export function ArduinoSimulator({ sketch, parts, onRun, initialCode }: Props) {
                 return (
                   <figure key={key} className={cn('flex min-w-24 flex-col items-center gap-1 rounded-lg p-3', tone ? 'bg-celebrate' : 'bg-surface-sunken')}>
                     <span className="font-display text-lg font-extrabold">{tone ? t('sim.hz', { hz: tone }) : t('sim.silent')}</span>
-                    <figcaption className="text-xs font-semibold">{p.label ?? t('sim.buzzer')}</figcaption>
+                    <figcaption className="text-xs font-semibold">{partLabel(p.label) ?? t('sim.buzzer')}</figcaption>
                   </figure>
                 );
               }
@@ -262,12 +264,12 @@ export function ArduinoSimulator({ sketch, parts, onRun, initialCode }: Props) {
                 return (
                   <figure key={key} className="flex flex-col gap-1">
                     <pre
-                      aria-label={p.label ?? t('sim.lcd')}
+                      aria-label={partLabel(p.label) ?? t('sim.lcd')}
                       className={cn('rounded-md border-4 border-ink p-2 font-mono text-base leading-6', lcd?.backlight ? 'bg-[#9BD36A] text-[#14320A]' : 'bg-[#4B6A35] text-[#14320A]')}
                     >
                       {(lcd?.lines ?? [' '.repeat(16), ' '.repeat(16)]).join('\n')}
                     </pre>
-                    <figcaption className="text-xs font-semibold">{p.label ?? t('sim.lcd')}</figcaption>
+                    <figcaption className="text-xs font-semibold">{partLabel(p.label) ?? t('sim.lcd')}</figcaption>
                   </figure>
                 );
               }

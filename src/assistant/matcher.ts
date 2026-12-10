@@ -72,9 +72,9 @@ function extractFilters(text: string, lex: IntentLexicon): SearchFilters {
     }
   }
   const under = text.match(lex.durationUnder);
-  if (under) filters.maxWeeksExclusive = Number(under[1]);
+  if (under) filters.maxWeeksExclusive = Number(under.slice(1).find(n => n !== undefined));
   const atMost = text.match(lex.durationAtMost);
-  if (atMost) filters.maxWeeks = Number(atMost[1] ?? atMost[2]);
+  if (atMost) filters.maxWeeks = Number(atMost.slice(1).find(n => n !== undefined));
   if (!under && !atMost && hasAny(text, lex.short)) filters.maxWeeks = 2;
   if (hasAny(text, lex.free)) filters.free = true;
   else if (hasAny(text, lex.paid)) filters.free = false;

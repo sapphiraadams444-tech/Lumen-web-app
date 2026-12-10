@@ -25,9 +25,9 @@ export function serviceWorker(): Plugin {
         .filter((f) => !f.endsWith('.map') && !f.endsWith('.wasm') && f !== 'index.html')
         .map((f) => `/${f}`);
       const list = ['/index.html', ...built, ...publicFiles];
-      const version = createHash('sha256').update(list.join('\n')).digest('hex').slice(0, 12);
-      const source = fs
-        .readFileSync(path.join(root, 'scripts/sw-template.js'), 'utf8')
+      const template = fs.readFileSync(path.join(root, 'scripts/sw-template.js'), 'utf8');
+      const version = createHash('sha256').update(template).update(list.join('\n')).digest('hex').slice(0, 12);
+      const source = template
         .replace('__VERSION__', version)
         .replace('__PRECACHE__', JSON.stringify(list, null, 0));
       this.emitFile({ type: 'asset', fileName: 'sw.js', source });

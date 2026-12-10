@@ -6,9 +6,11 @@ import yo from '../locales/yo.json';
 import ig from '../locales/ig.json';
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from './languages';
 import { pseudoPostProcessor } from './pseudo';
+import { setCatalogLanguage } from '../data/courses';
 
 /**
- * i18n bootstrap. English is complete; ha/yo/ig are partial DRAFT bundles (see locales/GLOSSARY.md).
+ * Learner UI is covered in English, Hausa, Yorùbá and Igbo (DRAFT: locales/GLOSSARY.md).
+ * Developer previews and administration may still fall back to English.
  * fallbackLng 'en' means an untranslated key shows in English instead of breaking.
  * Developer TODO: lazy-load ha/yo/ig with i18n.addResourceBundle so English users don't download them.
  */
@@ -34,6 +36,7 @@ void i18n
 
 /** <html lang> and the document title always follow the active language. */
 function syncDocument(lng: string) {
+  setCatalogLanguage(lng);
   document.documentElement.lang = lng;
   document.documentElement.dir = i18n.dir(lng);
   document.title = i18n.t('app.documentTitle');

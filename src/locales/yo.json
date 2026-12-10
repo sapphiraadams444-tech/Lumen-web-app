@@ -96,7 +96,8 @@
       "meta": "{{remaining}} · nǹkan bí ìṣẹ́jú {{minutes}}",
       "resume": "Tẹ̀síwájú",
       "mobileTitle": "Tẹ̀síwájú pẹ̀lú {{course}}"
-    }
+    },
+    "courseCount_one": "kọ́ọ̀sì {{count}}"
   },
   "continue": {
     "cta": "Tẹ̀síwájú ẹ̀kọ́",
@@ -117,7 +118,10 @@
     "complete": "Gbogbo rẹ̀ ti parí. Ìwé-ẹ̀rí rẹ ti ṣetán.",
     "hoursOf": "wákàtí {{done}} nínú {{total}}",
     "summaryLine": "{{done}} · {{left}}",
-    "upNext": "Èyí tó kàn"
+    "upNext": "Èyí tó kàn",
+    "modulesUnit_one": "módù",
+    "leftWithTime_one": "Módù {{count}} ló kù · nǹkan bí ìṣẹ́jú {{minutes}}",
+    "toCertificate_one": "Módù {{count}} ló kù kí o tó gba ìwé-ẹ̀rí rẹ"
   },
   "dashboard": {
     "hero": {
@@ -159,7 +163,9 @@
       "days_other": "Ọjọ́ {{count}} léraléra",
       "doneToday": "O ti kà lónìí. Ó dìgbà ọ̀la!",
       "keepItGoing": "Parí ẹ̀kọ́ kan lónìí kí o má bàa já a.",
-      "big_other": "ọjọ́ {{count}}"
+      "big_other": "ọjọ́ {{count}}",
+      "days_one": "Ọjọ́ {{count}} léraléra",
+      "big_one": "ọjọ́ {{count}}"
     },
     "data": {
       "mb": "{{mb}} MB",
@@ -174,7 +180,9 @@
       "line": "{{course}} · {{when}} · ìṣẹ́jú {{minutes}}",
       "dueToday": "ó yẹ lónìí",
       "dueIn_other": "ó yẹ ní ọjọ́ {{count}}",
-      "nothingElse": "Kò sí nǹkan míì tó yẹ. Kọ́ ẹ̀kọ́ bí ó ti wù ọ́."
+      "nothingElse": "Kò sí nǹkan míì tó yẹ. Kọ́ ẹ̀kọ́ bí ó ti wù ọ́.",
+      "inDays_one": "Ó yẹ ní ọjọ́ {{count}}",
+      "dueIn_one": "ó yẹ ní ọjọ́ {{count}}"
     },
     "next": {
       "title": "Ìgbésẹ̀ tó kàn tí a dámọ̀ràn",
@@ -191,7 +199,8 @@
       "left_other": "{{count}} ló kù, nǹkan bí {{duration}}",
       "completed": "{{category}} · ó parí ní {{date}}",
       "resume": "Tẹ̀síwájú",
-      "view": "Wò ó"
+      "view": "Wò ó",
+      "left_one": "{{count}} ló kù, nǹkan bí {{duration}}"
     }
   },
   "onboarding": {
@@ -209,7 +218,8 @@
       "title": "Kí ni o fẹ́ kọ́?",
       "body": "Yan iye tí o bá fẹ́. A ó dábàá àwọn kọ́ọ̀sì tó bá a mu.",
       "selected_other": "O ti yan kókó {{count}}",
-      "none": "O kò tíì yan nǹkan kan. O lè fò ó."
+      "none": "O kò tíì yan nǹkan kan. O lè fò ó.",
+      "selected_one": "O ti yan kókó {{count}}"
     },
     "goal": {
       "title": "Àkókò mélòó ni o lè fi sílẹ̀ lọ́sẹ̀?",
@@ -229,7 +239,8 @@
           "detail": "Nǹkan bí ìṣẹ́jú 45 lójúmọ́"
         }
       },
-      "note": "Kò dá ọ lójú? O lè yí èyí padà nígbàkúùgbà nínú profaili rẹ."
+      "note": "Kò dá ọ lójú? O lè yí èyí padà nígbàkúùgbà nínú profaili rẹ.",
+      "hours_one": "Wákàtí {{count}}"
     },
     "back": "Padà",
     "next": "Tẹ̀síwájú",
@@ -250,7 +261,77 @@
     "proof": {
       "courses_other": "Kọ́ọ̀sì {{count}}",
       "free": "Bẹ̀rẹ̀ lọ́fẹ̀ẹ́",
-      "offline": "Ó ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì"
+      "offline": "Ó ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì",
+      "courses_one": "Kọ́ọ̀sì {{count}}"
+    },
+    "login": {
+      "link": "Wọlé",
+      "submit": "Wọlé",
+      "title": "Ẹ káàbọ̀ padà",
+      "subtitle": "Wọlé láti tẹ̀síwájú níbi tí o dúró.",
+      "submitting": "Ń wọlé…",
+      "noAccount": "Ṣé o ṣẹ̀ṣẹ̀ dé Lumen?",
+      "welcome": "Ẹ káàbọ̀ padà, {{name}}!",
+      "pitch": "Ẹ̀kọ́ rẹ tó kàn ń dúró.",
+      "pitchBody": "Tẹ̀síwájú níbi tí o dúró lórí ẹ̀rọ èyíkéyìí. Ìlọsíwájú àti ìtẹ̀lé ọjọ́ wà nínú àkọọ́lẹ̀ rẹ; ìgbàsílẹ̀ wà lórí ẹ̀rọ tí o fipamọ́ wọn.",
+      "welcomeBack": "Ẹ káàbọ̀ padà!"
+    },
+    "server": {
+      "generic": "Ìṣòro kan wáyé ní ọ̀dọ̀ wa. Tún gbìyànjú láìpẹ́.",
+      "offline": "O kò sí lórí íńtánẹ́ẹ̀tì. Sopọ̀ láti wọlé tàbí ṣẹ̀dá àkọọ́lẹ̀.",
+      "rateLimited": "Ìgbìyànjú pọ̀ jù. Dúró fún ìṣẹ́jú díẹ̀ kí o tún gbìyànjú.",
+      "invalid_credentials": "Ímeèlì àti ọ̀rọ̀ ìgbaniwọlé kò bá ara wọn mu.",
+      "email_taken": "Àkọọ́lẹ̀ tó ní ímeèlì yìí ti wà. Wọlé dípò bẹ́ẹ̀.",
+      "reset_invalid": "Àsopọ̀ àtúntò yìí ti parí tàbí a ti lò ó. Béèrè fún tuntun.",
+      "passwordCommon": "Ọ̀rọ̀ ìgbaniwọlé yẹn wọ́pọ̀ jù. Yan ohun tó ṣòro láti mọ̀.",
+      "passwordDigits": "Lo lẹ́tà àti nọ́ńbà nínú ọ̀rọ̀ ìgbaniwọlé rẹ.",
+      "invalid": "Ṣàyẹ̀wò àlàyé kí o tún gbìyànjú."
+    },
+    "signup": {
+      "link": "Ṣẹ̀dá àkọọ́lẹ̀",
+      "title": "Ṣẹ̀dá àkọọ́lẹ̀ ọ̀fẹ́ rẹ",
+      "subtitle": "Bẹ̀rẹ̀ ìkẹ́kọ̀ọ́ ní kéré ju ìṣẹ́jú kan.",
+      "submit": "Ṣẹ̀dá àkọọ́lẹ̀",
+      "submitting": "Ń ṣẹ̀dá àkọọ́lẹ̀ rẹ…",
+      "haveAccount": "Ṣé o ti ní àkọọ́lẹ̀?",
+      "terms": "Orúkọ àkọ́kọ́ àti ímeèlì rẹ nìkan la ń fipamọ́. O lè gba dátà rẹ sílẹ̀ tàbí pa á rẹ́ nígbàkígbà nínú Ètò.",
+      "pitch": "Bẹ̀rẹ̀ ìkẹ́kọ̀ọ́ ní kéré ju ìṣẹ́jú kan.",
+      "pitchBody": "Kọ́ọ̀sì ọ̀fẹ́ pẹ̀lú ìwé-ẹ̀rí tí o lè pín lórí WhatsApp àti LinkedIn. Kò nílò káàdì."
+    },
+    "demo": {
+      "title": "Àkọọ́lẹ̀ àfarawé",
+      "body": "Èyí jẹ́ àfarawé. Lo akẹ́kọ̀ọ́ àpẹẹrẹ, Amina, láti rí kọ́ọ̀sì tó ń lọ lọ́wọ́.",
+      "fill": "Kún àlàyé àfarawé"
+    },
+    "fields": {
+      "name": "Orúkọ àkọ́kọ́",
+      "email": "Àdírẹ́sì ímeèlì",
+      "emailHint": "A ó fi ìwé-ẹ̀rí rẹ ránṣẹ́ síbí.",
+      "password": "Ọ̀rọ̀ ìgbaniwọlé",
+      "passwordHint": "Ó kéré tán àmì {{min}}.",
+      "showPassword": "Fi ọ̀rọ̀ ìgbaniwọlé hàn"
+    },
+    "errors": {
+      "nameRequired": "Tẹ orúkọ àkọ́kọ́ rẹ kí a mọ ohun tí a ó pè ọ́.",
+      "emailRequired": "Tẹ àdírẹ́sì ímeèlì rẹ.",
+      "emailInvalid": "Tẹ ímeèlì bí amina@gmail.com.",
+      "passwordRequired": "Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ.",
+      "passwordShort": "Lo ó kéré tán àmì {{min}}."
+    },
+    "forgot": {
+      "link": "Ṣé o gbàgbé ọ̀rọ̀ ìgbaniwọlé?",
+      "title": "Tún ọ̀rọ̀ ìgbaniwọlé rẹ ṣètò",
+      "subtitle": "Tẹ ímeèlì rẹ, a ó fi àsopọ̀ ránṣẹ́ sí ọ láti yan ọ̀rọ̀ ìgbaniwọlé tuntun.",
+      "submit": "Fi àsopọ̀ àtúntò ránṣẹ́",
+      "back": "Padà sí ìwọlé",
+      "sentTitle": "Ṣàyẹ̀wò ímeèlì rẹ",
+      "sentBody": "Tí àkọọ́lẹ̀ bá lo ímeèlì yẹn, àsopọ̀ àtúntò ń bọ̀. Ó ṣiṣẹ́ fún ìṣẹ́jú 30."
+    },
+    "reset": {
+      "title": "Yan ọ̀rọ̀ ìgbaniwọlé tuntun",
+      "subtitle": "Èyí yọ ọ́ jáde lórí gbogbo ẹ̀rọ mìíràn.",
+      "submit": "Fi ọ̀rọ̀ ìgbaniwọlé tuntun pamọ́",
+      "newLink": "Ṣé o nílò àsopọ̀ tuntun?"
     }
   },
   "offline": {
@@ -289,7 +370,8 @@
       "preview": "Wò ó lọ́fẹ̀ẹ́",
       "previewAria": "Wo \"{{lesson}}\" lọ́fẹ̀ẹ́",
       "previewNote": " · ẹ̀kọ́ àkọ́kọ́ jẹ́ ọ̀fẹ́ láti wò",
-      "locked": "Ó wà ní títì títí o fi forúkọsílẹ̀"
+      "locked": "Ó wà ní títì títí o fi forúkọsílẹ̀",
+      "summary_one": "Ẹ̀kọ́ {{count}} · {{duration}}"
     },
     "lessonType": {
       "video": "Fídíò",
@@ -299,7 +381,10 @@
     "hoursShort_other": "wákàtí {{count}}",
     "comingSoon": "Ó ń bọ̀ láìpẹ́",
     "comingSoonNote": "A ń pèsè kọ́ọ̀sì yìí. Wo kọ́ọ̀sì ọ̀fẹ́ bí o ṣe ń dúró.",
-    "videoComingSoon": "Fídíò ń bọ̀ láìpẹ́"
+    "videoComingSoon": "Fídíò ń bọ̀ láìpẹ́",
+    "weeks_one": "ọ̀sẹ̀ {{count}}",
+    "ratingLabel_one": "Ìdíyelé {{rating}} nínú 5 láti inú àtúnyẹ̀wò {{formattedCount}}",
+    "hoursShort_one": "wákàtí {{count}}"
   },
   "categories": {
     "tech-data": "Ìmọ̀ ẹ̀rọ àti Dátà",
@@ -360,10 +445,13 @@
       "price": "Iye owó",
       "priceUnder": "Kò tó {{amount}}",
       "certificate": "Ìwé-ẹ̀rí",
-      "withCertificate": "Ó ń fúnni ní ìwé-ẹ̀rí"
+      "withCertificate": "Ó ń fúnni ní ìwé-ẹ̀rí",
+      "show_one": "Fi kọ́ọ̀sì {{count}} hàn"
     },
     "countFor_other": "kọ́ọ̀sì {{count}} fún “{{query}}”",
-    "askPrompt": "O kò dá ọ lójú èwo? Bi Lumen ní nǹkan bíi “kọ́ọ̀sì dátà fún olùbẹ̀rẹ̀ tí kò tó ọ̀sẹ̀ 4”."
+    "askPrompt": "O kò dá ọ lójú èwo? Bi Lumen ní nǹkan bíi “kọ́ọ̀sì dátà fún olùbẹ̀rẹ̀ tí kò tó ọ̀sẹ̀ 4”.",
+    "count_one": "kọ́ọ̀sì {{count}}",
+    "countFor_one": "kọ́ọ̀sì {{count}} fún “{{query}}”"
   },
   "errors": {
     "retry": "Gbìyànjú lẹ́ẹ̀kan sí i",
@@ -380,13 +468,19 @@
       "title": "A kò rí ojú-ìwé yẹn",
       "body": "Ó ṣeé ṣe kí ìjápọ̀ náà ti gbó tàbí kí a ti kọ ọ́ ní àṣìṣe. Jẹ́ ká dá ọ padà sí ọ̀nà.",
       "action": "Lọ sí ojú-ìwé àkọ́kọ́"
+    },
+    "pageFiles": {
+      "title": "Àwọn fáìlì ojú ìwé yìí kò ṣí",
+      "body": "Ó ṣeé ṣe kí Lumen ṣẹ̀ṣẹ̀ ṣe ìmúdójúìwọ̀n, tàbí kí ìsopọ̀ rẹ má dúró ṣinṣin. Gbìyànjú lẹ́ẹ̀kan sí i láti ṣí ojú ìwé tuntun. Ìlọsíwájú rẹ tí a fi pamọ́ wà láìléwu."
     }
   },
   "duration": {
     "minutes_other": "ìṣẹ́jú {{count}}",
     "hours_other": "wákàtí {{count}}",
     "hoursMinutes": "wákàtí {{hours}} ìṣẹ́jú {{minutes}}",
-    "minutesShort": "{{count}}ìṣ"
+    "minutesShort": "{{count}}ìṣ",
+    "minutes_one": "ìṣẹ́jú {{count}}",
+    "hours_one": "wákàtí {{count}}"
   },
   "titles": {
     "pattern": "{{page}} · Lumen",
@@ -420,10 +514,1400 @@
     "verify": "Ṣàyẹ̀wò ìwé-ẹ̀rí"
   },
   "lesson": {
-    "videoNotes": "Àwọn àkọsílẹ̀ ẹ̀kọ́",
+    "videoNotes": "Àkọsílẹ̀ ẹ̀kọ́",
     "generatedVideo": "Fídíò ẹ̀kọ́ tí AI ṣe · Gemini Notebook",
     "player": {
-      "pending": "Fídíò ń bọ̀ láìpẹ́ · {{minutes}}. O lè ka àwọn àkọsílẹ̀ ẹ̀kọ́ ní ìsàlẹ̀."
+      "pending": "Fídíò ń bọ̀ láìpẹ́ · {{minutes}}. O lè ka àkọsílẹ̀ ẹ̀kọ́ ní ìsàlẹ̀.",
+      "play": "Ṣeré",
+      "pause": "Dá dúró díẹ̀",
+      "progress": "Ìlọsíwájú ìṣeré",
+      "finished": "Ó ti parí. Fi àmì sí ẹ̀kọ́ pé ó parí nígbà tí o bá ṣetán.",
+      "audioNote": "Ohùn + àkọsílẹ̀ · {{minutes}} · {{size}} MB",
+      "switchAudio": "Gbọ́ ohùn nìkan · {{size}} MB",
+      "switchVideo": "Wo fídíò dípò bẹ́ẹ̀ · {{size}} MB",
+      "saving": "Ohùn nìkan fi {{size}} MB pamọ́ nínú ẹ̀kọ́ yìí.",
+      "videoLabel": "Ẹ̀kọ́ fídíò · {{minutes}} · {{size}} MB",
+      "liteHeld": "Ipò Lite: a kò ṣí fídíò · {{minutes}} · {{size}} MB",
+      "loadVideo": "Ṣí fídíò · {{size}} MB"
+    },
+    "close": "Pa ẹ̀kọ́ dé",
+    "position": "Ẹ̀kọ́ {{number}} nínú {{total}}",
+    "eyebrow": "Ọ̀sẹ̀ {{week}} · {{module}}",
+    "completed": "Ti parí",
+    "doneNote": "Ẹ̀kọ́ ti parí",
+    "transcript": "Àkọsílẹ̀ ọ̀rọ̀",
+    "quiz": {
+      "questionLabel": "Ìbéèrè {{number}} nínú {{total}}",
+      "score": "O dá {{score}} nínú {{total}} lóhùn dáadáa.",
+      "perfect": "Ó dára! Fi àmì pé ó parí láti tẹ̀síwájú.",
+      "keepGoing": "Ka àkọsílẹ̀ ní ìsàlẹ̀, kí o sì fi àmì pé ó parí tàbí tún gbìyànjú.",
+      "retry": "Tún gbìyànjú",
+      "answerAll_one": "Dáhùn ìbéèrè {{count}} sí i ná.",
+      "answerAll_other": "Dáhùn ìbéèrè {{count}} sí i ná.",
+      "correctAnswer": "Ìdáhùn tó tọ́",
+      "yourAnswer": "Ìdáhùn rẹ",
+      "meta_one": "Ìbéèrè {{count}} · bí ìṣẹ́jú {{minutes}} · o lè tún gbìyànjú",
+      "meta_other": "Ìbéèrè {{count}} · bí ìṣẹ́jú {{minutes}} · o lè tún gbìyànjú"
+    },
+    "actions": {
+      "check": "Ṣàyẹ̀wò ìdáhùn",
+      "complete": "Fi àmì pé ó parí",
+      "next": "Ẹ̀kọ́ tó kàn",
+      "previous": "Ti ṣáájú",
+      "finish": "Wo ohun tí o ti jèrè",
+      "previousAria": "Ẹ̀kọ́ ti ṣáájú"
+    },
+    "offline": {
+      "title": "A kò tíì gba ẹ̀kọ́ yìí sílẹ̀",
+      "body": "Sopọ̀ mọ́ íńtánẹ́ẹ̀tì láti ṣí i, tàbí yan ẹ̀kọ́ tí o ti fipamọ́."
+    },
+    "toast": {
+      "moduleDone": "Ọ̀sẹ̀ {{week}} ti parí! {{left}}"
+    },
+    "outline": {
+      "completed": "Ọ̀sẹ̀ {{done}} nínú {{total}} ti parí",
+      "title": "Ìlànà kọ́ọ̀sì",
+      "button": "Ìlànà"
+    },
+    "headerMobile": "{{course}} · {{position}}",
+    "headerDesktop": "{{course}} · Ọ̀sẹ̀ {{week}} · {{module}}",
+    "positionQuiz": "{{position}} · {{type}}",
+    "lessonsDone": "Ẹ̀kọ́ {{done}} nínú {{total}} ti parí",
+    "meta": "{{type}} · ìṣẹ́jú {{minutes}}",
+    "nextUp": "Tó kàn: {{title}} · ìṣẹ́jú {{minutes}}",
+    "weekDoneAfter": "Ọ̀sẹ̀ {{week}} yóò parí lẹ́yìn èyí",
+    "preview": {
+      "notice": "O ń wo ẹ̀kọ́ àkọ́kọ́ ti {{course}} lọ́fẹ̀ẹ́. Forúkọsílẹ̀ láti fi ìlọsíwájú pamọ́ kí o sì ṣí gbogbo ẹ̀kọ́.",
+      "hint": "Ṣé ó wù ọ́? Forúkọsílẹ̀ láti tẹ̀síwájú."
+    },
+    "loading": "Ń ṣí ẹ̀kọ́…",
+    "locked": {
+      "title": "Forúkọsílẹ̀ láti ṣí ẹ̀kọ́ yìí",
+      "body": "Tí o bá ṣẹ̀ṣẹ̀ forúkọsílẹ̀ láìsí íńtánẹ́ẹ̀tì, yóò ṣí nígbà tí ìforúkọsílẹ̀ rẹ bá bá sáfà mu."
+    },
+    "loadError": {
+      "title": "Ẹ̀kọ́ yìí kò ṣí",
+      "body": "Ìṣòro kan wáyé ní ọ̀dọ̀ wa. Tún gbìyànjú láìpẹ́."
+    },
+    "savedOnDevice": "A ṣí láti inú ẹ̀rọ yìí",
+    "capabilities": {
+      "offline": "Ó ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì",
+      "simulator": "Àfarawé ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì",
+      "internet": "Ó nílò íńtánẹ́ẹ̀tì: {{what}}",
+      "hardware": "Ohun èlò gidi (bí o bá fẹ́): {{what}}",
+      "label": "Ohun tí ẹ̀kọ́ yìí nílò"
+    },
+    "tabs": {
+      "label": "Àwọn apá ẹ̀kọ́",
+      "overview": "Àkótán",
+      "wiring": "Sísopọ̀ okun iná",
+      "code": "Kóòdù",
+      "specs": "Àlàyé ẹ̀rọ",
+      "practice": "Ìdánwò"
+    },
+    "exercise": {
+      "title": "Dán an wò fúnra rẹ",
+      "hint": "Fi ìtọ́nisọ́nà hàn",
+      "solution": "Fi ojútùú hàn"
+    },
+    "safety": "Ààbò:"
+  },
+  "studio": {
+    "pack": {
+      "gateTitle": "Kọ ọ́ ní ìgbésẹ̀ kọ̀ọ̀kan",
+      "gateBody": "Gba àkójọpọ̀ ìkọ̀wé ọwọ́ sílẹ̀ lẹ́ẹ̀kan láti kọ àti ṣàyẹ̀wò ìṣirò rẹ lórí ẹ̀rọ yìí. O lè máa tẹ̀wé nígbà gbogbo.",
+      "downloadPack": "Gba àkójọpọ̀ ìkọ̀wé ọwọ́ sílẹ̀",
+      "checking": "A ń ṣàyẹ̀wò àkójọpọ̀ ìkọ̀wé ọwọ́…",
+      "downloadingLabel": "A ń gba àkójọpọ̀ náà sílẹ̀…",
+      "preparing": "A ń pèsè ìkọ̀wé ọwọ́…",
+      "preparingBody": "Ìgbàsílẹ̀ ti parí. A ń ṣí olùkà ìkọ̀wé, a sì ń tún pátákó rẹ ṣe.",
+      "progress": "Ìgbàsílẹ̀ àkójọpọ̀ ìkọ̀wé ọwọ́",
+      "once": "{{size}} MB · Gbà á sílẹ̀ lẹ́ẹ̀kan, lò ó láìsí íńtánẹ́ẹ̀tì",
+      "keepTyping": "Máa tẹ̀wé dípò rẹ̀",
+      "onDevice": "Ẹ̀rọ rẹ ló ń ka ìkọ̀wé. Ó ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì.",
+      "offline": "Sopọ̀ mọ́ íńtánẹ́ẹ̀tì láti gba àkójọpọ̀ náà sílẹ̀. O lè máa tẹ̀wé àti ṣàyẹ̀wò ìṣirò rẹ láìsí íńtánẹ́ẹ̀tì.",
+      "retry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+      "failed": "A kò lè gba àkójọpọ̀ ìkọ̀wé ọwọ́ sílẹ̀ tàbí ṣí i. O lè gbìyànjú lẹ́ẹ̀kan sí i.",
+      "ready": "Àkójọpọ̀ ìkọ̀wé ọwọ́ ti ṣetán. Ẹ̀rọ yìí ń ka ìkọ̀wé rẹ, àní láìsí íńtánẹ́ẹ̀tì.",
+      "remove": "Yọ ọ́ kúrò",
+      "downloading": "A ń gba àkójọpọ̀ ìkọ̀wé ọwọ́ sílẹ̀: {{done}} nínú {{total}} MB",
+      "offer": "Gbà àkójọpọ̀ ìkọ̀wé ọwọ́ sílẹ̀ láti ka algebra àti calculus (fraction, power, root, integral, limit) lórí ẹ̀rọ yìí, kódà láìsí íńtánẹ́ẹ̀tì.",
+      "download": "Gbà sílẹ̀ ({{size}} MB)",
+      "downloadPlain": "Gbà sílẹ̀"
+    },
+    "title": "Ilé Ìkẹ́kọ̀ọ́ Aláàyè",
+    "subtitle": "Ṣe ìṣirò ní ìgbésẹ̀ kan fún ìlà kọ̀ọ̀kan. Lumen ń ṣàyẹ̀wò gbogbo ìgbésẹ̀ lórí ẹ̀rọ rẹ, ó sì yí àṣìṣe àkọ́kọ́ ká.",
+    "pick": "Yan ìṣòro",
+    "task": {
+      "solve": "Yanjú {{expr}}",
+      "simplify": "Mú {{expr}} rọrùn"
+    },
+    "offlineNote": "Àyẹ̀wò ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì.",
+    "modeLabel": "Bí o ṣe ń kọ ìṣirò rẹ",
+    "modes": {
+      "type": "Tẹ̀wé",
+      "write": "Kọ pẹ̀lú ọwọ́"
+    },
+    "rows": "Ìṣirò rẹ, ìgbésẹ̀ kan fún ìlà kọ̀ọ̀kan",
+    "rowLabel": "Ìgbésẹ̀ {{n}}",
+    "stepOk": "Ìgbésẹ̀ tọ́",
+    "stepWrong": "Àṣìṣe wà nínú ìgbésẹ̀",
+    "addRow": "Fi ìlà kún un",
+    "tools": "Àwọn irinṣẹ́ pátákó",
+    "pen": "Kálámù",
+    "eraser": "Ìparẹ́",
+    "clear": "Pa pátákó rẹ́",
+    "boardLabel": "Pátákó: kọ ìgbésẹ̀ kọ̀ọ̀kan sí ìlà tirẹ̀, ní ibikíbi lórí pátákó",
+    "read": "Ka ìkọ̀wé ọwọ́ mi",
+    "readNote": "Ó fi àwòrán pátákó kan ránṣẹ́ sí AI nígbà tí o tẹ̀ ẹ́. Kò sí ohun tí a ń rán nígbà tí o ń kọ.",
+    "aiOff": "A kò tan kíkà ìkọ̀wé ọwọ́ fún ojúlé yìí. Tẹ àwọn ìgbésẹ̀ rẹ láti ṣàyẹ̀wò wọn.",
+    "readOffline": "Kíkà ìkọ̀wé ọwọ́ nílò íńtánẹ́ẹ̀tì. Tẹ ìgbésẹ̀ rẹ nígbà tí kò sí íńtánẹ́ẹ̀tì: àyẹ̀wò ṣì ṣiṣẹ́.",
+    "readDone": "A ti ka pátákó rẹ. Ṣàyẹ̀wò pé gbogbo ìlà jẹ́ ohun tí o fẹ́, kí o tẹ Ṣàyẹ̀wò ìṣirò mi.",
+    "readFailed": "A kò lè ka pátákó. Gbìyànjú láti kọ tóbi sí i, tàbí tẹ àwọn ìgbésẹ̀.",
+    "writeThenRead": "Kọ ìgbésẹ̀ kan fún ìlà kọ̀ọ̀kan ní ibikíbi lórí pátákó, kí o tẹ Fi ránṣẹ́. O lè ṣàtúnṣe ìlà tí a kà ní àṣìṣe lẹ́yìn náà.",
+    "check": "Ṣàyẹ̀wò ìṣirò mi",
+    "hint": "Ìtọ́nisọ́nà",
+    "aiHint": "Béèrè ìtọ́nisọ́nà lọ́wọ́ AI",
+    "aiFallback": "Ìtọ́nisọ́nà AI kò ṣí, èyí ni ìtọ́nisọ́nà inú Lumen.",
+    "hintLocal": "Ìtọ́nisọ́nà {{level}} nínú 3",
+    "hintAi": "Ìtọ́nisọ́nà AI {{level}} nínú 3",
+    "result": {
+      "solved": "Gbogbo ìgbésẹ̀ tọ́, ìṣòro náà sì ti parí.",
+      "answer": "Ìdáhùn: x = {{answer}}",
+      "firstError": "Ìlà {{n}} ni ìgbésẹ̀ àkọ́kọ́ tí kò tọ́",
+      "unfinished": "Gbogbo ìgbésẹ̀ títí di báyìí tọ́. Tẹ̀síwájú sí ìdáhùn ìkẹyìn.",
+      "empty": "Kọ ó kéré tán ìgbésẹ̀ kan, kí o sì ṣàyẹ̀wò."
+    },
+    "hints": {
+      "none": "Gbogbo rẹ̀ tọ́. Dán ìṣòro tó kàn wò.",
+      "unfinished": {
+        "solve": "Jẹ́ kí x dá wà: ìlà ìkẹyìn gbọ́dọ̀ jẹ́ x = nọ́ńbà kan.",
+        "simplify": "Ṣí akọmọ kí o sì kó àwọn term tó jọra jọ títí kò fi sí ohun mìíràn láti papọ̀."
+      },
+      "level1": "Wo ìlà {{n}} dáadáa. Ṣé ó dọ́gba pẹ̀lú ìlà tó wà lókè rẹ̀?",
+      "level3": "Ìlà {{n}} ni ó yí padà. {{check}}",
+      "substitute": "Fi ìdáhùn ìlà 1 sínú ìlà {{n}}: ẹgbẹ́ méjèèjì gbọ́dọ̀ ṣì dọ́gba.",
+      "tryNumber": "Dán x = 2 wò nínú ìlà tó wà lókè àti ìlà yìí: nọ́ńbà kan náà ló yẹ kí o rí.",
+      "kind": {
+        "syntax": "A kò lè ka ìlà yìí bí ìṣirò. Ṣàyẹ̀wò nọ́ńbà tàbí àmì tó sọnù.",
+        "not_equation": "Nínú ìṣòro ìyanjú, gbogbo ìlà nílò àmì =.",
+        "sign_error": "Àmì kan yí padà ní àṣìṣe. Nígbà tí term bá kọjá sí apá kejì, + di −, − sì di +.",
+        "one_side_only": "A sọ tàbí pín ní apá kan ṣoṣo. Ohun tí o bá ṣe sí apá kan, ṣe é sí èkejì.",
+        "not_equivalent": "Ìlà yìí kò dọ́gba pẹ̀lú èyí tó ṣáájú. Tún ìgbésẹ̀ náà ṣe díẹ̀díẹ̀.",
+        "unsupported": "Ilé yìí ń ṣàyẹ̀wò idọ́gba alálà kan. Jẹ́ kí agbára x jẹ́ 1."
+      }
+    },
+    "privacy": "Ìṣirò rẹ wà lórí ẹ̀rọ yìí àti nínú àkọọ́lẹ̀ rẹ. A rán án sí AI nígbà tí o tẹ bọ́tìnì AI nìkan.",
+    "submit": "Fi ránṣẹ́",
+    "submitNote": "A ń ka ìkọ̀wé rẹ lórí ẹ̀rọ yìí bí o ṣe ń kọ. Fi ránṣẹ́ ń ṣàyẹ̀wò rẹ̀; a fi àwòrán kan ránṣẹ́ sí AI tí kíkà kò bá dájú nìkan.",
+    "submitNoteOffline": "A ń ka ìkọ̀wé rẹ lórí ẹ̀rọ yìí bí o ṣe ń kọ, kódà láìsí íńtánẹ́ẹ̀tì. Fi ránṣẹ́ ń ṣàyẹ̀wò rẹ̀.",
+    "liveReading": "A kà á lórí ẹ̀rọ yìí",
+    "liveEmpty": "Bẹ̀rẹ̀ sí kọ: gbogbo ìlà yóò hàn níbí bí ọ̀rọ̀.",
+    "readFailedLocal": "AI kò lè ka pátákó, nítorí náà a lo kíkà ẹ̀rọ yìí láti ṣàyẹ̀wò ìṣirò rẹ. Ṣàtúnṣe ìlà tí a kà ní àṣìṣe ní ìsàlẹ̀.",
+    "readUnsureOffline": "Àwọn àmì kan ṣòro láti kà (a sàmì sí wọn). Ṣàyẹ̀wò àwọn ìlà ní ìsàlẹ̀, kí o ṣàtúnṣe bí ó bá yẹ.",
+    "board": {
+      "howTo": "Kọ ní ibikíbi bí lórí bébà: a ń ka nọ́ńbà ìlà ní ìtòlẹ́sẹẹsẹ tí o bẹ̀rẹ̀ wọn, bẹ́ẹ̀ ni a sì kà àti ṣàyẹ̀wò wọn. O lè ní ọ̀pọ̀ ìbéèrè lórí ojú kan. Ìka kan, máùsì tàbí kálámù ń kọ; ìka méjì ń gbé àti sún.",
+      "hand": "Gbé pátákó",
+      "undo": "Dá ìgbésẹ̀ padà",
+      "zoomIn": "Sún mọ́",
+      "zoomOut": "Sún sẹ́yìn",
+      "resetZoom": "Padà sí 100%",
+      "zoomLevel": "{{pct}}%",
+      "fit": "Fi gbogbo ìṣirò mi hàn",
+      "fullscreen": "Gbogbo ojú ìbòjú",
+      "exitFullscreen": "Kúrò ní gbogbo ojú ìbòjú"
+    }
+  },
+  "app": {
+    "documentTitle": "Lumen: kọ́ ohunkóhun, kódà lórí 3G",
+    "name": "Lumen"
+  },
+  "learning": {
+    "tabs": {
+      "inProgress": "Ìkẹ́kọ̀ọ́ ń lọ",
+      "completed": "Ti parí",
+      "downloads": "A ti gbà sílẹ̀"
+    }
+  },
+  "labs": {
+    "title": "Àwọn yàrá ìdánwò",
+    "subtitle": "Kọ́ nípa ṣíṣe: àwọn kan ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì, àwọn mìíràn nílò rẹ̀ fún ìrànlọ́wọ́ AI.",
+    "open": "Ṣí",
+    "comingSoon": "Ó ń bọ̀ láìpẹ́",
+    "offline": "Ó ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì",
+    "needsInternet": "Ó nílò íńtánẹ́ẹ̀tì",
+    "studio": {
+      "title": "Ilé Ìkẹ́kọ̀ọ́ Aláàyè",
+      "body": "Yanjú ìṣirò ní ìgbésẹ̀ kọ̀ọ̀kan. A ṣàyẹ̀wò gbogbo ìgbésẹ̀ lórí ẹ̀rọ rẹ."
+    },
+    "worlds": {
+      "title": "Àwọn Ayé Ìkẹ́kọ̀ọ́",
+      "body": "Ṣe ìpinnu nínú iṣẹ́ àfarawé. Ayé àkọ́kọ́: pèsè iná oòrùn fún ilé ìwòsàn ìgbèríko."
+    },
+    "teach": {
+      "title": "Kọ́ Ohun Tí O Kọ́",
+      "body": "Ṣàlàyé kókó kan fún akẹ́kọ̀ọ́ AI. Yóò rí ibi tí òye rẹ kò tíì pé."
+    },
+    "paths": {
+      "title": "Àwọn ọ̀nà ìkẹ́kọ̀ọ́",
+      "body": "Sọ ète rẹ fún Lumen kí o gba ètò ní ìgbésẹ̀ kọ̀ọ̀kan láti inú àwọn kọ́ọ̀sì Lumen."
+    },
+    "memory": {
+      "title": "Àkọsílẹ̀ ìkẹ́kọ̀ọ́ rẹ",
+      "body": "Wo ohun tí Lumen ti mọ̀ nípa agbára rẹ àti àṣìṣe tí o ń tún ṣe."
+    },
+    "groups": {
+      "title": "Àwọn ẹgbẹ́ ìkẹ́kọ̀ọ́",
+      "body": "Kọ́ pẹ̀lú àwọn ọmọ kíláàsì rẹ, pín àkọsílẹ̀, kí ẹ sì máa fún ara yín níṣìírí."
+    },
+    "arduino": {
+      "title": "Ẹ̀rọ àfarawé Arduino",
+      "body": "Kọ sketch kí o sì wo bí pátákó àfarawé ṣe ń dáhùn nínú kọ́ọ̀sì Arduino."
+    },
+    "learnMore": "Kọ́ sí i",
+    "cloud": {
+      "offlineTitle": "O kò sí lórí íńtánẹ́ẹ̀tì",
+      "offlineBody": "Ẹ̀yà yìí ń lo AI lórí sáfà Lumen, nítorí náà ó nílò íńtánẹ́ẹ̀tì. Gbogbo ohun tí o ti gbà sílẹ̀ ṣì ṣiṣẹ́.",
+      "noAiTitle": "A kò tíì tan ìrànlọ́wọ́ AI",
+      "noAiBody": "A kò tíì ṣètò iṣẹ́ AI Lumen lórí sáfà yìí, nítorí náà kò lè dáhùn báyìí.",
+      "failed": "Nǹkan kan lọ ní àṣìṣe. Jọ̀wọ́ tún gbìyànjú.",
+      "limit": "O ti dé ààlà AI òní. Yóò tún bẹ̀rẹ̀ lọ́la."
+    }
+  },
+  "sim": {
+    "title": "Ẹ̀rọ àfarawé (ó ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì)",
+    "run": "Ṣiṣẹ́",
+    "stop": "Dá dúró",
+    "reset": "Dá kóòdù padà",
+    "codeLabel": "Kóòdù sketch (o lè ṣàtúnṣe rẹ̀)",
+    "errorLine": "Ìlà {{line}}: {{message}}",
+    "board": "Pátákó àfarawé",
+    "ledPin": "LED · pin {{pin}}",
+    "on": "Ó tàn, ìmọ́lẹ̀ {{percent}}%",
+    "off": "Ó kú",
+    "rgb": "RGB LED",
+    "rgbValue": "Àwọ̀: pupa {{r}}, ewé {{g}}, búlúù {{b}}",
+    "buttonPin": "Bọ́tìnì · pin {{pin}}",
+    "hold": "Tẹ̀ mọ́lẹ̀",
+    "pot": "Ìdarí yíyí",
+    "distance": "Ìjìnnà",
+    "cm": "cm",
+    "sliderLabel": "{{label}}: {{value}} {{unit}}",
+    "hz": "{{hz}} Hz",
+    "silent": "Kò sí ohùn",
+    "buzzer": "Ẹ̀rọ ìró",
+    "servo": "Servo · {{angle}}°",
+    "lcd": "LCD 16×2",
+    "serial": "Atẹ̀lé Serial",
+    "serialEmpty": "A kò tíì tẹ ohunkóhun jáde. Tẹ Ṣiṣẹ́.",
+    "note": "Ẹ̀rọ àfarawé ń ṣiṣẹ́ lórí ẹ̀rọ rẹ láìsí íńtánẹ́ẹ̀tì. Àkókò àti iná pátákó gidi lè yàtọ̀: dán án wò lórí ohun èlò gidi kí o tó gbẹ́kẹ̀ lé àyíká iná."
+  },
+  "courseDetails": {
+    "back": "Padà sí èsì",
+    "fee": "Owó kọ́ọ̀sì",
+    "lessons_one": "Ẹ̀kọ́ {{count}}",
+    "lessons_other": "Ẹ̀kọ́ {{count}}",
+    "objectives": "Ohun tí wàá kọ́",
+    "content": "Àkóónú kọ́ọ̀sì",
+    "contentSummary": "{{weeks}} · {{lessons}} · {{duration}}",
+    "instructor": "Olùkọ́ rẹ",
+    "reviews": {
+      "title": "Ohun tí àwọn akẹ́kọ̀ọ́ sọ",
+      "basedOn_one": "lórí àyẹ̀wò {{formatted}}",
+      "basedOn_other": "lórí àyẹ̀wò {{formatted}}",
+      "stars_one": "Ìràwọ̀ {{count}} nínú 5",
+      "stars_other": "Ìràwọ̀ {{count}} nínú 5",
+      "quote": "“{{text}}”",
+      "byline": "{{author}} · {{date}}"
+    },
+    "enrolCardLabel": "Forúkọsílẹ̀ fún kọ́ọ̀sì yìí",
+    "yourProgress": "Ìlọsíwájú rẹ",
+    "cta": {
+      "enrol": "Forúkọsílẹ̀ báyìí",
+      "enrolFree": "Forúkọsílẹ̀ lọ́fẹ̀ẹ́",
+      "continue": "Tẹ̀síwájú ìkẹ́kọ̀ọ́",
+      "certificate": "Wo ìwé-ẹ̀rí rẹ"
+    },
+    "included": {
+      "title": "Ohun tí wàá rí gbà",
+      "lessons_one": "Ẹ̀kọ́ {{count}} · {{duration}}",
+      "lessons_other": "Ẹ̀kọ́ {{count}} · {{duration}}",
+      "pace_one": "Ọ̀sẹ̀ {{count}}, ní ìwọ̀n ara rẹ",
+      "pace_other": "Ọ̀sẹ̀ {{count}}, ní ìwọ̀n ara rẹ",
+      "offline": "Gbà àwọn ẹ̀kọ́ sílẹ̀ láti kọ́ láìsí íńtánẹ́ẹ̀tì",
+      "certificate": "Ìwé-ẹ̀rí láti pín lórí WhatsApp àti LinkedIn"
+    },
+    "notFound": {
+      "title": "A kò rí kọ́ọ̀sì yẹn",
+      "body": "Ó lè ti yí ibi padà, tàbí àsopọ̀ kò tọ́. Gbìyànjú láti wá a.",
+      "action": "Ṣàwárí àwọn kọ́ọ̀sì"
+    },
+    "freeForever": "kò sí owó láti san, láéláé",
+    "noPaymentStep": "kò sí ìgbésẹ̀ ìsanwó",
+    "freeNote": "Kò sí ìgbésẹ̀ ìsanwó. O lè bẹ̀rẹ̀ ẹ̀kọ́ 1 lẹ́sẹ̀kẹsẹ̀.",
+    "paidNote": "Wàá yan ọ̀nà ìsanwó ní ìgbésẹ̀ tó kàn. Kò sí àfikún owó.",
+    "instalmentsShort": "tàbí 3 × {{amount}} · kò sí àfikún owó",
+    "weeksHours": "{{weeks}} · {{hours}}",
+    "hours_one": "Wákàtí {{count}}",
+    "hours_other": "Wákàtí {{count}}",
+    "ratingLine_one": "★ {{rating}} (àyẹ̀wò {{formatted}})",
+    "ratingLine_other": "★ {{rating}} (àyẹ̀wò {{formatted}})"
+  },
+  "bench": {
+    "stageLabel": "Tábìlì iṣẹ́ 3D fún {{title}}",
+    "hint": "Fà láti yí · Shift/fà lọ́tùn tàbí WASD láti gbé · Yí kẹ̀kẹ́ láti sún · R / F láti tẹ̀",
+    "hintTouch": "Ìka kan ń yí tábìlì · ìka méjì ń sún àti gbé e",
+    "interactHint": "Tẹ àwọn ẹ̀yà láti lò wọ́n: di bọ́tìnì mú, fà ìdarí yíyí.",
+    "view": {
+      "toolbar": "Ìdarí ìwòye",
+      "left": "Yí sí òsì (Q)",
+      "right": "Yí sí ọ̀tún (E)",
+      "zoomIn": "Sún mọ́",
+      "zoomOut": "Sún sẹ́yìn",
+      "reset": "Dá ìwòye padà",
+      "flow": "Fi ìṣàn iná hàn",
+      "schematic": "Fi àwòrán àyíká iná hàn",
+      "labels": "Fi àmì hàn",
+      "tiltUp": "Tẹ̀ sókè (R)",
+      "tiltDown": "Tẹ̀ sísàlẹ̀ (F)",
+      "full": "Gbogbo ojú ìbòjú",
+      "exitFull": "Kúrò ní gbogbo ojú ìbòjú"
+    },
+    "schematic": "Àwòrán àyíká iná",
+    "closeSchematic": "Pa àwòrán àyíká iná dé",
+    "inputs": "Àwọn ìwọlé",
+    "outputs": "Àwọn ìjáde pátákó",
+    "ledState": "LED pin {{pin}}: {{state}}",
+    "lcdState": "LCD: {{text}}",
+    "lcdOff": "LCD: ó kú",
+    "flowNote": "A fi ìṣàn iná hàn nígbà tí sketch ń ṣiṣẹ́: àwọn àmì ń rìn lórí okun tó ń gbé iná.",
+    "codeNote": "Ṣàtúnṣe kí o sì ṣiṣẹ́ sketch yìí nínú “Dán an wò fúnra rẹ” ní ìsàlẹ̀ tábìlì.",
+    "info": "Ìtọ́sọ́nà ẹ̀kọ́",
+    "try": {
+      "title": "Dán an wò fúnra rẹ",
+      "run": "Ṣiṣẹ́",
+      "stop": "Dá dúró",
+      "reset": "Dá kóòdù padà",
+      "copy": "Da kóòdù kọ",
+      "copied": "A ti dà á kọ",
+      "expand": "Fẹ olóòtú sí i",
+      "collapse": "Dín olóòtú kù",
+      "codeLabel": "Kóòdù sketch (o lè ṣàtúnṣe rẹ̀)",
+      "serial": "Atẹ̀lé Serial",
+      "clear": "Pa rẹ́",
+      "empty": "A kò tíì tẹ ohunkóhun jáde.",
+      "ready": "Ó ti ṣetán. Tẹ Ṣiṣẹ́ láti bẹ̀rẹ̀ sketch.",
+      "running": "Ń ṣiṣẹ́ · ìṣẹ́jú àáyá {{seconds}} ti àkókò sketch",
+      "stopped": "A ti dá a dúró",
+      "failed": "A dá a dúró: tún àṣìṣe ṣe kí o tún ṣiṣẹ́ rẹ̀",
+      "offline": "Ó ń ṣiṣẹ́ lórí ẹ̀rọ rẹ. Kò nílò íńtánẹ́ẹ̀tì."
+    },
+    "lessons": {
+      "title": "Àwọn ẹ̀kọ́",
+      "progress": "{{done}} nínú {{total}} ti parí",
+      "number": "Ẹ̀kọ́ {{number}}",
+      "done": "Ti parí",
+      "current": "O wà níbí",
+      "label": "Àwọn ẹ̀kọ́ inú kọ́ọ̀sì yìí"
+    },
+    "callouts": {
+      "usb": {
+        "title": "Ibùdó USB",
+        "body": "Iná àti sketch tuntun ń dé síbí láti kọ̀ǹpútà rẹ."
+      },
+      "mcu": {
+        "title": "Microcontroller",
+        "body": "Chípù tó ń ṣiṣẹ́ sketch rẹ: setup() lẹ́ẹ̀kan, lẹ́yìn náà loop() títí láé."
+      },
+      "digital": {
+        "title": "Àwọn pin díjítà 0–13",
+        "body": "Pin kọ̀ọ̀kan jẹ́ ON (5 V) tàbí OFF (0 V). Pin tí a sàmì ~ tún lè dín ìmọ́lẹ̀ kù."
+      },
+      "jack": {
+        "title": "Ibùdó iná",
+        "body": "7–12 V láti bátírì tàbí adáptà nígbà tí USB kò sí níbẹ̀."
+      },
+      "power": {
+        "title": "Àwọn pin iná",
+        "body": "5V, 3.3V àti GND ń fún àwọn ẹ̀yà breadboard ní iná."
+      },
+      "analog": {
+        "title": "Àwọn pin analog A0–A5",
+        "body": "Ka foliteji bí nọ́ńbà láti 0 sí 1023."
+      },
+      "reset": {
+        "title": "Bọ́tìnì ìbẹ̀rẹ̀ tuntun",
+        "body": "Ó ń tún sketch rẹ bẹ̀rẹ̀ láti òkè."
+      },
+      "builtin": {
+        "title": "LED inú pátákó",
+        "body": "A sàmì L sí i. Ó so mọ́ pin 13 lórí pátákó fúnra rẹ̀."
+      },
+      "pin": {
+        "title": "Pin {{pin}}",
+        "body": "Sketch rẹ ń darí pin yìí. Okun gbé e lọ sí breadboard."
+      },
+      "gnd": {
+        "title": "Ọ̀nà GND",
+        "body": "Gbogbo àyíká iná padà síbí. Okun dúdú ni ground."
+      },
+      "led": {
+        "title": "LED lórí pin {{pin}}",
+        "body": "Ẹsẹ̀ gígùn (+) sí pin, ẹsẹ̀ kúkúrú (−) sí GND."
+      },
+      "resistor": {
+        "title": "Resistor {{ohms}}",
+        "body": "Ó ń dín ìṣàn iná kù kí ẹ̀yà má bàjẹ́."
+      },
+      "rgb": {
+        "title": "RGB LED",
+        "body": "LED mẹ́ta nínú ọ̀kan: pupa lórí {{r}}, ewé lórí {{g}}, búlúù lórí {{b}}."
+      },
+      "button": {
+        "title": "Bọ́tìnì lórí pin {{pin}}",
+        "body": "Tẹ̀ mọ́lẹ̀: pin ka LOW nígbà tí o tẹ̀ ẹ́."
+      },
+      "pot": {
+        "title": "Ìdarí yíyí lórí {{pin}}",
+        "body": "Fà á sí ẹ̀gbẹ́ láti yí i. Ẹsẹ̀ àárín lọ sí {{pin}}."
+      },
+      "ldr": {
+        "title": "Ẹ̀rọ amú ìmọ́lẹ̀ lórí {{pin}}",
+        "body": "Ìmọ́lẹ̀ tó pọ̀ ń fúnni ní nọ́ńbà tó ga. Yí i pẹ̀lú ìdarí fífà."
+      },
+      "tmp36": {
+        "title": "Ẹ̀rọ amú ìwọ̀n ooru lórí {{pin}}",
+        "body": "Ẹ̀gbẹ́ pẹlẹbẹ sí ọ: 5 V, àmì, GND."
+      },
+      "soil": {
+        "title": "Ẹ̀rọ amú ọ̀rinrin ilẹ̀ lórí {{pin}}",
+        "body": "Ó ń fúnni ní ìwọ̀n tó ń yí gẹ́gẹ́ bí ọ̀rinrin ilẹ̀."
+      },
+      "ultrasonic": {
+        "title": "Ẹ̀rọ amú ìjìnnà",
+        "body": "Trig lórí pin {{trig}}, Echo lórí pin {{echo}}. Fà bulọ́ọ̀kù ọsàn láti gbé ohun náà."
+      },
+      "lcd": {
+        "title": "LCD 16×2",
+        "body": "Ìbòjú I2C: SDA sí A4, SCL sí A5."
+      },
+      "buzzer": {
+        "title": "Ẹ̀rọ ìró lórí pin {{pin}}",
+        "body": "tone() ń mú un dún. Ó ń tàn nígbà tí ó ń dún."
+      },
+      "servo": {
+        "title": "Servo lórí pin {{pin}}",
+        "body": "Ó yí apá rẹ̀ sí igun tí o kọ, 0–180°."
+      },
+      "unplugged": {
+        "title": "A ti yọ ọ́",
+        "body": "Okun yìí kò sí nínú pátákó, nítorí náà pátákó kò lè dé ẹ̀yà yìí."
+      }
+    },
+    "parts": {
+      "title": "Àwọn ẹ̀yà rẹ",
+      "note": "Yí ohun tó wà lórí tábìlì kí o wo ohun tó ṣẹlẹ̀: yọ okun, gbé ẹ̀yà sí pin mìíràn, tàbí fi ẹ̀yà tuntun kún un. Sketch rẹ ṣì ń ṣiṣẹ́ pẹ̀lú àyíká tuntun.",
+      "reset": "Padà sí àwọn ẹ̀yà ẹ̀kọ́",
+      "empty": "Tábìlì ṣófo. Fi ẹ̀yà kún un ní ìsàlẹ̀.",
+      "add": "Fi ẹ̀yà kún un",
+      "noRoom": "Kò sí àyè: breadboard tàbí pin tí ó nílò ti kún, tàbí irú rẹ̀ ti wà.",
+      "pin": "Pin",
+      "colour": "Àwọ̀",
+      "trig": "Trig",
+      "echo": "Echo",
+      "lcdPins": "SDA A4 · SCL A5",
+      "plugged": "A ti so ó",
+      "unplugged": "A ti yọ ọ́",
+      "remove": "Yọ {{part}}",
+      "celsius": "°C",
+      "floating": "{{label}}: a ti yọ ọ́, nítorí náà pin ń ka ìdàrúdàpọ̀ lásán",
+      "kinds": {
+        "led": "LED",
+        "rgb": "RGB LED",
+        "button": "Bọ́tìnì títẹ̀",
+        "pot": "Ìdarí yíyí (potentiometer)",
+        "light": "Ẹ̀rọ amú ìmọ́lẹ̀",
+        "temp": "Ẹ̀rọ amú ìwọ̀n ooru",
+        "soil": "Ẹ̀rọ amú ọ̀rinrin ilẹ̀",
+        "buzzer": "Ẹ̀rọ ìró",
+        "servo": "Mọ́tò servo",
+        "ultrasonic": "Ẹ̀rọ amú ìjìnnà",
+        "lcd": "Ìbòjú LCD"
+      },
+      "colours": {
+        "red": "Pupa",
+        "yellow": "Yẹ́lò",
+        "green": "Ewé",
+        "blue": "Búlúù",
+        "white": "Funfun"
+      }
+    }
+  },
+  "teach": {
+    "title": "Kọ́ Ohun Tí O Kọ́",
+    "subtitle": "Ṣàlàyé kókó kan ní ọ̀rọ̀ ara rẹ fún akẹ́kọ̀ọ́ AI. Kíkọ́ ẹlòmíràn ń ràn ọ́ lọ́wọ́ láti mọ ohun tí o lóye gan-an.",
+    "concept": "Kókó tí wàá kọ́ni",
+    "conceptHint": "Fún àpẹẹrẹ: òfin Ohm, tàbí ohun tí function jẹ́",
+    "course": "Kọ́ọ̀sì tó jọra (bí o bá fẹ́)",
+    "noCourse": "Kò sí kọ́ọ̀sì",
+    "explain": "Ṣàlàyé fún akẹ́kọ̀ọ́",
+    "reply": "Ìdáhùn rẹ",
+    "send": "Ránṣẹ́",
+    "newTopic": "Kókó tuntun",
+    "conversation": "Ìjíròrò",
+    "studentLabel": "Akẹ́kọ̀ọ́ AI",
+    "assessment": "Bí o ṣe ṣàlàyé dáadáa",
+    "understanding": "Òye tí o fi hàn: {{n}}%",
+    "correct": "Ohun tí o ṣe dáadáa",
+    "gaps": "Ohun tí o máa tún wò",
+    "aiNote": "AI ló kọ àyẹ̀wò yìí, ó sì lè ṣàṣìṣe. A fipamọ́ rẹ̀ sínú àkọsílẹ̀ ìkẹ́kọ̀ọ́ rẹ."
+  },
+  "paths": {
+    "title": "Àwọn ọ̀nà ìkẹ́kọ̀ọ́",
+    "subtitle": "Sọ ohun tí o fẹ́ ṣe fún Lumen. Wàá gba ètò létòlétò láti inú kọ́ọ̀sì Lumen.",
+    "goal": "Ète rẹ",
+    "goalHint": "Fún àpẹẹrẹ: Mo fẹ́ kọ́ ẹ̀rọ amú àmì tó ń lo iná oòrùn pẹ̀lú Arduino",
+    "create": "Ṣẹ̀dá ọ̀nà mi",
+    "offline": "Ṣíṣẹ̀dá ọ̀nà nílò íńtánẹ́ẹ̀tì. Àwọn ọ̀nà tí o fipamọ́ yóò hàn nígbà tí o bá padà sórí íńtánẹ́ẹ̀tì.",
+    "rulesNote": "A kò tan AI, nítorí náà Lumen yóò fi ọ̀rọ̀ àwárí so ète rẹ mọ́ kọ́ọ̀sì.",
+    "sourceAi": "A ṣètò pẹ̀lú AI, a sì so mọ́ kọ́ọ̀sì Lumen gidi",
+    "sourceRules": "A fi ọ̀rọ̀ àwárí so mọ́ kọ́ọ̀sì Lumen",
+    "supplement": "Àfikún: kì í ṣe kọ́ọ̀sì Lumen",
+    "delete": "Pa rẹ́",
+    "none": "O kò tíì ṣẹ̀dá ọ̀nà kankan.",
+    "status": {
+      "todo": "A kò tíì bẹ̀rẹ̀",
+      "inProgress": "Ó ń lọ lọ́wọ́",
+      "done": "Ti parí"
+    },
+    "step": "{{n}}."
+  },
+  "memory": {
+    "title": "Àkọsílẹ̀ ìkẹ́kọ̀ọ́ rẹ",
+    "subtitle": "Ohun tí Lumen ti mọ̀ láti inú ìdánwò, ẹ̀kọ́ àti àdánwò rẹ. Ìwọ nìkan ló lè rí i.",
+    "privacyTitle": "Ìwọ ló ń darí",
+    "privacyBody": "Lumen ń lo àkótán yìí láti mú ìrànlọ́wọ́ AI bá ọ mu. Kò ní àkọsílẹ̀ rẹ, orúkọ tàbí ímeèlì.",
+    "personalisationOff": "A ti pa AI tí a ṣètò fún ọ, nítorí náà ìrànlọ́wọ́ AI kò lo àkọsílẹ̀ yìí.",
+    "settingsLink": "Yí padà nínú ètò",
+    "offlineTitle": "Sopọ̀ láti rí àkọsílẹ̀ rẹ",
+    "offlineBody": "Àkọsílẹ̀ ìkẹ́kọ̀ọ́ rẹ wà lórí sáfà Lumen. A fipamọ́ ìdánwò tí o ṣe láìsí íńtánẹ́ẹ̀tì, a ó sì fi kún un nígbà tí o tún sopọ̀.",
+    "emptyTitle": "Kò sí nǹkan níbí síbẹ̀",
+    "emptyBody": "Ṣe ìdánwò, parí ẹ̀kọ́ tàbí ṣe ìṣirò nínú Ilé Ìkẹ́kọ̀ọ́ kí àkọsílẹ̀ rẹ bẹ̀rẹ̀ sí kún.",
+    "mastery": "Ọgbọ́n",
+    "patterns": "Àwọn ìṣe tí Lumen kíyè sí",
+    "evidence_one": "Lórí ẹ̀rí {{count}}",
+    "evidence_other": "Lórí ẹ̀rí {{count}}",
+    "times_one": "Ìgbà {{count}}",
+    "times_other": "Ìgbà {{count}}",
+    "kind": {
+      "misconception": "A rí àṣìṣe",
+      "strength": "Agbára"
+    },
+    "skill": {
+      "world": "Ilé ìwòsàn iná oòrùn: {{skill}}"
+    },
+    "clear": "Pa àkọsílẹ̀ ìkẹ́kọ̀ọ́ mi rẹ́",
+    "confirmClear": "Èyí pa ọgbọ́n àti àkọsílẹ̀ ìṣe rẹ rẹ́. Kọ́ọ̀sì àti ìlọsíwájú rẹ yóò ṣì wà.",
+    "clearYes": "Bẹ́ẹ̀ni, pa á rẹ́",
+    "percent": "{{n}}%"
+  },
+  "groups": {
+    "title": "Àwọn ẹgbẹ́ ìkẹ́kọ̀ọ́",
+    "body": "Àwọn ẹgbẹ́ ìkẹ́kọ̀ọ́ ń bọ̀ láìpẹ́. Wàá lè kọ́ pẹ̀lú àwọn ọmọ kíláàsì, pín àkọsílẹ̀, kí ẹ sì fún ara yín níṣìírí.",
+    "back": "Padà sí àwọn yàrá ìdánwò"
+  },
+  "notes": {
+    "title": "Àkọsílẹ̀ mi",
+    "label": "Fi àkọsílẹ̀ kún un",
+    "editLabel": "Ṣàtúnṣe àkọsílẹ̀",
+    "hint": "A fipamọ́ lórí fóònù yìí lẹ́sẹ̀kẹsẹ̀, àti sínú àkọọ́lẹ̀ rẹ nígbà tí o wà lórí íńtánẹ́ẹ̀tì. Ìwọ nìkan ló lè rí àkọsílẹ̀ rẹ.",
+    "save": "Fi àkọsílẹ̀ pamọ́",
+    "edit": "Ṣàtúnṣe",
+    "delete": "Pa rẹ́",
+    "onDevice": "A fipamọ́ lórí ẹ̀rọ yìí, ó ń dúró fún ìbámu",
+    "synced": "Ó bá sáfà mu · {{date}}",
+    "savedOnline": "A ti fipamọ́.",
+    "savedOffline": "A fipamọ́ lórí ẹ̀rọ yìí. Yóò bá sáfà mu nígbà tí o bá padà sórí íńtánẹ́ẹ̀tì."
+  },
+  "worlds": {
+    "title": "Àwọn Ayé Ìkẹ́kọ̀ọ́",
+    "subtitle": "Ṣe ìpinnu nínú iṣẹ́ àfarawé. A ń ṣirò gbogbo èsì lórí fóònù rẹ, nítorí náà ó ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì.",
+    "check": "Ṣàyẹ̀wò",
+    "next": "Ìpele tó kàn",
+    "restart": "Tún bẹ̀rẹ̀",
+    "less": "Dín {{what}} kù",
+    "more": "Fi {{what}} kún un",
+    "moreTitle": "Àwọn ayé sí i",
+    "supervisor": {
+      "ask": "Béèrè lọ́wọ́ alábòójútó AI",
+      "aiLabel": "Alábòójútó AI (ó lè ṣàṣìṣe)",
+      "errorLabel": "Alábòójútó kò sí",
+      "failed": "Alábòójútó kò lè dáhùn báyìí. Àwọn àyẹ̀wò òkè ṣì ṣiṣẹ́.",
+      "offline": "Alábòójútó AI nílò íńtánẹ́ẹ̀tì. Àwọn àyẹ̀wò òkè ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì.",
+      "unavailable": "Alábòójútó AI kò tíì sí lórí sáfà yìí."
+    },
+    "solar": {
+      "title": "Pèsè iná fún ilé ìwòsàn ìgbèríko",
+      "brief": "Ìwọ ni ẹlẹ́rọ ilé ìwòsàn kékeré tí kò ní iná ìjọba. Fíríìjì ajẹsára kò gbọ́dọ̀ kú. Ṣètò ètò iná oòrùn àti bátírì láàárín ìṣúná.",
+      "loadsCaption": "Àwọn ẹ̀rọ ilé ìwòsàn",
+      "col": {
+        "device": "Ẹ̀rọ",
+        "watts": "Watt",
+        "hours": "Nígbà tí ó ń ṣiṣẹ́"
+      },
+      "loads": {
+        "fridge": "Fíríìjì ajẹsára",
+        "lights": "Iná LED (4)",
+        "laptop": "Kọ̀ǹpútà àkọsílẹ̀",
+        "phones": "Gbígba fóònù lọ́wọ́ iná"
+      },
+      "hoursRange": "{{from}}:00–{{to}}:00 (wákàtí {{n}})",
+      "facts": "Panel kọ̀ọ̀kan jẹ́ {{panel}} W. Ibẹ̀ ní wákàtí {{sun}} ti oòrùn tó lágbára lójoojúmọ́. {{eff}}% nìkan ni ó dé bátírì lẹ́yìn ìpàdánù okun àti ooru. {{usable}}% nìkan ni ó yẹ kí a lò nínú agbára bátírì.",
+      "stage": {
+        "load": "1. Agbára ojoojúmọ́",
+        "panels": "2. Panel iná oòrùn",
+        "battery": "3. Bátírì",
+        "cloudy": "4. Ọjọ́ ìkùukùu",
+        "done": "Ti parí"
+      },
+      "load": {
+        "task": "Watt-hour (Wh) mélòó ni ilé ìwòsàn ń lò lójúmọ́? Sọ watt ẹ̀rọ kọ̀ọ̀kan pọ̀ pẹ̀lú wákàtí rẹ̀, kí o sì kó wọn jọ.",
+        "label": "Agbára ojoojúmọ́ (Wh)",
+        "ok": "Ó tọ́: {{wh}} Wh lójúmọ́.",
+        "wrong": "Kò tíì tọ́. Sọ watt ẹ̀rọ kọ̀ọ̀kan pọ̀ pẹ̀lú wákàtí tí ó ń ṣiṣẹ́, kí o sì kó èsì mẹ́rin jọ.",
+        "watts": "Ó jọ àpapọ̀ watt. Agbára jẹ́ watt × wákàtí: sọ ẹ̀rọ kọ̀ọ̀kan pọ̀ pẹ̀lú àkókò tí ó ń ṣiṣẹ́."
+      },
+      "panels": {
+        "task": "Panel mélòó ni o nílò kí ọjọ́ oòrùn kan pèsè ó kéré tán agbára ojúmọ́?",
+        "ok": "Ó dára: {{wh}} Wh lójúmọ́ tó fún àìní {{load}} Wh.",
+        "short": "Kò tó: {{wh}} Wh lójúmọ́ kéré ju {{load}} Wh tí ilé ìwòsàn ń lò. Rántí: watt × wákàtí oòrùn × ìmúṣẹ."
+      },
+      "panelsLabel": "Àwọn panel",
+      "battery": {
+        "task": "Láti 18:00 sí 07:00 kò sí oòrùn. Báwo ni bátírì ṣe gbọ́dọ̀ tóbi láti gbé ilé ìwòsàn kọjá òru?",
+        "ok": "Ó dára: òru nílò {{night}} Wh, bátírì rẹ sì lè fúnni ní {{usable}} Wh láìléwu.",
+        "short": "Ó kéré jù: òru nílò {{night}} Wh ṣùgbọ́n bátírì rẹ lè fúnni ní {{usable}} Wh nìkan láìléwu. Apá kan bátírì nìkan ni a lè lò."
+      },
+      "batteryLabel": "Bátírì (Wh)",
+      "cloudy": {
+        "task": "Ọ̀la ní ìkùukùu: 35% oòrùn déédéé nìkan. Ṣàtúnṣe ètò rẹ kí fíríìjì má pàdánù iná fún ọjọ́ méjì, kí o sì wà láàárín {{budget}}.",
+        "submit": "Ṣe ìdánwò ọjọ́ méjì",
+        "ok": "Fíríìjì ṣiṣẹ́ fún ọjọ́ méjì, fún {{cost}}. O ṣètò dáadáa.",
+        "down": "Fíríìjì pàdánù iná fún wákàtí {{hours}}. Fi panel tàbí bátírì kún un.",
+        "budget": "Fíríìjì ń ṣiṣẹ́, ṣùgbọ́n {{cost}} ju ìṣúná {{budget}} lọ. Wá ètò tó rọrùn lówó."
+      },
+      "chartLabel": "Agbára bátírì fún ọjọ́ méjì. Fíríìjì pàdánù iná fún wákàtí {{hours}}.",
+      "day1": "Ọjọ́ 1: oòrùn",
+      "day2": "Ọjọ́ 2: ìkùukùu",
+      "hoursN": "Wákàtí {{n}}",
+      "stat": {
+        "generation": "Iná oòrùn ọjọ́ gígún",
+        "usable": "Bátírì tí a lè lò",
+        "fridgeDown": "Fíríìjì kú",
+        "cost": "Iye owó"
+      },
+      "done": {
+        "title": "Ilé ìwòsàn ní iná",
+        "body": "Ètò rẹ: panel {{panels}} àti bátírì {{battery}} Wh fún {{cost}}. A fipamọ́ èsì yìí sínú àkọsílẹ̀ ìkẹ́kọ̀ọ́ rẹ."
+      },
+      "wh": "{{n}} Wh"
+    }
+  },
+  "settings": {
+    "notifications": {
+      "deadlines": "Ìránnilétí ọjọ́ ìparí",
+      "deadlinesHint": "Ìránnilétí ọjọ́ méjì ṣáájú ọjọ́ ìparí.",
+      "weeklyGoal": "Àyẹ̀wò ète ọ̀sẹ̀",
+      "mockNote": "Àfarawé: a fi yíyàn rẹ pamọ́ ṣùgbọ́n a kò fi ìfitónilétí gidi ránṣẹ́.",
+      "weeklyGoalHint": "Àkótán kúkúrú ní gbogbo ọjọ́ Àìkú.",
+      "newCourses": "Kọ́ọ̀sì tuntun fún ọ",
+      "newCoursesHint": "Nígbà tí kọ́ọ̀sì bá bá ìfẹ́ rẹ mu."
+    },
+    "sections": {
+      "learning": "Ìkẹ́kọ̀ọ́",
+      "data": "Dátà àti ìgbàsílẹ̀",
+      "notifications": "Ìfitónilétí",
+      "motion": "Ìrọ̀rùn lílò",
+      "help": "Ìrànlọ́wọ́ àti àtìlẹ́yìn"
+    },
+    "weeklyGoal": {
+      "label": "Ète ọ̀sẹ̀",
+      "hint": "Àkókò tí o fẹ́ lò fún ìkẹ́kọ̀ọ́ lọ́sọ̀ọ̀sẹ̀.",
+      "none": "Kò sí ète"
+    },
+    "wifiOnly": {
+      "label": "Gbà sílẹ̀ lórí Wi-Fi nìkan",
+      "hint": "Ó fi dátà fóònù rẹ pamọ́. Ìgbàsílẹ̀ dúró títí o fi wà lórí Wi-Fi."
+    },
+    "downloads": {
+      "label": "Ṣàkóso ìgbàsílẹ̀"
+    },
+    "motion": {
+      "label": "Dín ìṣípò kù",
+      "hint": "Lumen ti ń tẹ̀lé ètò ẹ̀rọ rẹ. Tan èyí láti dá gbogbo ìṣípò app dúró."
+    },
+    "help": {
+      "hint": "Ìbéèrè nípa kọ́ọ̀sì, ìsanwó àti àkọọ́lẹ̀ rẹ. Béèrè lọ́wọ́ Lumen wà nítòsí pẹ̀lú."
+    },
+    "about": "Àwòṣe Lumen · dátà àfarawé nìkan · kò sí ohun tí ó fi ẹ̀rọ yìí sílẹ̀"
+  },
+  "help": {
+    "title": "Ibùdó ìrànlọ́wọ́",
+    "subtitle": "Béèrè ohunkóhun lọ́wọ́ Lumen, tàbí rí ìdáhùn kíákíá ní ìsàlẹ̀.",
+    "assistant": {
+      "title": "Béèrè lọ́wọ́ olùrànlọ́wọ́ Lumen",
+      "body": "Ìdáhùn lẹ́sẹ̀kẹsẹ̀ nípa kọ́ọ̀sì, owó, ìlọsíwájú rẹ, bí Lumen ṣe ń ṣiṣẹ́ àti ohun mìíràn tí o fẹ́ mọ̀.",
+      "action": "Ṣí olùrànlọ́wọ́"
+    },
+    "faq": {
+      "title": "Ìdáhùn kíákíá",
+      "offline": {
+        "q": "Ṣé mo lè kọ́ láìsí dátà?",
+        "a": "Bẹ́ẹ̀ni. Tẹ “Gbà sílẹ̀ fún lílò láìsí íńtánẹ́ẹ̀tì” lórí ẹ̀kọ́ nígbà tí o wà lórí Wi-Fi. Tan ipò Lite láti fi dátà pamọ́; ohùn nìkan wà tí ẹ̀kọ́ bá ní i."
+      },
+      "liteMode": {
+        "q": "Kí ni ipò Lite ń ṣe?",
+        "a": "Ó fi dátà pamọ́: fídíò kò ṣí títí o fi tẹ̀ ẹ́, ìgbàsílẹ̀ ń lo ohùn tí ó bá wà, a sì pa ọ̀ṣọ́ àti ìṣípò. Tan tàbí pa á pẹ̀lú bọ́tìnì Lite ní òkè."
+      },
+      "language": {
+        "q": "Ṣé mo lè lo Lumen ní Hausa, Yorùbá tàbí Igbo?",
+        "a": "Bẹ́ẹ̀ni. Lo bọ́tìnì èdè ní òkè, tàbí yíyan Èdè nínú Profáìlì lórí fóònù. Orúkọ kọ́ọ̀sì àti yàrá ìdánwò tẹ̀lé èdè rẹ. Èdè ohùn fídíò kò yí padà, ọ̀rọ̀ tí a kò tíì túmọ̀ sì wà ní Gẹ̀ẹ́sì."
+      },
+      "instalments": {
+        "q": "Báwo ni ìsanwó díẹ̀díẹ̀ ṣe ń ṣiṣẹ́?",
+        "a": "A lè pín owó kọ́ọ̀sì tó ju ₦10,000 sí ìsanwó oṣù mẹ́ta láìsí àfikún owó. O bẹ̀rẹ̀ ìkẹ́kọ̀ọ́ lẹ́yìn ìsanwó àkọ́kọ́."
+      },
+      "certificate": {
+        "q": "Ṣé pípin ìwé-ẹ̀rí jẹ́ ọ̀fẹ́?",
+        "a": "Bẹ́ẹ̀ni. Gbà wọ́n sílẹ̀ bí àwòrán tàbí PDF, pín lórí WhatsApp, tàbí fi kún profáìlì LinkedIn rẹ."
+      },
+      "profilePicture": {
+        "q": "Ṣé mo lè fi àwòrán profáìlì kún un?",
+        "a": "Kò tíì ṣeé ṣe. Àwòrán rẹ fi lẹ́tà àkọ́kọ́ orúkọ rẹ hàn."
+      }
+    }
+  },
+  "downloads": {
+    "action": "Gbà sílẹ̀ fún lílò láìsí íńtánẹ́ẹ̀tì · {{size}} MB",
+    "actionAudio": "Gbà ohùn sílẹ̀ fún lílò láìsí íńtánẹ́ẹ̀tì · {{size}} MB",
+    "downloading": "Ń gbà sílẹ̀… {{percent}}%",
+    "progressLabel": "Ìlọsíwájú ìgbàsílẹ̀",
+    "savedLabel": "Ó wà láìsí íńtánẹ́ẹ̀tì · {{size}} MB",
+    "savedAudio": "Ohùn wà láìsí íńtánẹ́ẹ̀tì · {{size}} MB",
+    "saved": "A fipamọ́ fún lílò láìsí íńtánẹ́ẹ̀tì · {{size}} MB",
+    "remove": "Yọ kúrò",
+    "removeNamed": "Yọ ìgbàsílẹ̀: {{lesson}}",
+    "removed": "A ti yọ ìgbàsílẹ̀. Àyè ti ṣí.",
+    "needOnline": "Sopọ̀ mọ́ íńtánẹ́ẹ̀tì láti gba ẹ̀kọ́ yìí sílẹ̀.",
+    "summary_one": "Ẹ̀kọ́ {{count}} fipamọ́ · {{size}} MB lórí ẹ̀rọ yìí",
+    "summary_other": "Ẹ̀kọ́ {{count}} fipamọ́ · {{size}} MB lórí ẹ̀rọ yìí",
+    "worksOffline": "Àwọn wọ̀nyí ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì.",
+    "empty": {
+      "title": "Kò sí ìgbàsílẹ̀ síbẹ̀",
+      "body": "Ṣí ẹ̀kọ́ kí o tẹ “Gbà sílẹ̀ fún lílò láìsí íńtánẹ́ẹ̀tì” láti kọ́ lẹ́yìn náà láìlo dátà.",
+      "action": "Lọ sí àwọn kọ́ọ̀sì mi"
+    },
+    "title": "Àwọn ìgbàsílẹ̀",
+    "intro": "Ẹ̀kọ́ tí a fipamọ́ lórí ẹ̀rọ yìí. Wọ́n ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì, wọn kò sì lo dátà.",
+    "kindAudio": "Ohùn + àkọsílẹ̀",
+    "rowMeta": "Ọ̀sẹ̀ {{week}} · {{kind}} · {{size}} MB",
+    "worksOfflineShort": "Ó ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì",
+    "open": "Ṣí",
+    "openNamed": "Ṣí {{lesson}}",
+    "tip": {
+      "title": "Fipamọ́ sí i fún ọjọ́ iwájú",
+      "body": "Nígbà tí o wà lórí Wi-Fi, gba odindi ọ̀sẹ̀ sílẹ̀ lẹ́ẹ̀kan. Ẹ̀dà ohùn nìkan kéré bí ìlọ́po 10.",
+      "note": "Ó nílò ìsopọ̀"
+    },
+    "failed": "Ìgbàsílẹ̀ kò parí. Ṣàyẹ̀wò ìsopọ̀ rẹ kí o tún gbìyànjú.",
+    "wifiOnly": "A ṣètò ìgbàsílẹ̀ sí Wi-Fi nìkan. Sopọ̀ mọ́ Wi-Fi tàbí yí i nínú Ètò."
+  },
+  "enrol": {
+    "steps": {
+      "confirm": "Jẹ́rìí",
+      "pay": "Sanwó",
+      "done": "Bẹ̀rẹ̀ ìkẹ́kọ̀ọ́"
+    },
+    "headerTitle": "Forúkọsílẹ̀",
+    "backToCourse": "Padà sí kọ́ọ̀sì",
+    "backToConfirm": "Padà sí ìgbésẹ̀ 1",
+    "summaryMeta": "{{level}} · {{weeks}}",
+    "needOnline": "O kò sí lórí íńtánẹ́ẹ̀tì. Sopọ̀ láti forúkọsílẹ̀.",
+    "confirm": {
+      "title": "Ṣàyẹ̀wò kọ́ọ̀sì rẹ",
+      "freeNote": "Kọ́ọ̀sì yìí jẹ́ ọ̀fẹ́. Kò sí ìgbésẹ̀ ìsanwó: o lè bẹ̀rẹ̀ ẹ̀kọ́ 1 lẹ́sẹ̀kẹsẹ̀.",
+      "instalmentNote": "Ní ìgbésẹ̀ tó kàn o lè san gbogbo owó, fi owó bánkì ránṣẹ́, tàbí san ní oṣù mẹ́ta ti {{amount}}.",
+      "paidNote": "Ní ìgbésẹ̀ tó kàn o lè san pẹ̀lú káàdì tàbí fífi owó bánkì ránṣẹ́.",
+      "enrolFree": "Forúkọsílẹ̀ lọ́fẹ̀ẹ́",
+      "toPayment": "Tẹ̀síwájú sí ìsanwó",
+      "getLessons_one": "Ẹ̀kọ́ kúkúrú {{count}} pẹ̀lú ìdánwò, ní ìwọ̀n ara rẹ",
+      "getLessons_other": "Ẹ̀kọ́ kúkúrú {{count}} pẹ̀lú ìdánwò, ní ìwọ̀n ara rẹ",
+      "noExtra": "Kò sí àfikún owó"
+    },
+    "pay": {
+      "dueToday": "Owó òní",
+      "methodTitle": "Báwo ni o fẹ́ sanwó?",
+      "methods": {
+        "card": {
+          "label": "Káàdì débítì",
+          "detail": "Verve, Mastercard tàbí Visa. San {{amount}} lẹ́ẹ̀kan."
+        },
+        "transfer": {
+          "label": "Fífi owó bánkì ránṣẹ́",
+          "detail": "San {{amount}} láti app bánkì rẹ."
+        },
+        "instalments": {
+          "label": "San ní ìpín 3",
+          "detail": "{{first}} lónìí, lẹ́yìn náà {{rest}} lóṣooṣù. Kò sí àfikún owó."
+        }
+      },
+      "schedule": {
+        "title": "Ètò ìsanwó rẹ",
+        "today": "Lónìí",
+        "note": "A ó rán ọ létí ní ọjọ́ 3 ṣáájú ìsanwó kọ̀ọ̀kan. O ṣì ní gbogbo àyè lílò."
+      },
+      "card": {
+        "title": "Àlàyé káàdì",
+        "useTest": "Lo káàdì ìdánwò",
+        "number": "Nọ́ńbà káàdì",
+        "numberPlaceholder": "1234 5678 9012 3456",
+        "expiry": "Ọjọ́ ìparí",
+        "expiryPlaceholder": "MM/YY",
+        "cvc": "Kóòdù ààbò",
+        "cvcPlaceholder": "123",
+        "cvcHint": "Nọ́ńbà 3 ní ẹ̀yìn",
+        "demoHint": "Àfarawé: kò sí owó gidi tí ń rìn. Lo 4242 4242 4242 4242. Láti rí ìsanwó tó kọ̀, lo 4000 0000 0000 0002.",
+        "errors": {
+          "number": "Tẹ nọ́ńbà 16 tó wà níwájú káàdì rẹ.",
+          "expiry": "Tẹ ọjọ́ ìparí bí 08/27.",
+          "expired": "Káàdì yìí ti parí. Dán òmíràn wò.",
+          "cvc": "Tẹ kóòdù nọ́ńbà 3 tó wà ní ẹ̀yìn."
+        }
+      },
+      "transfer": {
+        "title": "Fi {{amount}} ránṣẹ́ sí:",
+        "bank": "Bánkì",
+        "account": "Nọ́ńbà àkọọ́lẹ̀",
+        "name": "Orúkọ àkọọ́lẹ̀",
+        "reference": "Àmì ìtọ́kasí",
+        "note": "Lo àmì ìtọ́kasí kí a lè mọ ìsanwó rẹ. Ó sábà ń jẹ́rìí ní ìṣẹ́jú kan.",
+        "copy": "Da {{label}} kọ",
+        "copyShort": "Dà á kọ",
+        "copied": "A ti da {{label}} kọ",
+        "sent": "Mo ti fi owó ránṣẹ́"
+      },
+      "failed": {
+        "title": "Ìsanwó kò lọ",
+        "body": "A kò yọ owó lórí káàdì rẹ. Ṣàyẹ̀wò àlàyé kí o tún gbìyànjú, tàbí yan ọ̀nà mìíràn."
+      },
+      "pay": "San {{amount}}",
+      "payToday": "San {{amount}} lónìí",
+      "paying": "Ń sanwó…",
+      "confirmingTransfer": "Ń jẹ́rìí fífi owó rẹ ránṣẹ́…",
+      "secure": "Ìsanwó tó ní ààbò · àfarawé nìkan",
+      "methodLegend": "Ọ̀nà ìsanwó",
+      "summary": {
+        "plan": "Ètò",
+        "planInstalments": "3 × {{amount}}",
+        "planOnce": "San lẹ́ẹ̀kan",
+        "extra": "Àfikún owó"
+      },
+      "unavailable": {
+        "title": "Ìforúkọsílẹ̀ oníwó kò tíì ṣí",
+        "body": "A kò tan ìsanwó káàdì àti fífi owó ránṣẹ́ lórí ojúlé yìí. Kọ́ọ̀sì ọ̀fẹ́ ṣiṣẹ́ bí ó ti yẹ."
+      },
+      "testMode": {
+        "title": "Ipò ìdánwò: kò sí owó gidi tí ń rìn",
+        "body": "Ìsanwó níbí jẹ́ àfarawé. Àlàyé káàdì wà lórí ẹ̀rọ rẹ. Lo 4000 0000 0000 0002 láti rí ìsanwó tí a kọ̀."
+      },
+      "network": {
+        "title": "Ìsopọ̀ já",
+        "body": "A kò lè jẹ́rìí ìsanwó. Tún gbìyànjú: a kò ní yọ owó lẹ́ẹ̀mejì."
+      }
+    },
+    "success": {
+      "title": "O ti wọlé!",
+      "body": "{{course}} ti wà nínú Ìkẹ́kọ̀ọ́ mi.",
+      "firstUp": "Àkọ́kọ́",
+      "start": "Bẹ̀rẹ̀ ẹ̀kọ́ 1",
+      "later": "Màá bẹ̀rẹ̀ lẹ́yìn náà",
+      "receipt": {
+        "free": "Kọ́ọ̀sì ọ̀fẹ́. Kò sí owó láti san.",
+        "card": "A san {{amount}} pẹ̀lú káàdì. Ìwé ẹ̀rí ìsanwó ń lọ sí {{email}}.",
+        "transfer": "A ti jẹ́rìí fífi {{amount}} ránṣẹ́.",
+        "instalments": "A san {{amount}} lónìí. Ìsanwó tó kàn: {{next}} ní {{date}}."
+      },
+      "bodyWithReceipt": "{{body}} {{receipt}}",
+      "position": "Ẹ̀kọ́ 1 nínú {{total}}",
+      "lessonMetaFull": "{{position}} · {{type}} · ìṣẹ́jú {{minutes}}",
+      "lessonMetaAudio": "{{position}} · {{type}} · ìṣẹ́jú {{minutes}} · tàbí ohùn nìkan, {{size}} MB",
+      "downloadWeek": "Gba ọ̀sẹ̀ 1 sílẹ̀ fún lílò láìsí íńtánẹ́ẹ̀tì",
+      "weekDownloading": "Ń gba ọ̀sẹ̀ 1 sílẹ̀…",
+      "weekSaved": "A fi ọ̀sẹ̀ 1 pamọ́ fún lílò láìsí íńtánẹ́ẹ̀tì",
+      "weekSize": "Bí {{size}} MB",
+      "tip": "Ìtọ́nisọ́nà: ẹ̀kọ́ ìṣẹ́jú 10 lójoojúmọ́ yóò parí kọ́ọ̀sì yìí ní {{weeks}}."
+    },
+    "leave": "Fi ìforúkọsílẹ̀ sílẹ̀",
+    "summaryMetaFull": "{{level}} · {{weeks}} · {{lessons}} · {{instructor}}"
+  },
+  "profile": {
+    "title": "Profáìlì àti ètò",
+    "accountTitle": "Àkọọ́lẹ̀",
+    "resetHint": "Tún àfarawé ṣètò láti dá kọ́ọ̀sì, ìtẹ̀lé ọjọ́ àti ìwé-ẹ̀rí Amina padà.",
+    "reset": "Tún àfarawé ṣètò",
+    "logout": "Jáde",
+    "resetConfirm": {
+      "title": "Ṣé kí a tún àfarawé ṣètò?",
+      "body": "Èyí dá àpẹẹrẹ ìlọsíwájú Amina padà, ó sì pa ipò Lite. A ó pa gbogbo ohun tí o ṣe nínú àfarawé yìí rẹ́.",
+      "cancel": "Fagilé",
+      "confirm": "Tún àfarawé ṣètò",
+      "done": "A ti tún àfarawé ṣètò. Ìlọsíwájú Amina ti padà."
+    },
+    "stats": {
+      "courses": "Ó ń lọ lọ́wọ́",
+      "completed": "Ti parí",
+      "streak": "Ọjọ́ tó tẹ̀lé ara wọn"
+    },
+    "demoTitle": "Àfarawé",
+    "role": "Akẹ́kọ̀ọ́",
+    "fields": {
+      "name": "Orúkọ",
+      "email": "Ímeèlì"
+    }
+  },
+  "progressPage": {
+    "summaryLabel": "Ìlọsíwájú rẹ",
+    "complete": "Kọ́ọ̀sì ti parí",
+    "completeBody": "Gbogbo módù ti parí. O ṣe dáadáa!",
+    "viewCertificate": "Wo ìwé-ẹ̀rí rẹ",
+    "findNext": "Wá kọ́ọ̀sì rẹ tó kàn",
+    "remaining_one": "Tó ṣì kù · ọ̀sẹ̀ {{count}}",
+    "remaining_other": "Tó ṣì kù · ọ̀sẹ̀ {{count}}",
+    "completed_one": "Ti parí · ọ̀sẹ̀ {{count}}",
+    "completed_other": "Ti parí · ọ̀sẹ̀ {{count}}",
+    "lessonsLeft": "Ẹ̀kọ́ {{done}} nínú {{total}} ti parí · bí ìṣẹ́jú {{minutes}} ló kù",
+    "nextActivity": "Ìṣe tó kàn",
+    "nextLesson": "Ẹ̀kọ́ {{number}} · {{title}}",
+    "nextMetaThen": "{{type}} · ìṣẹ́jú {{minutes}} · lẹ́yìn náà {{lesson}} (ọjọ́ ìparí {{date}})",
+    "dueTag": "Ọjọ́ ìparí {{date}}",
+    "weekDone_one": "Ẹ̀kọ́ {{count}} · ti parí",
+    "weekDone_other": "Ẹ̀kọ́ {{count}} · ti parí",
+    "sideLabel": "Ìwé-ẹ̀rí, ìtẹ̀lé ọjọ́ àti ìgbàsílẹ̀",
+    "certTitle": "Ìwé-ẹ̀rí rẹ",
+    "certLocked": "Yóò ṣí nígbà tí o parí Ọ̀sẹ̀ {{week}}. Wàá lè pín lórí WhatsApp àti LinkedIn.",
+    "streakNext": "Parí ẹ̀kọ́ {{number}} lónìí láti mú un di {{count}}.",
+    "offlineTitle": "A fipamọ́ fún lílò láìsí íńtánẹ́ẹ̀tì",
+    "offlineSaved_one": "Ẹ̀kọ́ {{count}} wà lórí ẹ̀rọ yìí ({{size}} MB). Ó ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì.",
+    "offlineSaved_other": "Ẹ̀kọ́ {{count}} wà lórí ẹ̀rọ yìí ({{size}} MB). Wọ́n ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì.",
+    "offlineNone": "Kò sí ẹ̀kọ́ kọ́ọ̀sì yìí tí a fipamọ́ síbẹ̀. Gba ẹ̀kọ́ sílẹ̀ láti kọ́ láìlo dátà.",
+    "manageDownloads": "Ṣàkóso ìgbàsílẹ̀"
+  },
+  "complete": {
+    "title": "Kọ́ọ̀sì ti parí!",
+    "bodyCertificate": "O ti parí {{course}}. Ìwé-ẹ̀rí rẹ ti ṣetán láti gbà sílẹ̀ àti láti pín.",
+    "body": "O ti parí {{course}}. O ṣe dáadáa. Máa tẹ̀síwájú.",
+    "viewCertificate": "Wo kí o sì pín ìwé-ẹ̀rí",
+    "backToLearning": "Padà sí Ìkẹ́kọ̀ọ́ mi",
+    "unlocked": "Ìwé-ẹ̀rí ti ṣí",
+    "momentum": "Máa tẹ̀síwájú"
+  },
+  "sync": {
+    "upToDate": "A ti fi gbogbo rẹ pamọ́ sínú àkọọ́lẹ̀ rẹ",
+    "syncing": "Ń fi ìlọsíwájú rẹ pamọ́…",
+    "pending_one": "Ìyípadà {{count}} ń dúró fún fífipamọ́",
+    "pending_other": "Ìyípadà {{count}} ń dúró fún fífipamọ́",
+    "offline_one": "Kò sí íńtánẹ́ẹ̀tì: ìyípadà {{count}} fipamọ́ lórí ẹ̀rọ yìí",
+    "offline_other": "Kò sí íńtánẹ́ẹ̀tì: ìyípadà {{count}} fipamọ́ lórí ẹ̀rọ yìí",
+    "error": "A kò lè dé Lumen. A ó máa tún gbìyànjú.",
+    "expired": "Tún wọlé láti fi ìlọsíwájú àìsí íńtánẹ́ẹ̀tì pamọ́",
+    "last": "Ìfipamọ́ ìkẹyìn {{date}}, {{time}}",
+    "now": "Mú bá sáfà mu báyìí"
+  },
+  "privacy": {
+    "title": "Àṣírí àti dátà rẹ",
+    "needsInternet": "Èyí nílò ìsopọ̀ íńtánẹ́ẹ̀tì.",
+    "personalise": {
+      "label": "Ṣètò ìrànlọ́wọ́ AI fún ọ",
+      "hint": "Jẹ́ kí olùkọ́ lo ìlọsíwájú àti ìtàn ìdánwò rẹ. Tí ó bá pa: ohun tí o tẹ nìkan ló rí."
+    },
+    "memory": {
+      "label": "Àkọsílẹ̀ ìkẹ́kọ̀ọ́ rẹ",
+      "hint": "Wo kí o sì pa ohun tí Lumen ti mọ̀ nípa bí o ṣe ń kọ́ rẹ́"
+    },
+    "export": "Gba dátà mi sílẹ̀",
+    "delete": {
+      "button": "Pa àkọọ́lẹ̀ rẹ́",
+      "title": "Ṣé kí a pa àkọọ́lẹ̀ rẹ rẹ́?",
+      "body": "Èyí pa ìlọsíwájú, àkọsílẹ̀, ìwé-ẹ̀rí, ìjíròrò àti àkọsílẹ̀ ìkẹ́kọ̀ọ́ rẹ rẹ́ títí láé. A kò lè dá a padà.",
+      "typeLabel": "Tẹ DELETE láti jẹ́rìí",
+      "confirm": "Pa rẹ́ títí láé",
+      "done": "A ti pa àkọọ́lẹ̀ rẹ rẹ́."
+    }
+  },
+  "badges": {
+    "unlockedToast": "Báájì ti ṣí: {{name}}!",
+    "first-course": {
+      "name": "Kọ́ọ̀sì Àkọ́kọ́",
+      "description": "Parí kọ́ọ̀sì àkọ́kọ́ rẹ."
+    },
+    "streak-7": {
+      "name": "Ọjọ́ 7 Tó Tẹ̀lé Ara Wọn",
+      "description": "Kọ́ ohun kan fún ọjọ́ 7 tó tẹ̀lé ara wọn."
+    },
+    "night-owl": {
+      "name": "Akẹ́kọ̀ọ́ Alẹ́",
+      "description": "Parí ẹ̀kọ́ lẹ́yìn aago 9 alẹ́."
+    },
+    "data-saver": {
+      "name": "Olùfi Dátà Pamọ́",
+      "description": "Fi 10 MB pamọ́ pẹ̀lú ipò Lite."
+    },
+    "offline-ready": {
+      "name": "Ṣetán Láìsí Íńtánẹ́ẹ̀tì",
+      "description": "Gba ẹ̀kọ́ 3 sílẹ̀ fún lílò láìsí íńtánẹ́ẹ̀tì."
+    },
+    "quiz-ace": {
+      "name": "Àgbà Ìdánwò",
+      "description": "Dá gbogbo ìbéèrè ìdánwò lóhùn dáadáa."
+    }
+  },
+  "achievements": {
+    "summary": "{{certificates}} · {{badges}}",
+    "certificateCount_one": "Ìwé-ẹ̀rí {{count}}",
+    "certificateCount_other": "Ìwé-ẹ̀rí {{count}}",
+    "badgeCount": "Báájì {{count}} nínú {{total}}",
+    "certificates": "Àwọn ìwé-ẹ̀rí",
+    "badges": "Àwọn báájì",
+    "issued": "A fúnni ní {{date}}",
+    "viewShare": "Wo kí o sì pín",
+    "unlocked": "Ó ti ṣí",
+    "locked": "Ó tì",
+    "progress": "{{current}} nínú {{target}}",
+    "empty": {
+      "title": "Ìwé-ẹ̀rí àkọ́kọ́ rẹ ń dúró",
+      "body": "Parí kọ́ọ̀sì èyíkéyìí tó ní ìwé-ẹ̀rí láti gba ọ̀kan. Kọ́ọ̀sì ọ̀fẹ́ náà kà sí i.",
+      "closeBody_one": "Módù {{count}} ló kù fún ọ nínú {{course}}. Ìyẹn jẹ́ bí ìṣẹ́jú {{minutes}} ìkẹ́kọ̀ọ́.",
+      "closeBody_other": "Módù {{count}} ló kù fún ọ nínú {{course}}. Ìyẹn jẹ́ bí ìṣẹ́jú {{minutes}} ìkẹ́kọ̀ọ́.",
+      "continue": "Máa tẹ̀síwájú",
+      "find": "Wá kọ́ọ̀sì ọ̀fẹ́ tó ní ìwé-ẹ̀rí"
+    },
+    "certLine": "{{name}} · {{id}}",
+    "badgesIntro": "Jèrè wọn nípa kíkẹ́kọ̀ọ́, fífi dátà pamọ́ àti títẹ̀lé ọjọ́",
+    "next": {
+      "title": "Ìwé-ẹ̀rí tó kàn",
+      "body_one": "Módù {{count}} ló kù fún ọ. Ìyẹn jẹ́ bí ìṣẹ́jú {{minutes}} ìkẹ́kọ̀ọ́.",
+      "body_other": "Módù {{count}} ló kù fún ọ. Ìyẹn jẹ́ bí ìṣẹ́jú {{minutes}} ìkẹ́kọ̀ọ́.",
+      "cta": "Máa tẹ̀síwájú"
+    }
+  },
+  "certificate": {
+    "title": "Ìwé-ẹ̀rí rẹ",
+    "artLabel": "Ìwé-ẹ̀rí ìparí: {{name}} parí {{course}} ní {{date}}. Nọ́ńbà ìwé-ẹ̀rí {{id}}.",
+    "heading": "Ìwé-ẹ̀rí ìparí",
+    "certifies": "Èyí jẹ́rìí pé",
+    "completed": "ti parí dáadáa",
+    "instructor": "Olùkọ́",
+    "idLabel": "Nọ́ńbà ìwé-ẹ̀rí",
+    "dateLabel": "Ọjọ́ tí a fúnni",
+    "detail": "{{hours}} · {{level}}",
+    "shareTitle": "Pín àṣeyọrí rẹ",
+    "whatsapp": "Pín lórí WhatsApp",
+    "linkedin": "Fi kún profáìlì LinkedIn",
+    "copy": "Da àsopọ̀ kọ",
+    "more": "Ọ̀nà pípin sí i",
+    "downloadTitle": "Gbà sílẹ̀",
+    "png": "Àwòrán",
+    "pdf": "PDF",
+    "pdfHint": "Àwòrán fi PNG pamọ́. PDF ṣí ojú ìtẹ̀wé: yan \"Save as PDF\".",
+    "downloaded": "A fi ìwé-ẹ̀rí pamọ́ · {{size}} KB",
+    "downloadFailed": "A kò lè ṣẹ̀dá àwòrán. Dán PDF wò dípò bẹ́ẹ̀.",
+    "copied": "A ti da àsopọ̀ kọ. Lẹ̀ ẹ́ sí ibikíbi láti pín.",
+    "copyFailed": "A kò lè dà á kọ. Àsopọ̀ nìyí: {{url}}",
+    "share": {
+      "message": "Mo ṣẹ̀ṣẹ̀ gba ìwé-ẹ̀rí mi nínú \"{{course}}\" lórí Lumen! 🎉 {{url}}"
+    },
+    "notFound": {
+      "title": "A kò rí ìwé-ẹ̀rí yẹn",
+      "body": "Ó lè jẹ́ ti àkọọ́lẹ̀ mìíràn. Gbogbo ìwé-ẹ̀rí rẹ wà nínú Àṣeyọrí.",
+      "action": "Lọ sí Àṣeyọrí"
+    },
+    "earned": "A jèrè ní {{date}}",
+    "momentum": "Máa tẹ̀síwájú",
+    "nextUp": "Tó kàn: {{course}}",
+    "nextMeta": "Ó tẹ̀síwájú lórí ohun tí o ṣẹ̀ṣẹ̀ kọ́ · {{weeks}}",
+    "pending": {
+      "title": "Ń dúró fún ìbámu",
+      "body": "O parí kọ́ọ̀sì lórí ẹ̀rọ yìí. Ìwé-ẹ̀rí rẹ yóò gba nọ́ńbà ìjẹ́rìí ní kété tí o bá wà lórí íńtánẹ́ẹ̀tì; nígbà náà o lè pín àti gbà á sílẹ̀."
+    }
+  },
+  "placeholder": {
+    "screens": {
+      "home": "Ilé",
+      "explore": "Ṣàwárí àwọn kọ́ọ̀sì",
+      "learning": "Ẹ̀kọ́ mi",
+      "achievements": "Àwọn àṣeyọrí",
+      "help": "Ibùdó ìrànlọ́wọ́",
+      "learn": "Ẹ̀kọ́",
+      "profile": "Profáìlì àti ètò",
+      "enrol": "Ìforúkọsílẹ̀"
+    },
+    "body": "A máa kọ́ ojú yìí ní Ìpele {{phase}}. Ìpìlẹ̀ ti ṣetán. Ṣí ìtọ́sọ́nà àṣà láti rí gbogbo ẹ̀yà.",
+    "action": "Ṣí ìtọ́sọ́nà àṣà"
+  },
+  "styleguide": {
+    "eyebrow": "Ètò àpẹẹrẹ",
+    "sections": {
+      "colours": "Àwọ̀",
+      "type": "Tẹ̀wé",
+      "inputs": "Àwọn ìwọlé",
+      "progress": "Ìlọsíwájú"
+    },
+    "colors": {
+      "roles": {
+        "white": {
+          "name": "Funfun"
+        },
+        "lineOutline": {
+          "name": "Ìlànà"
+        }
+      }
+    },
+    "type": {
+      "roles": {
+        "h1": {
+          "sample": "Ẹ̀kọ́ mi"
+        },
+        "h2": {
+          "sample": "Àwọn kọ́ọ̀sì rẹ"
+        }
+      }
+    },
+    "buttons": {
+      "primary": "Bẹ̀rẹ̀ ẹ̀kọ́ 1",
+      "iconOnly": "Àwọn àlẹ̀mọ́",
+      "disabled": "San {{amount}}",
+      "loading": "Ń sanwó…",
+      "onIndigo": "Bẹ̀rẹ̀ ìkẹ́kọ̀ọ́"
+    },
+    "inputs": {
+      "title": "Àwọn ìwọlé",
+      "search": "Wá àwọn kọ́ọ̀sì"
+    },
+    "chips": {
+      "filters": {
+        "level": "Olùbẹ̀rẹ̀"
+      }
+    },
+    "badges": {
+      "title": "Àwọn báájì",
+      "success": "Ti parí"
+    },
+    "progress": {
+      "title": "Ìlọsíwájú",
+      "ringLabel": "Ìlọsíwájú kọ́ọ̀sì",
+      "weeklyGoal": "Ète ọ̀sẹ̀"
+    },
+    "banners": {
+      "dangerTitle": "Ìsanwó kò lọ"
+    },
+    "overlays": {
+      "sheetTitle": "Àwọn àlẹ̀mọ́",
+      "sheetApply_other": "Fi kọ́ọ̀sì {{count}} hàn"
+    }
+  },
+  "landing": {
+    "getStarted": "Bẹ̀rẹ̀",
+    "startFree": "Bẹ̀rẹ̀ lọ́fẹ̀ẹ́ lónìí",
+    "preview": {
+      "next": "Ìgbésẹ̀ rẹ tó kàn",
+      "saved": "A fi {{mb}} MB pamọ́"
+    },
+    "eyebrow": "Bẹ̀rẹ̀ lọ́fẹ̀ẹ́ · Ó ṣiṣẹ́ lórí 3G",
+    "title": "Wá a kíákíá, bẹ̀rẹ̀ lónìí, tẹ̀síwájú títí o fi parí.",
+    "subtitle": "Kọ́ọ̀sì kúkúrú tó wúlò fún akẹ́kọ̀ọ́, ẹni tó ṣẹ̀ṣẹ̀ jáde nílé ẹ̀kọ́ àti òṣìṣẹ́ tó ń dí. A kọ́ ọ láti lo dátà díẹ̀.",
+    "cta": "Bẹ̀rẹ̀, ọ̀fẹ́ ni",
+    "ctaNote": "Kò nílò káàdì. Kò tó ìṣẹ́jú kan.",
+    "whyTitle": "Kí ló dé tí Lumen",
+    "points": {
+      "find": {
+        "title": "Wá kọ́ọ̀sì ní kéré ju ìṣẹ́jú kan",
+        "body": "Wá ohun tí o fẹ́ ṣe, bí \"rí iṣẹ́\" tàbí \"bẹ̀rẹ̀ iṣòwò\". A fi owó hàn láti ìbẹ̀rẹ̀."
+      },
+      "start": {
+        "title": "Forúkọsílẹ̀ ní títẹ̀ 3",
+        "body": "Kọ́ọ̀sì ọ̀fẹ́ bẹ̀rẹ̀ lẹ́sẹ̀kẹsẹ̀. A lè pín owó èyí oníwó sí ìpín 3."
+      },
+      "finish": {
+        "title": "Mọ ìgbésẹ̀ rẹ tó kàn nígbà gbogbo",
+        "body": "Ẹ̀kọ́ rẹ tó kàn, àkókò tó kù àti ìlọsíwájú rẹ wà nítòsí nígbà gbogbo."
+      },
+      "data": {
+        "title": "Ó ń lo dátà díẹ̀",
+        "body": "Ipò Lite àti ẹ̀kọ́ láìsí íńtánẹ́ẹ̀tì ń dín owó ìkẹ́kọ̀ọ́ lórí dátà fóònù kù."
+      }
+    },
+    "browse": "Ṣàwárí kọ́ọ̀sì",
+    "browseFirst": "Ṣàwárí kọ́ọ̀sì ná",
+    "browseAll": "Ṣàwárí gbogbo kọ́ọ̀sì"
+  },
+  "assistant": {
+    "send": "Ránṣẹ́",
+    "conversation": "Ìjíròrò",
+    "actions": {
+      "view": "Wo",
+      "enrol": "Forúkọsílẹ̀",
+      "continue": "Tẹ̀síwájú",
+      "continueLesson": "Tẹ̀síwájú ẹ̀kọ́ {{number}}",
+      "viewProgress": "Wo ìlọsíwájú",
+      "start": "Bẹ̀rẹ̀ báyìí"
+    },
+    "fee": {
+      "certificate": "Ìwé-ẹ̀rí",
+      "full": "San gbogbo owó",
+      "instalments": "Tàbí san ní ìpín 3",
+      "included": "Ó wà nínú rẹ̀",
+      "notIncluded": "Kò sí nínú rẹ̀"
+    },
+    "title": "Béèrè lọ́wọ́ Lumen",
+    "name": "Olùrànlọ́wọ́ Lumen",
+    "you": "Ìwọ",
+    "fabLabel": "Béèrè lọ́wọ́ Lumen",
+    "fabAria": "Béèrè lọ́wọ́ olùrànlọ́wọ́ Lumen",
+    "inputLabel": "Fi ìfiránṣẹ́ ránṣẹ́ sí olùrànlọ́wọ́",
+    "placeholder": "Tẹ ìbéèrè rẹ",
+    "welcome": "Ẹ n lẹ́ {{name}}! Mo lè wá kọ́ọ̀sì, ṣàlàyé owó, ṣàyẹ̀wò ìlọsíwájú rẹ kí n sì forúkọsílẹ̀ fún ọ.",
+    "demoNote": "Béèrè nípa kọ́ọ̀sì, ìlọsíwájú rẹ, bí Lumen ṣe ń ṣiṣẹ́ tàbí ohun mìíràn tí o fẹ́ mọ̀. Ìdáhùn kọ́ọ̀sì ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì; ohun yòókù nílò íńtánẹ́ẹ̀tì.",
+    "typing": "Lumen ń tẹ̀wé…",
+    "tryAsking": "Gbìyànjú láti béèrè",
+    "clear": "Pa ìjíròrò rẹ́",
+    "prompts": {
+      "findData": "Wá kọ́ọ̀sì dátà alákọ̀ọ́bẹ̀rẹ̀ tí kò tó ọ̀sẹ̀ 4",
+      "progressIn": "Báwo ni mo ṣe jìnnà tó nínú {{course}}?",
+      "progress": "Báwo ni mo ṣe ń ṣe?",
+      "costThis": "Èló ni owó kọ́ọ̀sì yìí?",
+      "costPython": "Èló ni owó Ìpìlẹ̀ Python?",
+      "next": "Kí ni kí n ṣe tẹ̀lé?",
+      "free": "Fi kọ́ọ̀sì ọ̀fẹ́ tó ní ìwé-ẹ̀rí hàn mí"
+    },
+    "filters": {
+      "under_one": "kéré ju ọ̀sẹ̀ {{count}}",
+      "under_other": "kéré ju ọ̀sẹ̀ {{count}}",
+      "atMost_one": "ọ̀sẹ̀ {{count}} tàbí kéré sí i",
+      "atMost_other": "ọ̀sẹ̀ {{count}} tàbí kéré sí i",
+      "paid": "oníwó",
+      "certificate": "pẹ̀lú ìwé-ẹ̀rí"
+    },
+    "replies": {
+      "search": {
+        "found_one": "Mo rí kọ́ọ̀sì {{count}} tó bá a mu: {{filters}}.",
+        "found_other": "Mo rí kọ́ọ̀sì {{count}} tó bá a mu: {{filters}}. Àwọn tó dára jù nìyí.",
+        "foundAny_one": "Kọ́ọ̀sì {{count}} tí ó lè wù ọ́ nìyí.",
+        "foundAny_other": "Àwọn kọ́ọ̀sì tí ó lè wù ọ́ nìyí.",
+        "relaxed": "Kò sí ohun tó bá a mu pátápátá ({{filters}}), nítorí náà àwọn tó sún mọ́ ọn nìyí.",
+        "relaxedAny": "Mi ò rí èyí tó bá a mu pátápátá, àwọn kọ́ọ̀sì olókìkí nìyí."
+      },
+      "fee": {
+        "which": "Kọ́ọ̀sì wo? Tẹ ọ̀kan ní ìsàlẹ̀, tàbí béèrè bí \"Èló ni owó Ìpìlẹ̀ Python?\"",
+        "free": "Ìròyìn ayọ̀: {{course}} jẹ́ ọ̀fẹ́. Kò sí owó láti san.",
+        "paid": "Iye owó {{course}} nìyí. Kò sí owó tó farasin.",
+        "instalments": "Iye owó {{course}} nìyí. O lè san gbogbo rẹ̀ tàbí pín sí oṣù mẹ́ta láìsí àfikún owó."
+      },
+      "progress": {
+        "one": "Nínú {{course}} o ti parí módù {{done}} nínú {{total}}. {{left}}.",
+        "complete": "O ti parí {{course}}. O ṣe dáadáa! Ìwé-ẹ̀rí rẹ wà nínú Àṣeyọrí.",
+        "notEnrolled": "O kò tíì bẹ̀rẹ̀ {{course}}. Ṣé o fẹ́ forúkọsílẹ̀?",
+        "all_one": "O ní kọ́ọ̀sì {{count}} tó ń lọ lọ́wọ́:",
+        "all_other": "O ní kọ́ọ̀sì {{count}} tó ń lọ lọ́wọ́:",
+        "none": "O kò tíì bẹ̀rẹ̀ kọ́ọ̀sì. Ṣé kí n wá ọ̀kan fún ọ?"
+      },
+      "next": {
+        "deadline": "Iṣẹ́ tó kánjú jù: \"{{lesson}}\" nínú {{course}} ń sún mọ́ ọjọ́ ìparí.",
+        "continue": "Tẹ̀síwájú {{course}} níbi tí o dúró. Ẹ̀kọ́ tó kàn gba bí ìṣẹ́jú {{minutes}}.",
+        "none": "Bẹ̀rẹ̀ kọ́ọ̀sì, màá máa sọ ìgbésẹ̀ tó kàn fún ọ. Ṣé o fẹ́ àbá?"
+      },
+      "human": "Lumen kò ní olùdámọ̀ràn ènìyàn. Mo wà níbí láti ràn ọ́ lọ́wọ́: béèrè nípa kọ́ọ̀sì, owó, ìlọsíwájú tàbí bí Lumen ṣe ń ṣiṣẹ́.",
+      "greeting": "Ẹ n lẹ́ {{name}}! Kí ni o fẹ́ kọ́ lónìí?",
+      "thanks": "Kò tọ́pẹ́! Ṣé ó tún kù nǹkan?",
+      "fallback": "Kò tíì dá mi lójú nípa èyí. Mo lè ràn ọ́ lọ́wọ́ pẹ̀lú wíwá kọ́ọ̀sì, owó, ìlọsíwájú àti ohun tí o máa ṣe tẹ̀lé.",
+      "error": "Ìṣòro kan wáyé ní ọ̀dọ̀ mi. Tún gbìyànjú.",
+      "enrolConfirm": "Yíyàn tó dára. Jẹ́rìí láti bẹ̀rẹ̀ {{course}} lẹ́sẹ̀kẹsẹ̀. Ọ̀fẹ́ ni.",
+      "enrolled": "Ó ti parí! O ti forúkọsílẹ̀ fún {{course}}.",
+      "notNow": "Kò sí ìṣòro. Yóò wà níbí nígbà tí o bá ṣetán."
+    },
+    "next": {
+      "meta": "{{course}} · Ẹ̀kọ́ {{number}} · ìṣẹ́jú {{minutes}}"
+    },
+    "confirm": {
+      "meta": "Ọ̀fẹ́ · {{weeks}} · {{lessons}}",
+      "yes": "Jẹ́rìí ìforúkọsílẹ̀",
+      "no": "Kì í ṣe báyìí"
+    },
+    "enrolledShort": "O ti forúkọsílẹ̀",
+    "pages": {
+      "settings": "Ṣí ètò",
+      "profile": "Ṣí profáìlì rẹ",
+      "downloads": "Ṣí Ìgbàsílẹ̀",
+      "achievements": "Ṣí Àṣeyọrí",
+      "learning": "Ṣí Ìkẹ́kọ̀ọ́ mi",
+      "explore": "Ṣàwárí kọ́ọ̀sì",
+      "help": "Ṣí Ìrànlọ́wọ́",
+      "studio": "Ṣí Ilé Ìkẹ́kọ̀ọ́",
+      "labs": "Ṣí Yàrá ìdánwò",
+      "paths": "Ṣí Ọ̀nà ìkẹ́kọ̀ọ́",
+      "teachBack": "Ṣí Kọ́ Ohun Tí O Kọ́",
+      "learningProfile": "Ṣí àkọsílẹ̀ ìkẹ́kọ̀ọ́ rẹ"
+    },
+    "welcomeTitle": "Báwo ni mo ṣe lè ràn ọ́ lọ́wọ́, {{name}}?",
+    "subtitle": "Kọ́ọ̀sì, Lumen àti ohun mìíràn tí o fẹ́ mọ̀",
+    "close": "Pa Béèrè lọ́wọ́ Lumen dé",
+    "courseMeta": "{{weeks}} · ★ {{rating}}",
+    "courseMetaCert": "{{weeks}} · ★ {{rating}} · Ìwé-ẹ̀rí",
+    "source": {
+      "ai": "Ìdáhùn AI láti àkọsílẹ̀ Lumen",
+      "aiGeneral": "Ìdáhùn AI gbogbogbò, kì í ṣe láti àkọsílẹ̀ Lumen: ṣàyẹ̀wò àlàyé pàtàkì",
+      "local": "Olùrànlọ́wọ́ lórí ẹ̀rọ (ó ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì). Ìdáhùn AI kíkún nílò íńtánẹ́ẹ̀tì.",
+      "busy": "AI Lumen ń ṣiṣẹ́ púpọ̀, nítorí náà olùrànlọ́wọ́ ẹ̀rọ ló dáhùn. Tún gbìyànjú lẹ́yìn bí ìṣẹ́jú àáyá {{seconds}} fún ìdáhùn kíkún.",
+      "limit": "O ti dé ààlà AI òní, nítorí náà olùrànlọ́wọ́ ẹ̀rọ ló dáhùn. Ìdáhùn AI kíkún yóò padà lọ́la.",
+      "down": "AI Lumen kò dáhùn báyìí, nítorí náà olùrànlọ́wọ́ ẹ̀rọ ló dáhùn."
+    }
+  },
+  "dev": {
+    "jump": {
+      "home": "Ilé",
+      "course": "Àlàyé kọ́ọ̀sì",
+      "dashboard": "Ẹ̀kọ́ mi",
+      "progress": "Ìlọsíwájú kọ́ọ̀sì",
+      "achievements": "Àwọn àṣeyọrí",
+      "certificate": "Ìwé-ẹ̀rí",
+      "help": "Ibùdó ìrànlọ́wọ́",
+      "profile": "Profáìlì àti ètò",
+      "styleguide": "Ètò àpẹẹrẹ"
+    }
+  },
+  "admin": {
+    "title": "Ìṣàkóso",
+    "role": {
+      "admin": "Ìṣàkóso"
+    },
+    "lesson": "Ẹ̀kọ́",
+    "usage": {
+      "cost": "Iye owó"
+    }
+  },
+  "verify": {
+    "checking": "Ń ṣàyẹ̀wò ìwé-ẹ̀rí…",
+    "valid": "Ìwé-ẹ̀rí Lumen tí a jẹ́rìí",
+    "recipient": "A fún",
+    "issued": "A fúnni",
+    "number": "Nọ́ńbà ìwé-ẹ̀rí",
+    "about": "Kí ni Lumen?",
+    "missing": {
+      "title": "Kò sí ìwé-ẹ̀rí pẹ̀lú nọ́ńbà yìí",
+      "body": "A kò rí ìwé-ẹ̀rí {{id}}. Ṣàyẹ̀wò nọ́ńbà, tàbí béèrè lọ́wọ́ ẹni tí ó ní i fún àsopọ̀."
+    },
+    "offline": {
+      "title": "A kò lè ṣàyẹ̀wò báyìí",
+      "body": "Jíjẹ́rìí ìwé-ẹ̀rí nílò ìsopọ̀ íńtánẹ́ẹ̀tì."
     }
   }
 }

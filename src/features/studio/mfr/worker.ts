@@ -81,14 +81,18 @@ async function read(m: Model, pixels: Uint8ClampedArray): Promise<{ latex: strin
 }
 
 self.onmessage = async (e: MessageEvent<ReadRequest>) => {
-  const { id, base, wasmUrl, pixels } = e.data;
+  const { id, base, wasmUrl } = e.data;
   try {
     model ??= load(base, wasmUrl);
     const m = await model.catch((err) => {
       model = null;
       throw err;
     });
-    const out = await read(m, pixels);
+    if (e.data.type === 'prepare') {
+      (self as unknown as Worker).postMessage({ id, ready: true } satisfies ReadReply);
+      return;
+    }
+    const out = await read(m, e.data.pixels);
     (self as unknown as Worker).postMessage({ id, ...out } satisfies ReadReply);
   } catch (err) {
     (self as unknown as Worker).postMessage({ id, error: (err as Error).message } satisfies ReadReply);

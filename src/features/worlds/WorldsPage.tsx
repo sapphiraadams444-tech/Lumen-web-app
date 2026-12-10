@@ -15,6 +15,7 @@ import { api } from '../../lib/api';
 import { idb } from '../../offline/idb';
 import { useFormat } from '../../i18n/format';
 import { cn } from '../../lib/cn';
+import { contentText } from '../../i18n/content';
 import { dailyLoadWh, LOADS, PANEL_WATTS, PEAK_SUN_HOURS, SYSTEM_EFFICIENCY, USABLE_FRACTION, loadAt, simulate, STAGES, type Stage } from './solarModel';
 
 const WORLD_ID = 'solar-clinic';
@@ -475,9 +476,9 @@ export default function WorldsPage() {
                 <Card className="flex h-full flex-col gap-2" tone="sunken">
                   <div className="flex items-center gap-2">
                     <World aria-hidden className="h-5 w-5 text-ink-muted" />
-                    <h3 className="font-bold">{w.title}</h3>
+                    <h3 className="font-bold">{contentText(w.title, i18n.language)}</h3>
                   </div>
-                  <p className="text-sm text-ink-secondary">{w.summary}</p>
+                  <p className="text-sm text-ink-secondary">{contentText(w.summary, i18n.language)}</p>
                   <Badge tone="neutral" className="self-start">
                     {t('labs.comingSoon')}
                   </Badge>
